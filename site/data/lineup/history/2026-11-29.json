@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "status": "ok",
-  "generated_utc": "2026-11-29T21:47:57Z",
-  "snapshot_id": "2026-11-29T21:47:57Z",
+  "generated_utc": "2026-11-29T22:50:25Z",
+  "snapshot_id": "2026-11-29T22:50:25Z",
   "run_date": "2026-11-29",
   "season": 2026,
   "week": 12,
   "depth_snapshot": "2026-11-29T02:36:03.116940+00:00",
   "notes": [
-    "ESPN: matched 475 of 482 projected players; blend weight 0.50.",
+    "ESPN: matched 476 of 482 projected players; blend weight 0.50.",
     "  ESPN only (starter out): 1 -- Sam Roush (CHI) S=2.43 E=1.17",
     "  ESPN: out: 2 -- Jalen McMillan (TB) S=2.76 E=0.0, Jonathon Brooks (CAR) S=2.69 E=0.0",
     "  ESPN only: 7 -- Brenton Strange (JAX) S=nan E=7.54, Tyler Higbee (LAR) S=nan E=5.84, CJ Williams (JAX) S=nan E=1.66, Jameis Winston (NYG) S=nan E=1.66, Nate Carter (KC) S=nan E=1.54, Ryan Izzo () S=nan E=0.88, Cody Schrader (DEN) S=nan E=0.06",
@@ -29,7 +29,7 @@
     "  Sam Roush (CHI TE): S=2.43 E=1.17 C=0.96 -> 1.06 [CBS confirms the promotion]",
     "  Jalen McMillan (TB WR): S=2.76 E=0.0 C=4.69 -> 0.0 [CBS still projects him -- review]",
     "  Jonathon Brooks (CAR RB): S=2.69 E=0.0 C=5.11 -> 0.0 [CBS still projects him -- review]",
-    "Market (display only): 76 player(s) priced; bovada: 55 player-market records; underdog: 211 player-market records"
+    "Market (display only): 76 player(s) priced; bovada: 55 player-market records; underdog: 202 player-market records"
   ],
   "objective": "FP",
   "auto_exclude_out": true,
@@ -680,9 +680,9 @@
     "week": 12
   },
   "log": [
-    "Yahoo slate: 16 game(s), 643 priced player(s); publishing rankings, lineup and Showdown (snapshot 2026-11-29T21:47:57Z)",
+    "Yahoo slate: 16 game(s), 643 priced player(s); publishing rankings, lineup and Showdown (snapshot 2026-11-29T22:50:25Z)",
     "  Sleeper: 2026 regular week 12 projections; player dump fetched 2026-11-29T02:36:03.116940+00:00.",
-    "  ESPN: matched 475 of 482 projected players; blend weight 0.50.",
+    "  ESPN: matched 476 of 482 projected players; blend weight 0.50.",
     "    ESPN only (starter out): 1 -- Sam Roush (CHI) S=2.43 E=1.17",
     "    ESPN: out: 2 -- Jalen McMillan (TB) S=2.76 E=0.0, Jonathon Brooks (CAR) S=2.69 E=0.0",
     "    ESPN only: 7 -- Brenton Strange (JAX) S=nan E=7.54, Tyler Higbee (LAR) S=nan E=5.84, CJ Williams (JAX) S=nan E=1.66, Jameis Winston (NYG) S=nan E=1.66, Nate Carter (KC) S=nan E=1.54, Ryan Izzo () S=nan E=0.88, Cody Schrader (DEN) S=nan E=0.06",
@@ -938,9 +938,9 @@
     "Ranking run time: 0.0s",
     "Market (display only): 22 ranked player(s) priced by Bovada/Underdog props.",
     "Roster: 17 player(s) from /home/runner/work/-nfl-top25-rankings/-nfl-top25-rankings/lineup_roster.json.",
-    "Projection snapshot: 2026-11-29T21:47:57Z (shared with position rankings).",
+    "Projection snapshot: 2026-11-29T22:50:25Z (shared with position rankings).",
     "Season 2026 week 12; Sleeper players fetched 2026-11-29T02:36:03.116940+00:00.",
-    "ESPN: matched 475 of 482 projected players; blend weight 0.50.",
+    "ESPN: matched 476 of 482 projected players; blend weight 0.50.",
     "  ESPN only (starter out): 1 -- Sam Roush (CHI) S=2.43 E=1.17",
     "  ESPN: out: 2 -- Jalen McMillan (TB) S=2.76 E=0.0, Jonathon Brooks (CAR) S=2.69 E=0.0",
     "  ESPN only: 7 -- Brenton Strange (JAX) S=nan E=7.54, Tyler Higbee (LAR) S=nan E=5.84, CJ Williams (JAX) S=nan E=1.66, Jameis Winston (NYG) S=nan E=1.66, Nate Carter (KC) S=nan E=1.54, Ryan Izzo () S=nan E=0.88, Cody Schrader (DEN) S=nan E=0.06",
@@ -964,6 +964,6 @@
     "Benched before optimizing: Tee Higgins, Terrance Ferguson.",
     "Locked after kickoff: bijan robinson, brandon aubrey, brenton strange, cairo santos, cj stroud, dak prescott, denver broncos, emmett johnson, james cook, jameson williams, jaylen waddle, jaylen warren, keenan allen, los angeles rams, mike gesicki, tee higgins, terrance ferguson.",
     "Add pool: 418 player(s) resolved for the page's roster editor.",
-    "Market (display only): 76 player(s) priced; bovada: 55 player-market records; underdog: 211 player-market records"
+    "Market (display only): 76 player(s) priced; bovada: 55 player-market records; underdog: 202 player-market records"
   ]
 }
