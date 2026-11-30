@@ -223,6 +223,61 @@ betting advice**; the page leads with that and with its record.
   and are tagged replay.
 - A failure in this step leaves only this page stale.
 
+### Sleeper + QB blend (research tool, not on the site)
+
+`tools/build_sleeper_qb_blend.py` builds a second margin model for research:
+the retired Sleeper points model's margin blended with a QB-aware efficiency
+margin. **It has no demonstrated edge and is not betting advice.** Against
+closing lines from 2023 to 2026 week 11 it covers 50.6% (break-even 52.4%),
+and its win probabilities were worse than the market's in 2024 and 2025
+(better in 2026, within noise). The model lives in
+`pipeline/sleeper_qb_blend.py`; every number for a game uses only games
+before that game's week.
+
+1. **Sleeper margin.** Each team's top QB1/RB2/WR3/TE1 Sleeper half-PPR
+   projections (offense) and its DEF projection; team points = const + a x
+   own offense + b x opponent DEF, a ridge fit on earlier seasons only, with
+   no home-field term.
+2. **QB margin.** Two opponent-adjusted Kalman filters over nflverse weekly
+   team stats from 2005: pass EPA per dropback = league + starting QB +
+   offense + opposing defense, and rush EPA per carry = league + offense +
+   opposing defense. QB ratings follow the player across seasons and teams
+   (95% carried over each off-season); a QB never seen starts at -0.10 EPA
+   per dropback. Settings were tuned once on 2006-2021 and are frozen in the
+   module. Team points = OLS on expected pass and rush EPA, fitted on earlier
+   seasons.
+3. **Blend.** margin = c + w1 x Sleeper + w2 x QB, refitted every week on all
+   earlier games from 2022 (latest: 1.25 + 0.65 x Sleeper + 0.57 x QB). The
+   intercept restores home field.
+4. **Calibration.** P(home win) = logistic(a + b x margin / 10), refitted
+   every week on earlier games (latest a = -0.08, b = 1.42).
+
+Picks: home when the margin beats `spread_line`, a tie to the favourite (the
+ATS page's rule); the fixed 3/5/7/13 map is scored as well. The moneyline
+checks remove the vig from closing moneylines and report log loss, Brier
+score and value-bet ROI at EV thresholds of 0, 3% and 5%.
+
+Caveats: a played game's starter is nflverse's recorded starter, the actual
+one, so the backtest is a best case for what was known before kickoff.
+Sleeper's past weeks are fetched as Sleeper serves them now. Team pass EPA
+credits relief QBs' plays to the starter. Only QB changes are modelled, not
+other injuries.
+
+```bash
+python tools/build_sleeper_qb_blend.py                      # backtest + next week's board
+python tools/build_sleeper_qb_blend.py --qb NYJ="Tyrod Taylor" --qb KC="Patrick Mahomes"
+```
+
+For a game not yet played the starter defaults to the team's most recent
+starter; `--qb TEAM=Name` overrides it (a name not seen before starts at the
+new-QB prior). It writes `model/sleeper_qb_blend/report.json` (settings,
+latest fit, backtest by season, the upcoming board) and
+`model/sleeper_qb_blend/games.csv` (every game from 2022 with both input
+margins, the blend, P(home), line, no-vig market probability, pick and
+result). Sleeper weeks are cached in `backtest_cache/sleeper_qb_blend/` once
+complete. The first run downloads nflverse data from 2005 and takes a couple
+of minutes.
+
 To run the composite by hand (the first run downloads play-by-play, injury,
 roster and snap data from 2019 and takes a while; later runs reuse the cache):
 
