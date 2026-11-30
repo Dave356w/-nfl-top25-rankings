@@ -1,18 +1,18 @@
 slot,player,pos,team,opponent,kickoff_utc,mean,floor,ceiling,salary,depth,depth_source,source,sleeper_mean,espn_mean,cbs_mean,market_mean,market_quality,market_props,injury,unavailable,locked,review
-RB,Emmett Johnson,RB,KC,BUF,2026-11-27 01:20,17.31,9.52,31.41,28.0,1.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 12),17.46,16.35,18.11,,,,,,True,locked: game started
-WR,Jameson Williams,WR,DET,CHI,2026-11-26 18:00,11.01,5.31,21.23,26.0,2.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 12),11.92,10.39,10.72,,,,,,True,locked: game started
+RB,Emmett Johnson,RB,KC,BUF,2026-11-27 01:20,17.24,9.48,31.28,28.0,1.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 12),17.46,16.35,17.92,,,,,,True,locked: game started
+WR,Jameson Williams,WR,DET,CHI,2026-11-26 18:00,11.0,5.31,21.22,26.0,2.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 12),11.92,10.39,10.68,,,,,,True,locked: game started
 K,Brandon Aubrey,K,DAL,PHI,2026-11-26 21:30,10.16,5.99,17.73,,1.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 12),9.21,10.64,10.64,,,,,,True,locked: game started
-RB,James Cook III,RB,BUF,KC,2026-11-27 01:20,15.23,8.38,27.63,39.0,1.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 12),16.79,13.54,15.37,,,,,,True,locked: game started
+RB,James Cook III,RB,BUF,KC,2026-11-27 01:20,15.18,8.35,27.54,39.0,1.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 12),16.79,13.54,15.21,,,,,,True,locked: game started
 DEF,Denver Broncos,DEF,DEN,PIT,2026-11-27 20:00,7.8,3.25,15.88,19.0,1.0,Sleeper projection order,Sleeper + ESPN + CBS half-PPR mean (2026 week 12),8.36,5.77,9.27,,,,,,True,locked: game started
 QB,C.J. Stroud,QB,HOU,BAL,2026-11-29 18:00,21.06,14.03,33.92,38.0,1.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 12),21.42,21.38,20.38,,,,,,True,locked: game started
-WR,Tee Higgins,WR,CIN,NO,2026-11-29 18:00,0.0,,,,9.0,Sleeper projection order,Sleeper + ESPN + CBS half-PPR mean (2026 week 12),,0.0,,,,,Questionable,not projected this week,True,no weekly projection/bye; injury Questionable; depth 9; locked: game started
-TE,Brenton Strange,TE,JAC,TEN,2026-11-29 18:00,8.4,3.83,16.57,13.0,1.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 12),,7.54,9.26,,,,,,True,locked: game started; ESPN only
-FLEX,Bijan Robinson,RB,ATL,MIN,2026-11-29 18:00,16.88,9.29,30.63,37.0,1.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 12),17.72,16.11,16.82,,,,,,True,locked: game started
+WR,Tee Higgins,WR,CIN,NO,2026-11-29 18:00,0.0,,,,9.0,Sleeper projection order,Sleeper + ESPN + CBS half-PPR mean (2026 week 12),,0.0,,,,,Out,not projected this week,True,no weekly projection/bye; injury Out; depth 9; locked: game started
+TE,Brenton Strange,TE,JAC,TEN,2026-11-29 18:00,8.4,3.83,16.57,13.0,1.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 12),,7.54,9.26,,,,Out,,True,injury Out; locked: game started; ESPN only
+FLEX,Bijan Robinson,RB,ATL,MIN,2026-11-29 18:00,16.82,9.25,30.52,37.0,1.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 12),17.72,16.11,16.64,,,,,,True,locked: game started
 BENCH,Dak Prescott,QB,DAL,PHI,2026-11-26 21:30,20.62,13.73,33.21,40.0,1.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 12),20.78,19.57,21.5,,,,,,True,locked: game started
-BENCH,Jaylen Warren,RB,PIT,DEN,2026-11-27 20:00,12.74,7.01,23.12,28.0,1.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 12),11.79,13.1,13.33,,,,,,True,locked: game started
+BENCH,Jaylen Warren,RB,PIT,DEN,2026-11-27 20:00,12.69,6.98,23.02,28.0,1.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 12),11.79,13.1,13.19,,,,,,True,locked: game started
 BENCH,Cairo Santos,K,CHI,DET,2026-11-26 18:00,8.23,4.86,14.36,,1.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 12),8.31,8.81,7.57,,,,,,True,locked: game started
 BENCH,Mike Gesicki,TE,CIN,NO,2026-11-29 18:00,8.02,3.66,15.82,15.0,1.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 12),7.74,8.02,8.3,,,,,,True,locked: game started
-BENCH,Jaylen Waddle,WR,DEN,PIT,2026-11-27 20:00,7.79,4.11,14.43,18.0,1.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 12),8.3,7.73,7.33,,,,,,True,locked: game started
+BENCH,Jaylen Waddle,WR,DEN,PIT,2026-11-27 20:00,7.77,4.1,14.4,18.0,1.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 12),8.3,7.73,7.29,,,,,,True,locked: game started
 BENCH,Los Angeles Rams,DEF,LA,GB,2026-11-26 01:00,7.07,2.94,14.39,17.0,1.0,Sleeper projection order,Sleeper + ESPN + CBS half-PPR mean (2026 week 12),7.47,7.76,5.98,,,,,,True,locked: game started
-BENCH,Keenan Allen,WR,SF,SEA,2026-11-29 21:25,5.07,1.67,10.95,16.0,3.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 12),5.01,4.6,5.6,,,,,,True,depth 3; locked: game started
+BENCH,Keenan Allen,WR,SF,SEA,2026-11-29 21:25,5.06,1.67,10.93,16.0,3.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 12),5.01,4.6,5.58,,,,,,True,depth 3; locked: game started
 BENCH,Terrance Ferguson,TE,LA,GB,2026-11-26 01:00,0.0,,,,7.0,Sleeper projection order,Sleeper + ESPN + CBS half-PPR mean (2026 week 12),,0.0,,,,,IR,not projected this week,True,no weekly projection/bye; injury IR; depth 7; locked: game started
