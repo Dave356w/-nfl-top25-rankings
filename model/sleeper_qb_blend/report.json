@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_utc": "2026-11-30T18:13:29+00:00",
+ "built_utc": "2026-11-30T22:05:05+00:00",
  "season": 2026,
  "week": 12,
  "disclaimer": "Experimental model research. No demonstrated edge: against the closing line the blend covers about 50.6% (2023-2026), below the 52.4% needed to break even, and its win probabilities were worse than the market's in 2024 and 2025. Not betting advice.",
@@ -33,13 +33,13 @@
   ],
   "training_games": 1250,
   "margin": {
-   "const": 1.252569429462548,
-   "sleeper": 0.6502412245006248,
-   "qb": 0.5675917105947079
+   "const": 1.2525694294625418,
+   "sleeper": 0.6502412245006323,
+   "qb": 0.5675917105947051
   },
   "calibration": {
-   "a": -0.07840516127122966,
-   "b_per_10_points": 1.4212790336598196
+   "a": -0.07840516127122932,
+   "b_per_10_points": 1.4212790336598176
   }
  },
  "backtest": {
@@ -367,14 +367,14 @@
    "home_qb_name": "Baker Mayfield",
    "away_qb_source": "sleeper_projection",
    "home_qb_source": "sleeper_projection",
-   "sleeper": 4.4978,
+   "sleeper": 4.8145,
    "qb": 2.0257,
-   "blend_margin": 5.327,
-   "p_home": 0.6635,
+   "blend_margin": 5.5329,
+   "p_home": 0.67,
    "line": 3.5,
-   "market_p_home": 0.6274,
-   "home_moneyline": -188.0,
-   "away_moneyline": 158.0,
+   "market_p_home": 0.6261,
+   "home_moneyline": -187.0,
+   "away_moneyline": 157.0,
    "ats_pick": "TB",
    "away_score": null,
    "home_score": null,

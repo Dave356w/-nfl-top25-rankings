@@ -1251,7 +1251,7 @@ season,week,game_id,gameday,kickoff_utc,away_team,home_team,away_qb_name,home_qb
 2026,11,2026_11_TEN_DAL,2026-11-22,2026-11-22T18:00:00+00:00,TEN,DAL,Cam Ward,Dak Prescott,recorded,recorded,11.4018,5.1381,11.4983,0.8261,7.5,0.7521,-359.0,288.0,DAL,30.0,51.0,W
 2026,12,2026_12_ATL_MIN,2026-11-29,2026-11-29T18:00:00+00:00,ATL,MIN,Michael Penix Jr.,Kirk Cousins,recorded,recorded,9.3215,3.7295,9.4306,0.7794,6.5,0.73,-316.0,256.0,MIN,14.0,28.0,W
 2026,12,2026_12_BAL_HOU,2026-11-29,2026-11-29T18:00:00+00:00,BAL,HOU,Jacoby Brissett,C.J. Stroud,recorded,recorded,7.8512,4.188,8.7348,0.7619,6.5,0.7222,-302.0,246.0,HOU,23.0,26.0,L
-2026,12,2026_12_CAR_TB,2026-11-30,2026-12-01T01:15:00+00:00,CAR,TB,Bryce Young,Baker Mayfield,sleeper_projection,sleeper_projection,4.4978,2.0257,5.327,0.6635,3.5,0.6274,-188.0,158.0,TB,,,
+2026,12,2026_12_CAR_TB,2026-11-30,2026-12-01T01:15:00+00:00,CAR,TB,Bryce Young,Baker Mayfield,sleeper_projection,sleeper_projection,4.8145,2.0257,5.5329,0.67,3.5,0.6261,-187.0,157.0,TB,,,
 2026,12,2026_12_CHI_DET,2026-11-26,2026-11-26T18:00:00+00:00,CHI,DET,Caleb Williams,Jared Goff,recorded,recorded,-1.2836,2.411,1.7864,0.5438,-1.5,0.4834,-101.0,-116.0,DET,39.0,35.0,L
 2026,12,2026_12_DEN_PIT,2026-11-27,2026-11-27T20:00:00+00:00,DEN,PIT,Bo Nix,Mason Rudolph,recorded,recorded,-3.6261,-2.0382,-2.2621,0.4013,-4.5,0.3225,198.0,-239.0,PIT,5.0,27.0,W
 2026,12,2026_12_GB_LA,2026-11-25,2026-11-26T01:00:00+00:00,GB,LAR,Jordan Love,Matthew Stafford,recorded,recorded,2.0953,3.0913,4.3697,0.6324,2.5,0.5553,-137.0,116.0,LAR,13.0,26.0,W
