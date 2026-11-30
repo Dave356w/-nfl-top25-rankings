@@ -1,0 +1,374 @@
+{
+ "schema": 1,
+ "built_utc": "2026-11-30T18:01:51+00:00",
+ "season": 2026,
+ "week": 12,
+ "disclaimer": "Experimental model research. No demonstrated edge: against the closing line the blend covers about 50.6% (2023-2026), below the 52.4% needed to break even, and its win probabilities were worse than the market's in 2024 and 2025. Not betting advice.",
+ "settings": {
+  "qb_filter": {
+   "r": 0.8,
+   "q_t": 0.002,
+   "s_t": 0.02,
+   "rho_t": 0.5,
+   "q_q": 1e-05,
+   "s_q": 0.01,
+   "rho_q": 0.95,
+   "m_new": -0.1,
+   "v_new": 0.15
+  },
+  "rush_filter": {
+   "r": 0.95,
+   "q": 0.0003,
+   "s": 0.03,
+   "rho": 0.5
+  },
+  "blend_first_season": 2022,
+  "min_blend_games": 200,
+  "qb_overrides": {}
+ },
+ "latest_fit": {
+  "through": [
+   2026,
+   11
+  ],
+  "training_games": 1250,
+  "margin": {
+   "const": 1.252569429462548,
+   "sleeper": 0.6502412245006248,
+   "qb": 0.5675917105947079
+  },
+  "calibration": {
+   "a": -0.07840516127122966,
+   "b_per_10_points": 1.4212790336598196
+  }
+ },
+ "backtest": {
+  "by_season": {
+   "2022": {
+    "games": 63,
+    "ats_raw": {
+     "wins": 30,
+     "losses": 30,
+     "pushes": 3,
+     "cover_rate": 0.5,
+     "cover_rate_ci95": 0.1265,
+     "roi_at_minus_110": -0.0433
+    },
+    "ats_mapped": {
+     "wins": 26,
+     "losses": 34,
+     "pushes": 3,
+     "cover_rate": 0.4333,
+     "cover_rate_ci95": 0.1254,
+     "roi_at_minus_110": -0.1645
+    },
+    "winners": 0.6825,
+    "spread_winners": 0.7143,
+    "margin_mae": 9.257,
+    "spread_mae": 8.817,
+    "moneyline": {
+     "games": 63,
+     "log_loss": 0.6022,
+     "market_log_loss": 0.5346,
+     "brier": 0.2074,
+     "market_brier": 0.178,
+     "value_bets": [
+      {
+       "threshold": 0.0,
+       "bets": 57,
+       "roi": -0.385,
+       "roi_ci95": 0.2766
+      },
+      {
+       "threshold": 0.03,
+       "bets": 46,
+       "roi": -0.5612,
+       "roi_ci95": 0.2821
+      },
+      {
+       "threshold": 0.05,
+       "bets": 40,
+       "roi": -0.5662,
+       "roi_ci95": 0.3146
+      }
+     ]
+    }
+   },
+   "2023": {
+    "games": 272,
+    "ats_raw": {
+     "wins": 127,
+     "losses": 131,
+     "pushes": 14,
+     "cover_rate": 0.4922,
+     "cover_rate_ci95": 0.061,
+     "roi_at_minus_110": -0.0572
+    },
+    "ats_mapped": {
+     "wins": 128,
+     "losses": 130,
+     "pushes": 14,
+     "cover_rate": 0.4961,
+     "cover_rate_ci95": 0.061,
+     "roi_at_minus_110": -0.0501
+    },
+    "winners": 0.6397,
+    "spread_winners": 0.6801,
+    "margin_mae": 10.182,
+    "spread_mae": 9.901,
+    "moneyline": {
+     "games": 272,
+     "log_loss": 0.6358,
+     "market_log_loss": 0.6273,
+     "brier": 0.2226,
+     "market_brier": 0.2187,
+     "value_bets": [
+      {
+       "threshold": 0.0,
+       "bets": 213,
+       "roi": -0.0749,
+       "roi_ci95": 0.1948
+      },
+      {
+       "threshold": 0.03,
+       "bets": 174,
+       "roi": -0.0333,
+       "roi_ci95": 0.228
+      },
+      {
+       "threshold": 0.05,
+       "bets": 145,
+       "roi": -0.0433,
+       "roi_ci95": 0.2599
+      }
+     ]
+    }
+   },
+   "2024": {
+    "games": 272,
+    "ats_raw": {
+     "wins": 134,
+     "losses": 134,
+     "pushes": 4,
+     "cover_rate": 0.5,
+     "cover_rate_ci95": 0.0599,
+     "roi_at_minus_110": -0.0448
+    },
+    "ats_mapped": {
+     "wins": 134,
+     "losses": 134,
+     "pushes": 4,
+     "cover_rate": 0.5,
+     "cover_rate_ci95": 0.0599,
+     "roi_at_minus_110": -0.0448
+    },
+    "winners": 0.6912,
+    "spread_winners": 0.7132,
+    "margin_mae": 9.942,
+    "spread_mae": 9.61,
+    "moneyline": {
+     "games": 272,
+     "log_loss": 0.608,
+     "market_log_loss": 0.5875,
+     "brier": 0.2095,
+     "market_brier": 0.2002,
+     "value_bets": [
+      {
+       "threshold": 0.0,
+       "bets": 203,
+       "roi": -0.2456,
+       "roi_ci95": 0.1718
+      },
+      {
+       "threshold": 0.03,
+       "bets": 169,
+       "roi": -0.2583,
+       "roi_ci95": 0.1952
+      },
+      {
+       "threshold": 0.05,
+       "bets": 142,
+       "roi": -0.2875,
+       "roi_ci95": 0.2161
+      }
+     ]
+    }
+   },
+   "2025": {
+    "games": 272,
+    "ats_raw": {
+     "wins": 143,
+     "losses": 128,
+     "pushes": 1,
+     "cover_rate": 0.5277,
+     "cover_rate_ci95": 0.0594,
+     "roi_at_minus_110": 0.0074
+    },
+    "ats_mapped": {
+     "wins": 139,
+     "losses": 132,
+     "pushes": 1,
+     "cover_rate": 0.5129,
+     "cover_rate_ci95": 0.0595,
+     "roi_at_minus_110": -0.0207
+    },
+    "winners": 0.6421,
+    "spread_winners": 0.6531,
+    "margin_mae": 9.961,
+    "spread_mae": 9.722,
+    "moneyline": {
+     "games": 271,
+     "log_loss": 0.6283,
+     "market_log_loss": 0.6094,
+     "brier": 0.2192,
+     "market_brier": 0.2121,
+     "value_bets": [
+      {
+       "threshold": 0.0,
+       "bets": 197,
+       "roi": -0.0891,
+       "roi_ci95": 0.1718
+      },
+      {
+       "threshold": 0.03,
+       "bets": 161,
+       "roi": -0.0603,
+       "roi_ci95": 0.2003
+      },
+      {
+       "threshold": 0.05,
+       "bets": 135,
+       "roi": -0.0588,
+       "roi_ci95": 0.2268
+      }
+     ]
+    }
+   },
+   "2026": {
+    "games": 178,
+    "ats_raw": {
+     "wins": 86,
+     "losses": 85,
+     "pushes": 7,
+     "cover_rate": 0.5029,
+     "cover_rate_ci95": 0.0749,
+     "roi_at_minus_110": -0.0383
+    },
+    "ats_mapped": {
+     "wins": 88,
+     "losses": 83,
+     "pushes": 7,
+     "cover_rate": 0.5146,
+     "cover_rate_ci95": 0.0749,
+     "roi_at_minus_110": -0.0169
+    },
+    "winners": 0.678,
+    "spread_winners": 0.6893,
+    "margin_mae": 9.54,
+    "spread_mae": 9.242,
+    "moneyline": {
+     "games": 177,
+     "log_loss": 0.5977,
+     "market_log_loss": 0.6072,
+     "brier": 0.2062,
+     "market_brier": 0.2094,
+     "value_bets": [
+      {
+       "threshold": 0.0,
+       "bets": 125,
+       "roi": 0.0367,
+       "roi_ci95": 0.143
+      },
+      {
+       "threshold": 0.03,
+       "bets": 89,
+       "roi": 0.13,
+       "roi_ci95": 0.1774
+      },
+      {
+       "threshold": 0.05,
+       "bets": 63,
+       "roi": 0.0051,
+       "roi_ci95": 0.2186
+      }
+     ]
+    }
+   }
+  },
+  "all": {
+   "games": 1057,
+   "ats_raw": {
+    "wins": 520,
+    "losses": 508,
+    "pushes": 29,
+    "cover_rate": 0.5058,
+    "cover_rate_ci95": 0.0306,
+    "roi_at_minus_110": -0.0334
+   },
+   "ats_mapped": {
+    "wins": 515,
+    "losses": 513,
+    "pushes": 29,
+    "cover_rate": 0.501,
+    "cover_rate_ci95": 0.0306,
+    "roi_at_minus_110": -0.0424
+   },
+   "winners": 0.6626,
+   "spread_winners": 0.6853,
+   "margin_mae": 9.9,
+   "spread_mae": 9.605,
+   "moneyline": {
+    "games": 1055,
+    "log_loss": 0.6183,
+    "market_log_loss": 0.6035,
+    "brier": 0.2147,
+    "market_brier": 0.2082,
+    "value_bets": [
+     {
+      "threshold": 0.0,
+      "bets": 795,
+      "roi": -0.1267,
+      "roi_ci95": 0.086
+     },
+     {
+      "threshold": 0.03,
+      "bets": 639,
+      "roi": -0.1148,
+      "roi_ci95": 0.1011
+     },
+     {
+      "threshold": 0.05,
+      "bets": 525,
+      "roi": -0.1474,
+      "roi_ci95": 0.1155
+     }
+    ]
+   }
+  },
+  "break_even": 0.5238095238095238
+ },
+ "board": [
+  {
+   "season": 2026,
+   "week": 12,
+   "game_id": "2026_12_CAR_TB",
+   "gameday": "2026-11-30",
+   "away_team": "CAR",
+   "home_team": "TB",
+   "away_qb_name": "Bryce Young",
+   "home_qb_name": "Baker Mayfield",
+   "sleeper": 4.4978,
+   "qb": 2.0257,
+   "blend_margin": 5.327,
+   "p_home": 0.6635,
+   "line": 3.5,
+   "market_p_home": 0.6274,
+   "home_moneyline": -188.0,
+   "away_moneyline": 158.0,
+   "ats_pick": "TB",
+   "away_score": null,
+   "home_score": null,
+   "ats_result": null
+  }
+ ]
+}
