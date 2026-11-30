@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_utc": "2026-11-30T18:01:51+00:00",
+ "built_utc": "2026-11-30T18:13:29+00:00",
  "season": 2026,
  "week": 12,
  "disclaimer": "Experimental model research. No demonstrated edge: against the closing line the blend covers about 50.6% (2023-2026), below the 52.4% needed to break even, and its win probabilities were worse than the market's in 2024 and 2025. Not betting advice.",
@@ -347,16 +347,26 @@
   },
   "break_even": 0.5238095238095238
  },
+ "live": {
+  "games": 0,
+  "graded": 0,
+  "since": "2026-11-30",
+  "pending": 1,
+  "frozen_this_run": []
+ },
  "board": [
   {
    "season": 2026,
    "week": 12,
    "game_id": "2026_12_CAR_TB",
    "gameday": "2026-11-30",
+   "kickoff_utc": "2026-12-01T01:15:00+00:00",
    "away_team": "CAR",
    "home_team": "TB",
    "away_qb_name": "Bryce Young",
    "home_qb_name": "Baker Mayfield",
+   "away_qb_source": "sleeper_projection",
+   "home_qb_source": "sleeper_projection",
    "sleeper": 4.4978,
    "qb": 2.0257,
    "blend_margin": 5.327,
