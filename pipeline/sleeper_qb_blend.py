@@ -399,16 +399,51 @@ def score(frame: pd.DataFrame) -> dict:
 
 
 # ------------------------------------------------------------ starters
-def expected_starters(games: pd.DataFrame, overrides: dict | None = None, names: dict | None = None) -> pd.DataFrame:
-    """Fill home_qb/away_qb for games without a recorded starter.
+def name_key(value) -> str:
+    """Suffix-, accent- and punctuation-insensitive name key (Sleeper's rule)."""
+    from pipeline.sleeper import normalize_name
+    return normalize_name(value)
 
-    Default: the team's most recent recorded starter before that game. overrides:
-    {team: QB name or nflverse id}; a name is matched case-insensitively against
-    `names` ({id: name}); an unknown name becomes a new QB (id "new:<name>"),
-    who starts at the new-QB prior."""
+
+def resolve_qb(choice, names: dict) -> str:
+    """nflverse id for a QB given as an id or a name; unknown names become 'new:<key>'."""
+    if choice in names:
+        return choice
+    by_key = {name_key(n): i for i, n in names.items()}
+    key = name_key(choice)
+    return by_key.get(key, f"new:{key}")
+
+
+def projected_starters(rows, names: dict) -> dict:
+    """{team: QB id} from one week's Sleeper projections: each team's highest-projected QB.
+
+    Sleeper projects inactive and benched QBs near zero, so its top QB is the
+    expected starter. rows need team, pos, fp, name."""
+    frame = pd.DataFrame(list(rows))
+    if frame.empty or "name" not in frame:
+        return {}
+    frame["team"] = frame["team"].map(_team)
+    frame["fp"] = pd.to_numeric(frame["fp"], errors="coerce")
+    qbs = frame[frame.pos.eq("QB") & frame.fp.gt(0) & frame.name.notna() & frame.team.ne("")]
+    top = qbs.sort_values("fp", ascending=False).drop_duplicates("team")
+    return {t: resolve_qb(n, names) for t, n in zip(top.team, top.name)}
+
+
+def expected_starters(games: pd.DataFrame, overrides: dict | None = None, names: dict | None = None,
+                      projected: dict | None = None) -> pd.DataFrame:
+    """Fill home_qb/away_qb for games without a recorded starter, and say where each came from.
+
+    Order: an override ({team: QB name or nflverse id}), then Sleeper's projected
+    starter ({team: id}, see projected_starters), then the team's most recent
+    recorded starter. A name not matched to `names` ({id: name}) becomes a new
+    QB ("new:<name>"), who starts at the new-QB prior. Adds home_qb_source and
+    away_qb_source: recorded, override, sleeper_projection or last_starter."""
     games = games.copy()
+    names = names or {}
     overrides = {_team(k): v for k, v in (overrides or {}).items()}
-    by_name = {str(n).lower(): i for i, n in (names or {}).items()}
+    projected = {_team(k): v for k, v in (projected or {}).items()}
+    for side in ("home", "away"):
+        games[f"{side}_qb_source"] = None
     last = {}
     for g in games.sort_values(["season", "week"]).itertuples():
         for side, team in (("home", g.home_team), ("away", g.away_team)):
@@ -416,11 +451,87 @@ def expected_starters(games: pd.DataFrame, overrides: dict | None = None, names:
             current = getattr(g, col)
             if isinstance(current, str) and current:
                 last[team] = current
+                games.at[g.Index, f"{side}_qb_source"] = "recorded"
                 continue
-            choice = overrides.get(team)
-            if choice:
-                qid = choice if choice in (names or {}) else by_name.get(str(choice).lower(), f"new:{str(choice).lower()}")
+            if overrides.get(team):
+                qid, source = resolve_qb(overrides[team], names), "override"
+            elif projected.get(team):
+                qid, source = projected[team], "sleeper_projection"
             else:
-                qid = last.get(team)
+                qid, source = last.get(team), "last_starter"
             games.at[g.Index, col] = qid
+            games.at[g.Index, f"{side}_qb_source"] = source
     return games
+
+
+# ------------------------------------------------------------ live tracking
+LIVE_SINCE = "2026-11-30"
+LIVE_FIELDS = ("game_id", "season", "week", "kickoff_utc", "captured_utc", "away_team", "home_team",
+               "away_qb_name", "home_qb_name", "away_qb_source", "home_qb_source", "sleeper", "qb",
+               "blend_margin", "p_home", "line", "market_p_home", "home_moneyline", "away_moneyline",
+               "ats_pick", "w_const", "w_sleeper", "w_qb", "cal_a", "cal_b")
+
+
+def update_live(pending: dict, ledger_ids: set, fresh: list[dict], now: pd.Timestamp) -> tuple[dict, list[dict]]:
+    """Freeze pregame rows at kickoff.
+
+    pending: {game_id: row} captured by earlier runs for games not yet kicked off.
+    Rows whose kickoff has passed are frozen (returned, to append to the ledger
+    once) and leave pending; then each fresh row for a game still before kickoff
+    replaces its pending row. A game already in the ledger is never touched, so a
+    late run cannot rewrite a frozen pick."""
+    now = pd.Timestamp(now)
+    pending = dict(pending)
+    frozen = []
+    for gid in sorted(pending, key=lambda k: (pending[k]["kickoff_utc"], k)):
+        row = pending[gid]
+        if pd.Timestamp(row["kickoff_utc"]) <= now:
+            if gid not in ledger_ids and pd.Timestamp(row["captured_utc"]) < pd.Timestamp(row["kickoff_utc"]):
+                frozen.append(row)
+            del pending[gid]
+    done = set(ledger_ids) | {r["game_id"] for r in frozen}
+    for row in fresh:
+        if row["game_id"] in done or pd.Timestamp(row["kickoff_utc"]) <= now:
+            continue
+        pending[row["game_id"]] = row
+    return pending, frozen
+
+
+def grade_live(ledger: list[dict], schedule: pd.DataFrame) -> dict:
+    """Grade frozen rows from final scores: ATS vs the line at capture and vs the closing line,
+    winners, and moneyline log loss / Brier against the no-vig market at capture."""
+    if not ledger:
+        return {"games": 0, "graded": 0}
+    final = schedule.set_index("game_id")[["home_score", "away_score", "spread_line"]]
+    rows = []
+    for r in ledger:
+        if r["game_id"] not in final.index:
+            continue
+        f = final.loc[r["game_id"]]
+        if pd.isna(f.home_score) or pd.isna(f.away_score):
+            continue
+        actual = float(f.home_score - f.away_score)
+        side = ats_pick(r["blend_margin"], r["line"]) if r.get("line") is not None else None
+        close_side = ats_pick(r["blend_margin"], f.spread_line) if pd.notna(f.spread_line) else None
+        rows.append(dict(game_id=r["game_id"], actual=actual, p_home=r["p_home"], market=r.get("market_p_home"),
+                         result=ats.grade(side, actual, r["line"]) if side else None,
+                         result_close=ats.grade(close_side, actual, f.spread_line) if close_side else None,
+                         winner=(np.sign(r["blend_margin"]) == np.sign(actual)) if actual else None))
+    g = pd.DataFrame(rows)
+    out = {"games": len(ledger), "graded": int(len(g))}
+    if g.empty:
+        return out
+    out["ats_vs_captured_line"] = _record(g.result)
+    out["ats_vs_closing_line"] = _record(g.result_close)
+    w = g.winner.dropna()
+    out["winners"] = round(float(w.astype(bool).mean()), 4) if len(w) else None
+    m = g[g.actual.ne(0) & g.market.notna()]
+    if len(m):
+        y = (m.actual > 0).to_numpy(float)
+        p = np.clip(m.p_home.to_numpy(float), 1e-6, 1 - 1e-6)
+        q = np.clip(m.market.to_numpy(float), 1e-6, 1 - 1e-6)
+        ll = lambda z: float(-(y * np.log(z) + (1 - y) * np.log(1 - z)).mean())
+        out["moneyline"] = {"games": int(len(m)), "log_loss": round(ll(p), 4), "market_log_loss": round(ll(q), 4),
+                            "brier": round(float(((p - y) ** 2).mean()), 4),
+                            "market_brier": round(float(((q - y) ** 2).mean()), 4)}
+    return out

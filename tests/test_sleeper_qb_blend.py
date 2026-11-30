@@ -146,6 +146,60 @@ class StarterTests(unittest.TestCase):
         self.assertEqual(out.loc[0, "home_qb"], "id_pm")        # recorded starters untouched
 
 
+class ProjectedStarterTests(unittest.TestCase):
+    def test_top_projected_qb_per_team_and_order_of_sources(self):
+        names = {"id_ja": "Josh Allen", "id_mt": "Mitchell Trubisky", "id_bm": "Baker Mayfield"}
+        rows = [{"team": "BUF", "pos": "QB", "name": "Josh Allen Jr.", "fp": 0.4},     # ruled out: projected ~0
+                {"team": "BUF", "pos": "QB", "name": "Mitchell Trubisky", "fp": 14.2},
+                {"team": "TB", "pos": "QB", "name": "Baker Mayfield", "fp": 17.0},
+                {"team": "TB", "pos": "WR", "name": "Mike Evans", "fp": 15.0},
+                {"team": "LA", "pos": "QB", "name": "Rookie Arm", "fp": 12.0}]
+        proj = sqb.projected_starters(rows, names)
+        self.assertEqual(proj, {"BUF": "id_mt", "TB": "id_bm", "LAR": "new:rookie arm"})
+        g = pd.DataFrame([dict(season=2026, week=11, home_team="BUF", away_team="TB", home_qb="id_ja", away_qb="id_bm"),
+                          dict(season=2026, week=12, home_team="TB", away_team="BUF", home_qb=np.nan, away_qb=np.nan)])
+        out = sqb.expected_starters(g, {"TB": "Josh Allen"}, names, proj)
+        self.assertEqual((out.loc[1, "home_qb"], out.loc[1, "home_qb_source"]), ("id_ja", "override"))
+        self.assertEqual((out.loc[1, "away_qb"], out.loc[1, "away_qb_source"]), ("id_mt", "sleeper_projection"))
+        self.assertEqual(out.loc[0, "home_qb_source"], "recorded")
+        fallback = sqb.expected_starters(g, None, names, {})
+        self.assertEqual((fallback.loc[1, "away_qb"], fallback.loc[1, "away_qb_source"]), ("id_ja", "last_starter"))
+
+
+class LiveTrackingTests(unittest.TestCase):
+    def row(self, gid, kickoff, captured, margin=4.0, line=3.0, p=0.6):
+        return dict(game_id=gid, kickoff_utc=kickoff, captured_utc=captured, blend_margin=margin,
+                    line=line, p_home=p, market_p_home=0.58)
+
+    def test_freezes_last_pregame_row_once_and_never_rewrites(self):
+        k = "2026-12-01T01:15:00+00:00"
+        early = self.row("g1", k, "2026-11-30T13:00:00+00:00", margin=2.0)
+        late = self.row("g1", k, "2026-11-30T22:00:00+00:00", margin=5.0)
+        pending, frozen = sqb.update_live({}, set(), [early], pd.Timestamp("2026-11-30T13:00Z"))
+        pending, frozen = sqb.update_live(pending, set(), [late], pd.Timestamp("2026-11-30T22:00Z"))
+        self.assertEqual((pending["g1"]["blend_margin"], frozen), (5.0, []))
+        after = self.row("g1", k, "2026-12-01T03:00:00+00:00", margin=-9.0)   # a run after kickoff
+        pending, frozen = sqb.update_live(pending, set(), [after], pd.Timestamp("2026-12-01T03:00Z"))
+        self.assertEqual(pending, {})
+        self.assertEqual([r["blend_margin"] for r in frozen], [5.0])           # last row before kickoff
+        pending, frozen = sqb.update_live({"g1": late}, {"g1"}, [late], pd.Timestamp("2026-12-01T03:00Z"))
+        self.assertEqual((pending, frozen), ({}, []))                         # already in the ledger
+
+    def test_grades_against_captured_and_closing_lines(self):
+        ledger = [self.row("g1", "x", "y", margin=5.0, line=3.0, p=0.7),
+                  self.row("g2", "x", "y", margin=-1.0, line=2.5, p=0.45),
+                  self.row("g3", "x", "y", margin=2.0, line=1.0, p=0.55)]
+        sched = pd.DataFrame(dict(game_id=["g1", "g2", "g3"], home_score=[24, 20, np.nan],
+                                  away_score=[20, 21, np.nan], spread_line=[4.5, 2.5, 1.0]))
+        out = sqb.grade_live(ledger, sched)
+        self.assertEqual((out["games"], out["graded"]), (3, 2))
+        cap = out["ats_vs_captured_line"]       # g1 home -3 won by 4: W; g2 away +2.5, home lost: W
+        self.assertEqual((cap["wins"], cap["losses"]), (2, 0))
+        close = out["ats_vs_closing_line"]      # g1 vs closing 4.5: margin 5 > 4.5 home, won by 4: L
+        self.assertEqual((close["wins"], close["losses"]), (1, 1))
+        self.assertEqual(out["moneyline"]["games"], 2)
+
+
 class MarketAndScoringTests(unittest.TestCase):
     def test_no_vig_and_grading(self):
         p = sqb.no_vig_home(np.array([-150.0]), np.array([130.0]))[0]

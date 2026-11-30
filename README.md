@@ -268,9 +268,24 @@ python tools/build_sleeper_qb_blend.py                      # backtest + next we
 python tools/build_sleeper_qb_blend.py --qb NYJ="Tyrod Taylor" --qb KC="Patrick Mahomes"
 ```
 
-For a game not yet played the starter defaults to the team's most recent
-starter; `--qb TEAM=Name` overrides it (a name not seen before starts at the
-new-QB prior). It writes `model/sleeper_qb_blend/report.json` (settings,
+For a game not yet played the starter is `--qb TEAM=Name` if given, else the
+team's highest-projected QB in that week's Sleeper projections (Sleeper
+projects inactive and benched QBs near zero), else its most recent starter; a
+name not seen before starts at the new-QB prior. `games.csv` records which
+source each starter came from.
+
+**Live tracking (rest of 2026).** The **Sleeper + QB blend** workflow
+(`sleeper_qb_blend.yml`) runs `--track` daily and before every game window
+(Thursday, Saturday, three Sunday windows, Monday) and commits
+`model/sleeper_qb_blend/`. Each run keeps the latest pregame row per game in
+`live_pending.json`; the first run after kickoff appends the last row captured
+before kickoff to the append-only `ledger.jsonl` (margin, P(home), starters
+and their source, line and no-vig market at capture, blend weights), so a
+delayed run cannot change a frozen pick. `report.json`'s `live` block grades
+the ledger against the line at capture and the closing line, with winners
+and moneyline log loss and Brier score against the market. Tracking started
+with the 2026 week 12 Monday game, and the workflow stops itself after
+2027-01-15. It writes `model/sleeper_qb_blend/report.json` (settings,
 latest fit, backtest by season, the upcoming board) and
 `model/sleeper_qb_blend/games.csv` (every game from 2022 with both input
 margins, the blend, P(home), line, no-vig market probability, pick and

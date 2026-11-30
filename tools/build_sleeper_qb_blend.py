@@ -15,12 +15,19 @@ Writes model/sleeper_qb_blend/report.json (settings, latest fit, backtest by
 season, the upcoming board) and games.csv (every game from 2022 with its
 margins, probability, line, pick and result).
 
-Starters for games not yet played default to each team's most recent starter.
-Override with --qb, e.g. --qb KC="Patrick Mahomes" --qb NYJ="Tyrod Taylor";
-a name not seen before starts at the new-QB prior.
+Starters for games not yet played: an override (--qb KC="Patrick Mahomes"),
+else each team's highest-projected QB in Sleeper's projections for that week
+(Sleeper projects inactive and benched QBs near zero), else the team's most
+recent starter. A name not seen before starts at the new-QB prior.
+
+--track freezes picks for live tracking (the Sleeper + QB blend workflow runs
+it): each run keeps the latest pregame row per game in live_pending.json, and
+the first run after kickoff appends the last row captured before kickoff to
+the append-only ledger.jsonl. report.json's "live" block grades the ledger.
 
     python tools/build_sleeper_qb_blend.py
     python tools/build_sleeper_qb_blend.py --season 2026 --qb BUF="Josh Allen"
+    python tools/build_sleeper_qb_blend.py --track
 """
 from __future__ import annotations
 
@@ -61,8 +68,12 @@ def sleeper_week(season: int, week: int, complete: bool, cache_dir: Path, refres
             if attempt == 2:
                 raise
             time.sleep(2 * (attempt + 1))
-    slim = [{"team": r.get("team"), "pos": (r.get("player") or {}).get("position"),
-             "fp": (r.get("stats") or {}).get("pts_half_ppr")} for r in rows]
+    slim = []
+    for r in rows:
+        player = r.get("player") or {}
+        name = " ".join(x for x in (player.get("first_name"), player.get("last_name")) if x) or None
+        slim.append({"team": r.get("team"), "pos": player.get("position"), "name": name,
+                     "fp": (r.get("stats") or {}).get("pts_half_ppr")})
     if complete:
         cache_dir.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(slim))
@@ -97,6 +108,40 @@ def parse_overrides(items) -> dict:
     return out
 
 
+def _clean(row: dict) -> dict:
+    out = {}
+    for k in sqb.LIVE_FIELDS:
+        v = row.get(k)
+        if isinstance(v, (float, np.floating)):
+            v = None if np.isnan(v) else round(float(v), 4)
+        elif isinstance(v, np.integer):
+            v = int(v)
+        out[k] = v
+    return out
+
+
+def track(board: pd.DataFrame, schedule: pd.DataFrame, out: Path, now: pd.Timestamp) -> dict:
+    """Update live_pending.json and the append-only ledger.jsonl, then grade the ledger."""
+    pending_path, ledger_path = out / "live_pending.json", out / "ledger.jsonl"
+    pending = json.loads(pending_path.read_text()) if pending_path.exists() else {}
+    ledger = [json.loads(l) for l in ledger_path.read_text().splitlines() if l.strip()] if ledger_path.exists() else []
+    fresh = []
+    for r in board.to_dict("records"):
+        if r.get("kickoff_utc") is None or pd.isna(r.get("blend_margin")):
+            continue
+        fresh.append(_clean({**r, "captured_utc": now.isoformat(timespec="seconds")}))
+    pending, frozen = sqb.update_live(pending, {r["game_id"] for r in ledger}, fresh, now)
+    if frozen:
+        with ledger_path.open("a") as fh:
+            for row in frozen:
+                fh.write(json.dumps(row, allow_nan=False) + "\n")
+        ledger += frozen
+    pending_path.write_text(json.dumps(pending, indent=1, sort_keys=True, allow_nan=False) + "\n")
+    graded = sqb.grade_live(ledger, schedule)
+    graded.update(since=sqb.LIVE_SINCE, pending=len(pending), frozen_this_run=[r["game_id"] for r in frozen])
+    return graded
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     now = datetime.now(timezone.utc)
@@ -104,6 +149,8 @@ def main(argv=None) -> int:
     parser.add_argument("--qb", action="append", metavar="TEAM=NAME", help="starter for a game not yet played")
     parser.add_argument("--out", type=Path, default=sqb.OUTPUT_DIR)
     parser.add_argument("--refresh", action="store_true", help="refetch cached Sleeper weeks")
+    parser.add_argument("--track", action="store_true",
+                        help="freeze pregame rows into live_pending.json / ledger.jsonl and grade them")
     args = parser.parse_args(argv)
     overrides = parse_overrides(args.qb)
 
@@ -125,7 +172,12 @@ def main(argv=None) -> int:
     for side in ("home", "away"):
         pairs = schedule[[f"{side}_qb_id", f"{side}_qb_name"]].dropna()
         names.update(zip(pairs[f"{side}_qb_id"], pairs[f"{side}_qb_name"]))
-    games = sqb.expected_starters(games, overrides, names)
+    sleeper_rows = {}
+    for (season, wk), grp in games[games.season >= sqb.SLEEPER_FIRST_SEASON].groupby(["season", "week"]):
+        complete = bool(grp.home_score.notna().all()) and not (season == args.season and wk == week)
+        sleeper_rows[(int(season), int(wk))] = sleeper_week(int(season), int(wk), complete, sqb.CACHE_DIR, args.refresh)
+    projected = sqb.projected_starters(sleeper_rows.get((args.season, week), []), names) if week else {}
+    games = sqb.expected_starters(games, overrides, names, projected)
 
     print(f"{len(games)} games {games.season.min()}-{args.season}"
           + (f"; upcoming: {args.season} week {week}" if week else "; season complete"))
@@ -133,11 +185,7 @@ def main(argv=None) -> int:
     games = games.join(filt)
     games["qb"] = sqb.qb_margins(games, filt)
 
-    strengths = {}
-    for (season, wk), grp in games[games.season >= sqb.SLEEPER_FIRST_SEASON].groupby(["season", "week"]):
-        complete = bool(grp.home_score.notna().all()) and not (season == args.season and wk == week)
-        strengths[(int(season), int(wk))] = sqb.team_strength(
-            sleeper_week(int(season), int(wk), complete, sqb.CACHE_DIR, args.refresh))
+    strengths = {k: sqb.team_strength(rows) for k, rows in sleeper_rows.items()}
     games["sleeper"] = sqb.sleeper_margins(games, strengths)
 
     fitted, last_fit = sqb.blend(games)
@@ -158,7 +206,10 @@ def main(argv=None) -> int:
     shown["ats_result"] = [ats.grade(sqb.ats_pick(m, l), hs - as_, l)
                            if pd.notna(m) and pd.notna(l) and pd.notna(hs) else None
                            for m, l, hs, as_ in zip(shown.blend_margin, shown.line, shown.home_score, shown.away_score)]
-    cols = ["season", "week", "game_id", "gameday", "away_team", "home_team", "away_qb_name", "home_qb_name",
+    shown["kickoff_utc"] = [k.isoformat() if k is not None else None
+                            for k in (ats.kickoff_utc(d, t) for d, t in zip(shown.gameday, shown.gametime))]
+    cols = ["season", "week", "game_id", "gameday", "kickoff_utc", "away_team", "home_team", "away_qb_name",
+            "home_qb_name", "away_qb_source", "home_qb_source",
             "sleeper", "qb", "blend_margin", "p_home", "line", "market_p_home", "home_moneyline",
             "away_moneyline", "ats_pick", "away_score", "home_score", "ats_result"]
     args.out.mkdir(parents=True, exist_ok=True)
@@ -168,6 +219,9 @@ def main(argv=None) -> int:
     backtest = {"by_season": {str(int(s)): sqb.score(g) for s, g in graded.groupby("season")},
                 "all": sqb.score(graded), "break_even": ats.BREAK_EVEN}
     board = shown[shown.home_score.isna()]
+    live = None
+    if args.track:
+        live = track(board, schedule, args.out, pd.Timestamp(now))
     report = {
         "schema": sqb.SCHEMA, "built_utc": now.isoformat(timespec="seconds"), "season": args.season,
         "week": week, "disclaimer": sqb.DISCLAIMER,
@@ -176,6 +230,7 @@ def main(argv=None) -> int:
                      "qb_overrides": overrides},
         "latest_fit": last_fit,
         "backtest": backtest,
+        "live": live,
         "board": [{k: (None if pd.isna(v) else (round(v, 4) if isinstance(v, float) else v))
                    for k, v in r.items()} for r in board[cols].to_dict("records")],
     }
@@ -197,6 +252,11 @@ def main(argv=None) -> int:
             print(f"  {r.away_team} ({r.away_qb_name}) @ {r.home_team} ({r.home_qb_name}): "
                   f"margin {r.blend_margin:+.1f}, P(home) {r.p_home:.3f}, line {line}"
                   + (f", pick {r.ats_pick}" if r.ats_pick else ""))
+    if live is not None:
+        r = live.get("ats_vs_captured_line") or {}
+        print(f"\nlive since {sqb.LIVE_SINCE}: {live['games']} frozen, {live['graded']} graded"
+              + (f"; ATS {r['wins']}-{r['losses']}-{r['pushes']}" if r else "")
+              + f"; {live['pending']} pending")
     print(f"\nwrote {args.out / 'report.json'} and {args.out / 'games.csv'}")
     print(sqb.DISCLAIMER)
     return 0

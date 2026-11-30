@@ -1,0 +1,97 @@
+name: Sleeper + QB blend (live tracking)
+
+# Live tracking of the Sleeper + QB blend research model for the rest of the
+# 2026 season (tools/build_sleeper_qb_blend.py --track). Research only: no
+# demonstrated edge, not betting advice, and nothing on the site reads it.
+#
+# Every run refits the walk-forward model and keeps the latest pregame row for
+# each game not yet kicked off (model/sleeper_qb_blend/live_pending.json). The
+# first run after a kickoff appends the last row captured BEFORE kickoff to the
+# append-only ledger.jsonl, so a delayed run can never change a frozen pick.
+# report.json's "live" block grades the ledger from nflverse final scores.
+#
+# Timing: GitHub has queued scheduled runs by hours (see daily.yml), so there
+# is one run before each game window plus a daily run that freezes, grades and
+# refreshes the board. Times are UTC; kickoffs below are for EST.
+on:
+  schedule:
+    - cron: "13 13 * * *"   # daily: freeze last night's games, grade, refresh the board
+    - cron: "41 22 * * 4"   # Thu: before the 01:15 UTC Thursday game
+    - cron: "26 15 * * 6"   # Sat: before late-season Saturday games
+    - cron: "47 16 * * 0"   # Sun: before the 18:00 UTC early games
+    - cron: "38 19 * * 0"   # Sun: before the 21:05/21:25 UTC late games
+    - cron: "52 23 * * 0"   # Sun: before the 01:20 UTC Sunday night game
+    - cron: "44 22 * * 1"   # Mon: before the 01:15 UTC Monday game
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sleeper-qb-blend
+  cancel-in-progress: false
+
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Stop after the 2026 season
+        id: window
+        run: |
+          if [ "$(date -u +%Y%m%d)" -gt 20270115 ]; then
+            echo "2026 regular season tracking is finished; disable this workflow."
+            echo "active=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "active=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.window.outputs.active == 'true'
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        if: steps.window.outputs.active == 'true'
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+        if: steps.window.outputs.active == 'true'
+
+      # Completed Sleeper weeks never change once cached.
+      - uses: actions/cache@v4
+        if: steps.window.outputs.active == 'true'
+        with:
+          path: backtest_cache/sleeper_qb_blend
+          key: sleeper-qb-blend-${{ github.run_id }}
+          restore-keys: sleeper-qb-blend-
+
+      - name: Run the blend and update the live ledger
+        if: steps.window.outputs.active == 'true'
+        run: |
+          for attempt in 1 2 3; do
+            python tools/build_sleeper_qb_blend.py --season 2026 --track && exit 0
+            echo "::warning::build_sleeper_qb_blend attempt $attempt failed"
+            git checkout -- model/sleeper_qb_blend
+            sleep $((attempt * 60))
+          done
+          echo "::error::the blend failed 3 times; the previous files stay in place"
+          exit 1
+
+      # Only this workflow writes model/sleeper_qb_blend/, so a rebase cannot
+      # conflict; it is retried only to ride out a concurrent data commit.
+      - name: Commit
+        if: steps.window.outputs.active == 'true'
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add model/sleeper_qb_blend
+          git diff --cached --quiet && exit 0
+          git commit -m "data: Sleeper + QB blend live $(date -u +%Y-%m-%dT%H:%MZ)"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep $((attempt * 20))
+          done
+          exit 1
