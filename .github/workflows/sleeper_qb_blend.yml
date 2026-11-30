@@ -60,7 +60,9 @@ jobs:
       - run: pip install -r requirements.txt
         if: steps.window.outputs.active == 'true'
 
-      # Completed Sleeper weeks never change once cached.
+      # Completed Sleeper weeks and completed seasons' nflverse team stats never
+      # change once cached, so a normal run downloads only the current season
+      # (nflverse release downloads are sometimes cut short on runners).
       - uses: actions/cache@v4
         if: steps.window.outputs.active == 'true'
         with:

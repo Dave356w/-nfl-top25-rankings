@@ -289,8 +289,9 @@ with the 2026 week 12 Monday game, and the workflow stops itself after
 latest fit, backtest by season, the upcoming board) and
 `model/sleeper_qb_blend/games.csv` (every game from 2022 with both input
 margins, the blend, P(home), line, no-vig market probability, pick and
-result). Sleeper weeks are cached in `backtest_cache/sleeper_qb_blend/` once
-complete. The first run downloads nflverse data from 2005 and takes a couple
+result). Completed Sleeper weeks and completed seasons' nflverse team stats are
+cached in `backtest_cache/sleeper_qb_blend/`, and each nflverse download is
+retried on its own. The first run downloads nflverse data from 2005 and takes a couple
 of minutes.
 
 To run the composite by hand (the first run downloads play-by-play, injury,
