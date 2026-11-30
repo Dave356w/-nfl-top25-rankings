@@ -81,9 +81,35 @@ def sleeper_week(season: int, week: int, complete: bool, cache_dir: Path, refres
     return slim
 
 
-def load_team_stats(seasons) -> pd.DataFrame:
+def with_retries(fetch, what: str, attempts: int = 4):
+    """nflverse release downloads are sometimes cut short (seen on GitHub runners); retry each one."""
+    for attempt in range(1, attempts + 1):
+        try:
+            return fetch()
+        except Exception as exc:  # noqa: BLE001 - retried, then raised
+            if attempt == attempts:
+                raise
+            print(f"  {what}: attempt {attempt} failed ({str(exc)[:120]}); retrying")
+            time.sleep(5 * attempt)
+
+
+def load_team_stats(seasons, current: int, cache_dir: Path, refresh: bool = False) -> pd.DataFrame:
+    """Weekly team stats, one nflverse file per season, each retried on its own.
+    Completed seasons are cached as parquet; the current season is always refetched."""
     import nflreadpy as nfl
-    ts = _pandas(nfl.load_team_stats(list(seasons), summary_level="week"))
+    frames = []
+    for season in seasons:
+        path = cache_dir / f"team_stats_{season}.parquet"
+        if season < current and path.exists() and not refresh:
+            frames.append(pd.read_parquet(path))
+            continue
+        frame = with_retries(lambda: _pandas(nfl.load_team_stats([season], summary_level="week")),
+                             f"nflverse team stats {season}")
+        if season < current:
+            cache_dir.mkdir(parents=True, exist_ok=True)
+            frame.to_parquet(path, index=False)
+        frames.append(frame)
+    ts = pd.concat(frames, ignore_index=True)
     ts = ts[ts["season_type"].eq("REG")].copy()
     ts["team"] = ts["team"].map(_team)
     dropbacks = (ts.attempts + ts.sacks_suffered).clip(lower=1)
@@ -154,7 +180,8 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     overrides = parse_overrides(args.qb)
 
-    schedule = ats.load_schedule(range(sqb.STATS_FIRST_SEASON, args.season + 1))
+    schedule = with_retries(lambda: ats.load_schedule(range(sqb.STATS_FIRST_SEASON, args.season + 1)),
+                            "nflverse schedules")
     for col in ("home_qb_id", "away_qb_id"):
         schedule.loc[schedule.home_score.isna(), col] = np.nan   # an unplayed game has no recorded starter
     week = target_week(schedule, args.season)
@@ -162,7 +189,7 @@ def main(argv=None) -> int:
     keep = played | (schedule.season.eq(args.season) & schedule.week.eq(week))
     games = schedule[keep].sort_values(["season", "week", "game_id"]).reset_index(drop=True)
 
-    stats = load_team_stats(range(sqb.STATS_FIRST_SEASON, args.season + 1))
+    stats = load_team_stats(range(sqb.STATS_FIRST_SEASON, args.season + 1), args.season, sqb.CACHE_DIR, args.refresh)
     for side, col in (("h", "home_team"), ("a", "away_team")):
         vals = stats.reindex(list(zip(games.game_id, games[col])))
         games[f"{side}_pepa"] = vals["pepa"].to_numpy()
