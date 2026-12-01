@@ -45,6 +45,10 @@ jobs:
       - name: Build synchronized rankings, lineup and Showdown
         env:
           MARKET_DISPLAY: "1"
+          YAHOO_CLIENT_ID: ${{ secrets.YAHOO_CLIENT_ID }}
+          YAHOO_CLIENT_SECRET: ${{ secrets.YAHOO_CLIENT_SECRET }}
+          YAHOO_REFRESH_TOKEN: ${{ secrets.YAHOO_REFRESH_TOKEN }}
+          YAHOO_LEAGUE_ID: ${{ secrets.YAHOO_LEAGUE_ID }}
         run: |
           python run_synced.py \
             ${{ inputs.max_games && format('--showdown-max-games {0}', inputs.max_games) || '' }} \

@@ -212,7 +212,9 @@ def build_synced_payloads(
         rankings_payload, lineup_payload, pool_payload,
         showdown_payloads, showdown_index,
     )
+    league_payload = build_league_payload(lineup_results, snapshot_id)
     return {
+        "league": league_payload,
         "prepared_players": prepared["players"],
         "projection_archive": projection_archive.capture(prepared, cfg, snapshot_id, showdown_payloads),
         "generated_at": generated_at,
@@ -225,6 +227,41 @@ def build_synced_payloads(
         "showdown_index": showdown_index,
         "compared": compared,
     }
+
+
+def build_league_payload(lineup_results: dict, snapshot_id: str) -> dict | None:
+    """Project the Yahoo league from this run's frame; never blocks the other pages.
+
+    Returns None when the Yahoo secrets are not set (the page shows its setup
+    steps), and an error payload when Yahoo fails, so the page says why rather
+    than showing last week's matchups as if current.
+    """
+    from pipeline import league, yahoo_league
+    if not yahoo_league.configured():
+        print("Yahoo league: not configured (YAHOO_CLIENT_ID/SECRET/REFRESH_TOKEN); skipped.")
+        return None
+    try:
+        client = yahoo_league.Client.from_env()
+        raw = yahoo_league.fetch_league(client, os.environ.get("YAHOO_LEAGUE_ID") or None)
+        payload = league.build(raw, lineup_results["yahoo"], lineup_results["context"],
+                               generated_utc=snapshot_id, snapshot_id=snapshot_id)
+        json.dumps(payload, allow_nan=False)
+        print(f"Yahoo league: {payload['league']['name']} week {payload['league']['week']}, "
+              f"{len(payload['matchups'])} matchups, {len(payload['suggestions']['adds'])} "
+              f"suggested adds ({raw['calls']} Yahoo calls).")
+        return payload
+    except Exception as exc:  # a league outage must not take the rankings down
+        traceback.print_exc()
+        return {"schema": 1, "status": "error", "generated_utc": snapshot_id,
+                "snapshot_id": snapshot_id, "error": f"{type(exc).__name__}: {exc}"}
+
+
+def write_league(payload: dict | None, directory: Path) -> None:
+    if payload is None:
+        return
+    directory.mkdir(parents=True, exist_ok=True)
+    (directory / "latest.json").write_text(
+        json.dumps(payload, indent=2, allow_nan=False, default=str) + "\n", encoding="utf-8")
 
 
 def main(argv=None):
@@ -292,6 +329,7 @@ def main(argv=None):
         f"{built['compared']} cross-page projections verified; "
         f"{len(ranking_entries)} ranking and {len(lineup_entries)} lineup run(s) archived."
     )
+    write_league(built.get("league"), site / "data" / "league")
     _publish_ats_research(built, site / "data" / "ats")
     _write_conflict_summary(built["lineup"])
     return 0

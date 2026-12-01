@@ -342,6 +342,8 @@ def _finish_lineup(
         "bench": bench,
         "context": context,
         "excluded": excluded,
+        # The Yahoo league page projects every league player from this frame.
+        "yahoo": yahoo,
     }
 
     # The add pool only feeds the page's roster editor, so it degrades without

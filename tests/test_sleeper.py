@@ -61,14 +61,22 @@ def yahoo_pool(rows):
 class ProjectionParsingTests(unittest.TestCase):
     def test_the_dict_of_stats_shape(self):
         frame = sleeper.projection_frame({"1": {"pts_half_ppr": 12.3}, "2": {"pts_ppr": 9.0}})
-        self.assertEqual(frame.to_dict("records"), [{"player_id": "1", "Sleeper_FP": 12.3}])
+        self.assertEqual(frame[["player_id", "Sleeper_FP"]].to_dict("records"),
+                         [{"player_id": "1", "Sleeper_FP": 12.3}])
+
+    def test_projected_receptions_ride_along(self):
+        frame = sleeper.projection_frame({"1": {"pts_half_ppr": 12.3, "rec": 5.4},
+                                          "2": {"pts_half_ppr": 3.0}})
+        self.assertEqual(frame.set_index("player_id")["Sleeper_Rec"].get("1"), 5.4)
+        self.assertTrue(pd.isna(frame.set_index("player_id")["Sleeper_Rec"].get("2")))
 
     def test_the_list_of_rows_shape(self):
         frame = sleeper.projection_frame([
             {"player_id": "1", "stats": {"pts_half_ppr": "4.5"}},
             {"player_id": None, "stats": {"pts_half_ppr": 1.0}},
         ])
-        self.assertEqual(frame.to_dict("records"), [{"player_id": "1", "Sleeper_FP": 4.5}])
+        self.assertEqual(frame[["player_id", "Sleeper_FP"]].to_dict("records"),
+                         [{"player_id": "1", "Sleeper_FP": 4.5}])
 
     def test_the_mean_is_rounded_to_cents_once_at_the_source(self):
         frame = sleeper.projection_frame({"1": {"pts_half_ppr": 15.525}})

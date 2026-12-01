@@ -320,7 +320,8 @@ python pipeline/boxscore_composite.py --self-test   # the notebook's offline che
 
 The site then lives at <https://dave356w.github.io/-nfl-top25-rankings/>.
 
-No secrets or API keys are needed. Every feed the pipeline reads is public.
+No secrets or API keys are needed. Every feed the pipeline reads is public;
+the optional [Yahoo league page](#yahoo-league-page) is the one exception.
 
 ## Schedule
 
@@ -670,6 +671,53 @@ says why, and still drops and benches.
 Sleeper's projection is **half-PPR**. Check a close call against your league's
 scoring, and check the injury news yourself — a run's injury status is only as
 current as its Sleeper pull.
+
+## Yahoo league page
+
+[`/league.html`](https://dave356w.github.io/-nfl-top25-rankings/league.html)
+reads your Yahoo season-long league and projects the week with the same
+numbers every other page uses:
+
+- **My matchup**: your team against this week's opponent, both as the lineups
+  are set in Yahoo and at each roster's best possible lineup, with a win
+  probability (independent normal totals, spreads from the depth-calibrated
+  ranges) beside Yahoo's own projection.
+- **Lineup changes**: start/sit moves from your set lineup to the best one.
+- **Waiver & free-agent adds**: every available player (Yahoo `status=A`,
+  free agents and waivers, deepest at RB/WR) is tried in your roster against
+  every drop; anyone who raises your best lineup's projection is listed with the
+  drop that costs least. Ties drop the least-rostered player, and a drop of a
+  widely rostered player is flagged, because a one-week projection cannot see
+  later weeks.
+- **All matchups** and **best available** by position.
+
+`pipeline/yahoo_league.py` fetches (settings, teams, scoreboard, every roster,
+available players, ownership and this week's points); `pipeline/league.py`
+projects each player through `lineup_optimizer.build_roster`, matched by
+Yahoo id via Sleeper's `yahoo_id`. Roster slots come from the league settings
+(`W/R/T`, `W/R`, superflex and so on). A league that scores receptions other
+than half a point gets each mean rescaled with Sleeper's projected receptions.
+Once a game kicks off, a player's Yahoo points so far replace the matching
+share of his projection and he is locked where he sits.
+
+### Connecting the league (one time)
+
+Yahoo's league API needs OAuth, so this is the one part of the site that needs
+secrets. Without them the build skips the league and the page shows these steps.
+
+1. Create an app at <https://developer.yahoo.com/apps/create/> with
+   *Fantasy Sports: Read* and redirect URI `oob`.
+2. Locally: `python tools/yahoo_auth.py --client-id <id>`, open the link,
+   approve, paste the code. It prints a refresh token and your leagues.
+3. Add repository secrets `YAHOO_CLIENT_ID`, `YAHOO_CLIENT_SECRET`,
+   `YAHOO_REFRESH_TOKEN`, and `YAHOO_LEAGUE_ID` if you are in more than one
+   NFL league.
+
+The workflows pass these to `run_synced.py`, which writes
+`site/data/league/latest.json`. A Yahoo failure never blocks the other pages:
+the file then carries `status: "error"` and the page says why. The league data
+(team names, rosters) is published with the site, so it is public whenever
+the repository and Pages are; manager names are not included.
 
 ## How this maps to the notebook
 
