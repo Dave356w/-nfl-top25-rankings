@@ -40,7 +40,9 @@ var LeaguePaste = (function () {
   /* Pasted text as one lowercase, punctuation-free line of words. */
   function flatten(text) {
     var v = String(text || "").normalize("NFKD").replace(/[̀-ͯ]/g, "");
-    v = v.replace(/[*+.'’]/g, "").replace(/[^A-Za-z0-9]+/g, " ");
+    // Same characters `normalize` deletes, so "Smith-Njigba" stays one word;
+    // a spaced dash ("Det - RB") is still a separator.
+    v = v.replace(/(\w)-(?=\w)/g, "$1").replace(/[*+.'’]/g, "").replace(/[^A-Za-z0-9]+/g, " ");
     return " " + v.trim().toLowerCase() + " ";
   }
 
@@ -157,9 +159,114 @@ var LeaguePaste = (function () {
     return out.slice(0, limit || 15);
   }
 
+  // ---------------------------------------------------- Yahoo player list
+  /* A page saved from Chrome: plain HTML, or MHTML (Ctrl+S), possibly of the
+   * view-source tab. Returns the page's own HTML source. */
+  function pageSource(text) {
+    var t = String(text || "");
+    if (/^\s*From:|MIME-Version:/i.test(t.slice(0, 2000)) && /multipart\/related/i.test(t.slice(0, 4000))) {
+      t = mhtmlHtml(t);
+    }
+    if (t.indexOf('class="line-content"') >= 0) t = viewSource(t);
+    return t;
+  }
+
+  function mhtmlHtml(t) {
+    var b = /boundary="([^"]+)"/i.exec(t);
+    var parts = b ? t.split("--" + b[1]) : [t];
+    for (var i = 0; i < parts.length; i++) {
+      var part = parts[i], split = part.search(/\r?\n\r?\n/);
+      if (split < 0) continue;
+      var head = part.slice(0, split), body = part.slice(split).replace(/^\s+/, "");
+      if (!/Content-Type:\s*text\/html/i.test(head)) continue;
+      return /quoted-printable/i.test(head) ? quotedPrintable(body) : body;
+    }
+    return t;
+  }
+
+  function quotedPrintable(body) {
+    var soft = body.replace(/=\r?\n/g, ""), bytes = [];
+    for (var i = 0; i < soft.length; i++) {
+      var c = soft.charAt(i);
+      if (c === "=" && /^[0-9A-F]{2}$/i.test(soft.substr(i + 1, 2))) {
+        bytes.push(parseInt(soft.substr(i + 1, 2), 16)); i += 2;
+      } else {
+        bytes.push(soft.charCodeAt(i) & 0xff);
+      }
+    }
+    return new TextDecoder("utf-8").decode(new Uint8Array(bytes));
+  }
+
+  function entities(s) {
+    return String(s).replace(/&#x([0-9a-f]+);/gi, function (_m, h) { return String.fromCodePoint(parseInt(h, 16)); })
+      .replace(/&#(\d+);/g, function (_m, d) { return String.fromCodePoint(+d); })
+      .replace(/&nbsp;/g, " ").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
+      .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+  }
+
+  function text(html) {
+    return entities(String(html).replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
+  }
+
+  /* Chrome's view-source page wraps each source line in a table cell. */
+  function viewSource(t) {
+    var out = [], re = /<td class="line-content">([\s\S]*?)<\/td><\/tr>/g, m;
+    while ((m = re.exec(t))) out.push(entities(m[1].replace(/<[^>]+>/g, "")));
+    return out.join("\n");
+  }
+
+  /* Rows of Yahoo's league Players page: who each player is, who owns him
+   * (a team number and name, or waivers/free agent), and % rostered.
+   * Each row is sliced from one player name to the next, because weather
+   * tooltips carry table markup of their own. */
+  function yahooPlayers(source, index) {
+    var src = pageSource(source);
+    var starts = [], re = /ysf-player-name/g, m;
+    while ((m = re.exec(src))) starts.push(m.index);
+    var mine = /[?&](?:amp;)?mid=(\d+)/.exec(src);
+    var result = { myTeamId: mine ? mine[1] : null, teams: {}, players: [], unmatched: [] };
+    starts.forEach(function (start, k) {
+      var row = src.slice(start, k + 1 < starts.length ? starts[k + 1] : start + 20000)
+        .replace(/data-tooltip="[^"]*"/g, "");
+      var name = /<a [^>]*class="[^"]*\bname\b[^"]*"[^>]*>([^<]+)<\/a>/.exec(row);
+      var tag = /<span class="Fz-xxs">([^<]+)<\/span>/.exec(row);
+      if (!name) return;
+      var owner = /class="Ta-start Nowrap Bdrend[^"]*"><div[^>]*>([\s\S]*?)<\/div><\/td>/.exec(row);
+      var ownerHtml = owner ? owner[1] : "";
+      var link = /href="\/f1\/\d+\/(\d+)"/.exec(ownerHtml);
+      var status = text(ownerHtml);
+      var pct = /<div\s*>(\d+)%<\/div>/.exec(row);
+      var label = entities(name[1]).trim() + "\n" + (tag ? entities(tag[1]) : "");
+      var hit = parse(label, index)[0];
+      var yid = /data-ys-playerid="(\d+)"/.exec(row);
+      var entry = {
+        key: hit ? hit.key : null, name: entities(name[1]).trim(), yahooId: yid ? yid[1] : null,
+        team: link ? link[1] : null, status: link ? null : (status || "FA"),
+        percentOwned: pct ? +pct[1] : null
+      };
+      if (link) result.teams[link[1]] = status;
+      if (hit) result.players.push(entry); else result.unmatched.push(entry.name);
+    });
+    return result;
+  }
+
+  /* Several loaded pages as one view; a later page wins for the same player. */
+  function mergeLists(lists) {
+    var merged = { myTeamId: null, teams: {}, players: {}, unmatched: [] };
+    lists.forEach(function (list) {
+      if (!list) return;
+      merged.myTeamId = list.myTeamId || merged.myTeamId;
+      Object.keys(list.teams || {}).forEach(function (id) { merged.teams[id] = list.teams[id]; });
+      (list.players || []).forEach(function (p) { merged.players[p.key] = p; });
+      merged.unmatched = merged.unmatched.concat(list.unmatched || []);
+    });
+    return merged;
+  }
+
   return {
     normalize: normalize, buildIndex: buildIndex, parse: parse, lineup: lineup,
-    winProbability: winProbability, adds: adds, sd: sd
+    winProbability: winProbability, adds: adds, sd: sd,
+    pageSource: pageSource, yahooPlayers: yahooPlayers, mergeLists: mergeLists
   };
 })();
 

@@ -146,3 +146,90 @@ class LeaguePasteTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def yahoo_row(pid, name, tag, owner_html, pct, tooltip=False):
+    """One row in the shape of Yahoo's league Players page (names are made up)."""
+    weather = ('<span class="tooltip" data-tooltip="<table><tr><td>Rain</td></tr></table>" />'
+               if tooltip else "")
+    return (
+        f'<tr><td class="Alt Ta-start player Bdrend"><div class="ysf-player-name Nowrap Relative Lh-xs">'
+        f'<a class="Nowrap name F-link playernote" href="https://sports.yahoo.com/nfl/players/{pid}" '
+        f'data-ys-playerid="{pid}" title="{name}">{name}</a>'
+        f'<span class="D-b"><span class="Fz-xxs">{tag}</span> </span></div>'
+        f'<div class="ysf-player-detail">Sun 1:00 pm{weather}</div></td>'
+        f'<td style="min-width: 65px;" class="Ta-start Nowrap Bdrend"><div style="x">{owner_html}</div></td>'
+        f'<td class="Ta-end Nowrap"><div >{pct}%</div></td></tr>')
+
+
+YAHOO_PAGE = (
+    '<html><a href="/f1/999/addplayerwatch?mid=4&amp;apid=1">watch</a><table>'
+    + yahoo_row(1, "C.J. Stroud", "Hou - QB", '<a href="/f1/999/4">My Squad</a>', 93, tooltip=True)
+    + yahoo_row(2, "Josh Allen", "Buf - QB", '<a href="/f1/999/7">Rival &amp; Co</a>', 100)
+    + yahoo_row(3, "Waiver Back", "Dal - RB", "W (Dec 2)", 14)
+    + yahoo_row(4, "Ja&#39;Marr Chase", "Cin - WR", "FA", 40)
+    + yahoo_row(5, "Jacksonville", "Jax - DEF", '<a href="/f1/999/7">Rival &amp; Co</a>', 60)
+    + yahoo_row(6, "Nobody Projected", "Sea - WR", "FA", 1)
+    + "</table></html>")
+
+
+def view_source_mhtml(source):
+    """What Chrome saves from a view-source tab with Ctrl+S: MHTML, quoted-printable."""
+    import html as h
+    import quopri
+    cells = "".join(f'<tr><td class="line-number" value="{i}"></td><td class="line-content">'
+                    f'<span>{h.escape(line)}</span></td></tr>'
+                    for i, line in enumerate(source.split("\n"), 1))
+    body = quopri.encodestring(f"<html><body><table>{cells}</table></body></html>".encode()).decode()
+    return ("From: <Saved by Blink>\nMIME-Version: 1.0\nContent-Type: multipart/related;\n"
+            '\ttype="text/html";\n\tboundary="----B----"\n\n\n------B----\nContent-Type: text/html\n'
+            "Content-Transfer-Encoding: quoted-printable\n\n" + body + "\n------B------\n")
+
+
+LIST_SCRIPT = r"""
+const P = require(process.argv[1]);
+const input = JSON.parse(require('fs').readFileSync(0, 'utf8'));
+const index = P.buildIndex(input.rows);
+const out = {};
+for (const [name, text] of Object.entries(input.pages)) {
+  const r = P.yahooPlayers(text, index);
+  out[name] = {my: r.myTeamId, teams: r.teams, unmatched: r.unmatched,
+               players: r.players.map(p => [p.key, p.team, p.status, p.percentOwned])};
+}
+const merged = P.mergeLists([P.yahooPlayers(input.pages.plain, index),
+  {myTeamId: null, teams: {"9": "Late Team"}, players: [{key: "waiver back", team: "9", status: null}], unmatched: []}]);
+out.merged = {my: merged.myTeamId, teams: Object.keys(merged.teams).sort(), waiver: merged.players["waiver back"].team};
+console.log(JSON.stringify(out));
+"""
+
+
+@unittest.skipUnless(NODE, "node is not installed")
+class YahooPlayerListTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        payload = {"rows": ROWS, "pages": {"plain": YAHOO_PAGE, "mhtml": view_source_mhtml(YAHOO_PAGE)}}
+        result = subprocess.run([NODE, "-e", LIST_SCRIPT, str(ROOT / "site" / "league-paste.js")],
+                                input=json.dumps(payload), capture_output=True, text=True, check=True)
+        cls.out = json.loads(result.stdout)
+
+    def test_rows_carry_owner_waivers_free_agents_and_percent_rostered(self):
+        self.assertEqual(self.out["plain"]["players"], [
+            ["cj stroud", "4", None, 93],
+            ["josh allen", "7", None, 100],
+            ["waiver back", None, "W (Dec 2)", 14],
+            ["jamarr chase", None, "FA", 40],
+            ["jacksonville jaguars", "7", None, 60],
+        ])
+
+    def test_my_team_and_team_names_come_from_the_page(self):
+        self.assertEqual(self.out["plain"]["my"], "4")
+        self.assertEqual(self.out["plain"]["teams"], {"4": "My Squad", "7": "Rival & Co"})
+
+    def test_players_the_site_does_not_project_are_reported(self):
+        self.assertEqual(self.out["plain"]["unmatched"], ["Nobody Projected"])
+
+    def test_a_saved_view_source_mhtml_reads_the_same(self):
+        self.assertEqual(self.out["mhtml"], self.out["plain"])
+
+    def test_later_pages_update_earlier_ones(self):
+        self.assertEqual(self.out["merged"], {"my": "4", "teams": ["4", "7", "9"], "waiver": "9"})

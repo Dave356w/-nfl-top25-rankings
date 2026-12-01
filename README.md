@@ -712,7 +712,13 @@ own team defaults to `lineup_roster.json`. Paste Yahoo's available-players list
 for waiver suggestions, and add other matchups as you like. Pastes are kept in
 the browser's `localStorage`. Lineups are each roster's best, since a pasted
 page does not say who is started; projections are the site's half-PPR means.
-`tests/test_league_paste.py` drives the script through Node.
+You can also load the league's **Players** page saved from Chrome (Ctrl+S,
+or Ctrl+S on its view-source tab; HTML or MHTML). Each row there carries the
+owner team, waiver (`W (Dec 2)`) or free-agent status and % rostered, so a
+loaded page marks who is available, fills the opponent picker with the
+league's teams, and shows waiver dates on the add suggestions. Each page holds
+25 players; load several for more. Nothing from Yahoo is committed: it stays
+in the browser. `tests/test_league_paste.py` drives the script through Node.
 
 ### Connecting the league (one time)
 

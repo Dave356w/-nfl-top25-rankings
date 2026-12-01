@@ -123,6 +123,8 @@ input[type=text]{margin-bottom:6px}
 .found{font-size:12.5px; color:var(--ink-2); margin-top:6px}
 .found.none{color:var(--warn)}
 .other{margin-bottom:12px}
+select{width:100%; font:inherit; font-size:13.5px; color:var(--ink); background:var(--panel-2);
+  border:1px solid var(--line); border-radius:9px; padding:7px 10px; margin-bottom:6px}
 .other .head{display:flex; justify-content:space-between; align-items:center; margin-bottom:8px}
 @media (max-width:640px){
   .hero{grid-template-columns:1fr; text-align:left}
@@ -192,6 +194,19 @@ input[type=text]{margin-bottom:6px}
   </main>
 
   <section id="paste" hidden>
+    <h2>Yahoo player list <span class="note">fills rosters and availability from Yahoo's league Players page</span></h2>
+    <div class="card pad">
+      <div class="meta">In Yahoo open <strong>Players</strong>, set Status to <em>All Players</em>, then save the page with
+        <strong>Ctrl+S</strong> (or Ctrl+U, then Ctrl+S on the source) and load it here. Each page holds 25 players,
+        and you can load several. For waivers, save Status <em>All Available</em> pages; for your opponent, also
+        paste their team page below, since one Players page rarely holds a whole roster.</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:center">
+        <label class="btn" for="p-file" style="margin:0">Load saved Yahoo page(s)…</label>
+        <input type="file" id="p-file" accept=".mhtml,.mht,.html,.htm,.txt" multiple hidden>
+        <button class="btn" id="p-file-clear" type="button">Forget loaded list</button>
+      </div>
+      <div class="found" id="p-list-found"></div>
+    </div>
     <h2>Rosters <span class="note">open a team in Yahoo, press Ctrl+A then Ctrl+C, and paste here · saved in this browser</span></h2>
     <div class="card pad paste-grid">
       <div>
@@ -202,6 +217,7 @@ input[type=text]{margin-bottom:6px}
       </div>
       <div>
         <label for="p-opp-name">Opponent</label>
+        <select id="p-opp-team" class="team-pick" hidden></select>
         <input type="text" id="p-opp-name" placeholder="Opponent">
         <textarea id="p-opp" placeholder="Paste your opponent's Yahoo team page"></textarea>
         <div class="found" id="p-opp-found"></div>
@@ -302,7 +318,11 @@ input[type=text]{margin-bottom:6px}
       : "both teams as their lineups are set in Yahoo";
     $("my-matchup").innerHTML = `<div class="pad">
         <div class="hero">${side(me, false)}<div class="vs">vs</div>${side(them, true)}</div>
-        <div class="prob">${probBar(me, them, probKey)}</div>
+        <div class="prob">${mode === "paste" && (me.empty_slots || them.empty_slots)
+          ? `<div class="meta" style="color:var(--warn)">⚠ ${esc((them.empty_slots ? them : me).name)}'s roster looks incomplete ` +
+            `(${(them.empty_slots ? them : me).empty_slots} empty slot${(them.empty_slots ? them : me).empty_slots > 1 ? "s" : ""}), so no win odds yet. ` +
+            `Paste their Yahoo team page below, or load more Yahoo pages.</div>`
+          : probBar(me, them, probKey)}</div>
         <div class="toggle" ${mode === "paste" ? "hidden" : ""}>
           <button class="btn" data-view="set" aria-pressed="${view === "set"}">As set in Yahoo</button>
           <button class="btn" data-view="best" aria-pressed="${view === "best"}">Best lineups</button>
@@ -354,7 +374,9 @@ input[type=text]{margin-bottom:6px}
         <span class="tp">${fmt(t.set?.mean)} <span class="meta">(best ${fmt(t.best?.mean)})</span></span></div>`;
       return `<details class="card pad"><summary>
           ${line(a)}${line(b)}
-          <div class="prob">${probBar(a, b, "win_probability")}</div>
+          <div class="prob">${mode === "paste" && (a.empty_slots || b.empty_slots)
+            ? `<div class="meta" style="color:var(--warn)">roster incomplete: no odds yet</div>`
+            : probBar(a, b, "win_probability")}</div>
           ${(a.empty_slots || b.empty_slots) ? `<div class="meta"><span class="pill bad">empty slots</span></div>` : ""}
           <div class="more">Show lineups</div></summary>
         <div class="pair" style="margin-top:10px"><div class="scroll">${lineupTable(a, "set")}</div><div class="scroll">${lineupTable(b, "set")}</div></div>
@@ -431,6 +453,64 @@ input[type=text]{margin-bottom:6px}
       : "No projected players found in this text. Copy the whole team page (Ctrl+A, Ctrl+C).";
   }
 
+  // ---- Yahoo player list (saved Players page)
+  const listTeams = () => Object.entries((saved.list || {}).teams || {})
+    .filter(([id]) => id !== (saved.list || {}).myTeamId)
+    .sort((a, b) => a[1].localeCompare(b[1]));
+  function teamSelect(i, field, value) {
+    if (!listTeams().length) return "";
+    return `<select data-o="${i}" data-f="${field}"><option value="">Pick a team from the Yahoo list…</option>` +
+      listTeams().map(([id, name]) => `<option value="${esc(id)}" ${id === value ? "selected" : ""}>${esc(name)}</option>`).join("") +
+      `</select>`;
+  }
+  function listRows(teamId) {
+    if (!teamId || !saved.list) return [];
+    return Object.values(saved.list.players).filter((p) => p.team === teamId)
+      .map((p) => paste.index.byKey[p.key]).filter(Boolean);
+  }
+  const union = (a, b) => { const seen = new Set(a.map((r) => r.key)); return a.concat(b.filter((r) => !seen.has(r.key))); };
+  function availability(row) {
+    const p = saved.list && saved.list.players[row.key];
+    if (!p) return {};
+    const w = /^W\s*\(([^)]*)\)/.exec(p.status || "");
+    return {percent_owned: p.percentOwned, ownership_type: w ? "waivers" : p.status ? "freeagents" : null,
+            waiver_date: w ? w[1] : null};
+  }
+  function renderList() {
+    const list = saved.list;
+    const sel = $("p-opp-team");
+    if (!list) { $("p-list-found").textContent = ""; sel.hidden = true; return; }
+    const players = Object.values(list.players);
+    const avail = players.filter((p) => !p.team).length;
+    const mine = list.myTeamId && list.teams[list.myTeamId];
+    $("p-list-found").className = "found";
+    $("p-list-found").textContent = `Loaded ${players.length} players from ${list.pages} page(s): ` +
+      `${Object.keys(list.teams).length} teams, ${avail} available.` + (mine ? ` Your team: ${mine}.` : "") +
+      (list.unmatched.length ? ` Not projected by this site: ${list.unmatched.slice(0, 8).join(", ")}${list.unmatched.length > 8 ? "…" : ""}.` : "");
+    sel.hidden = !listTeams().length;
+    sel.innerHTML = `<option value="">Pick your opponent from the Yahoo list…</option>` +
+      listTeams().map(([id, name]) => `<option value="${esc(id)}" ${id === saved.oppTeam ? "selected" : ""}>${esc(name)}</option>`).join("");
+  }
+  async function loadFiles(files) {
+    const lists = [];
+    for (const file of files) {
+      const parsed = P.yahooPlayers(await file.text(), paste.index);
+      if (parsed.players.length || parsed.unmatched.length) lists.push(parsed);
+    }
+    if (!lists.length) {
+      $("p-list-found").className = "found none";
+      $("p-list-found").textContent = "No Yahoo player rows found in that file. Save the league's Players page (Ctrl+S).";
+      return;
+    }
+    const prev = saved.list ? [{myTeamId: saved.list.myTeamId, teams: saved.list.teams,
+                                players: Object.values(saved.list.players), unmatched: saved.list.unmatched}] : [];
+    const merged = P.mergeLists(prev.concat(lists));
+    merged.unmatched = [...new Set(merged.unmatched)];
+    merged.pages = (saved.list ? saved.list.pages : 0) + lists.length;
+    merged.loadedAt = new Date().toISOString();
+    saved.list = merged; persist(); renderList(); renderOthers(); computePaste();
+  }
+
   function team(key, name, rows, mine) {
     const lu = P.lineup(rows, paste.rules);
     const seats = lu.starters.map((r) => view_(r, r.slot));
@@ -453,30 +533,48 @@ input[type=text]{margin-bottom:6px}
   function computePaste() {
     const myText = $("p-my").value, oppText = $("p-opp").value, faText = $("p-fa").value;
     const myRows = myText.trim() ? P.parse(myText, paste.index) : paste.myDefault;
-    const oppRows = P.parse(oppText, paste.index);
+    const oppRows = union(listRows(saved.oppTeam), P.parse(oppText, paste.index));
     const faRows = P.parse(faText, paste.index);
     $("p-my-found").className = "found";
     if (myText.trim()) foundLine("p-my-found", myText, myRows);
     else $("p-my-found").textContent = `Using your roster from My lineup (${myRows.length} players).`;
-    foundLine("p-opp-found", oppText, oppRows);
+    foundLine("p-opp-found", oppText, P.parse(oppText, paste.index));
+    if (saved.oppTeam && saved.list) {
+      const fromList = listRows(saved.oppTeam).length;
+      $("p-opp-found").className = "found";
+      $("p-opp-found").textContent = `${fromList} player(s) from the Yahoo list` +
+        (oppText.trim() ? `, plus the pasted page: ${oppRows.length} in all.` : ". Paste their team page too for the full roster.");
+    }
     foundLine("p-fa-found", faText, faRows);
 
-    const me = team("me", $("p-my-name").value.trim() || "My team", myRows, true);
-    const opp = team("opp", $("p-opp-name").value.trim() || "Opponent", oppRows, false);
+    const listTeam = (id) => id && saved.list ? saved.list.teams[id] : null;
+    const myName = $("p-my-name").value.trim() || listTeam(saved.list && saved.list.myTeamId) || "My team";
+    const me = team("me", myName, myRows, true);
+    const opp = team("opp", $("p-opp-name").value.trim() || listTeam(saved.oppTeam) || "Opponent", oppRows, false);
     const matchups = [pair(me, opp)];
     const rostered = new Set(myRows.concat(oppRows).map((r) => r.key));
     saved.others.forEach((o, i) => {
-      const a = P.parse(o.aText || "", paste.index), b = P.parse(o.bText || "", paste.index);
+      const a = union(listRows(o.aTeam), P.parse(o.aText || "", paste.index));
+      const b = union(listRows(o.bTeam), P.parse(o.bText || "", paste.index));
       a.concat(b).forEach((r) => rostered.add(r.key));
       foundLine(`p-o${i}-a-found`, o.aText || "", a);
       foundLine(`p-o${i}-b-found`, o.bText || "", b);
       if (a.length && b.length) {
-        matchups.push(pair(team(`o${i}a`, o.aName || "Team A", a, false), team(`o${i}b`, o.bName || "Team B", b, false)));
+        matchups.push(pair(team(`o${i}a`, o.aName || listTeam(o.aTeam) || "Team A", a, false),
+                           team(`o${i}b`, o.bName || listTeam(o.bTeam) || "Team B", b, false)));
       }
     });
-    const available = faRows.filter((r) => !rostered.has(r.key));
+    if (saved.list) {
+      Object.values(saved.list.players).forEach((p) => { if (p.team) rostered.add(p.key); });
+    }
+    const listAvailable = saved.list ? Object.values(saved.list.players).filter((p) => !p.team)
+      .map((p) => paste.index.byKey[p.key]).filter(Boolean) : [];
+    const available = union(faRows, listAvailable).filter((r) => !rostered.has(r.key))
+      .map((r) => Object.assign({}, r, availability(r)));
     const adds = P.adds(myRows, available, paste.rules).map((a) => ({
       add: view_(a.add), drop: view_(a.drop), gain: a.gain,
+      waivers: a.add.ownership_type ? a.add.ownership_type === "waivers" : undefined,
+      waiver_date: a.add.waiver_date,
       drop_warning: a.drop.unavailable ? `${a.drop.player} is not projected this week -- check his value beyond this week before dropping` : null}));
     const byPos = {};
     ["QB", "RB", "WR", "TE", "K", "DEF"].forEach((pos) => {
@@ -486,7 +584,7 @@ input[type=text]{margin-bottom:6px}
     data = {
       status: "ok", generated_utc: paste.lineup.generated_utc, projection: paste.lineup.projection?.method,
       league: {name: "Pasted rosters", season: paste.lineup.season, week: paste.lineup.week},
-      my_team_key: "me", matchups, faCount: faRows.length,
+      my_team_key: "me", matchups, faCount: available.length,
       suggestions: {lineup: [], adds}, available: byPos, notes: [],
     };
     render();
@@ -500,14 +598,14 @@ input[type=text]{margin-bottom:6px}
         <div class="head"><strong>Matchup ${i + 2}</strong>
           <button class="btn" type="button" data-remove="${i}">Remove</button></div>
         <div class="paste-grid">
-          <div><input type="text" data-o="${i}" data-f="aName" placeholder="Team A" value="${esc(o.aName || "")}">
+          <div>${teamSelect(i, "aTeam", o.aTeam)}<input type="text" data-o="${i}" data-f="aName" placeholder="Team A" value="${esc(o.aName || "")}">
             <textarea data-o="${i}" data-f="aText" placeholder="Paste Team A's Yahoo page">${esc(o.aText || "")}</textarea>
             <div class="found" id="p-o${i}-a-found"></div></div>
-          <div><input type="text" data-o="${i}" data-f="bName" placeholder="Team B" value="${esc(o.bName || "")}">
+          <div>${teamSelect(i, "bTeam", o.bTeam)}<input type="text" data-o="${i}" data-f="bName" placeholder="Team B" value="${esc(o.bName || "")}">
             <textarea data-o="${i}" data-f="bText" placeholder="Paste Team B's Yahoo page">${esc(o.bText || "")}</textarea>
             <div class="found" id="p-o${i}-b-found"></div></div>
         </div></div>`).join("");
-    $("p-others").querySelectorAll("[data-o]").forEach((el) => el.addEventListener("input", () => {
+    $("p-others").querySelectorAll("[data-o]").forEach((el) => el.addEventListener(el.tagName === "SELECT" ? "change" : "input", () => {
       saved.others[+el.dataset.o][el.dataset.f] = el.value; persist(); later();
     }));
     $("p-others").querySelectorAll("[data-remove]").forEach((el) => el.addEventListener("click", () => {
@@ -541,15 +639,21 @@ input[type=text]{margin-bottom:6px}
         $(id).value = saved[key] || "";
         $(id).addEventListener("input", () => { saved[key] = $(id).value; persist(); later(); });
       });
+    $("p-file").addEventListener("change", (e) => { loadFiles([...e.target.files]); e.target.value = ""; });
+    $("p-file-clear").addEventListener("click", () => {
+      delete saved.list; delete saved.oppTeam; persist(); renderList(); renderOthers(); computePaste();
+    });
+    $("p-opp-team").addEventListener("change", () => { saved.oppTeam = $("p-opp-team").value; persist(); computePaste(); });
     $("p-add").addEventListener("click", () => {
       saved.others.push({aName: "", aText: "", bName: "", bText: ""}); persist(); renderOthers(); computePaste();
     });
     $("p-clear").addEventListener("click", () => {
       if (!confirm("Clear every pasted roster on this page?")) return;
-      saved = {others: []}; persist();
+      saved = {others: [], list: saved.list}; persist();
       ["p-my", "p-opp", "p-fa", "p-my-name", "p-opp-name"].forEach((id) => { $(id).value = ""; });
       renderOthers(); computePaste();
     });
+    renderList();
     renderOthers();
     computePaste();
   }
