@@ -716,7 +716,11 @@ You can also load the league's **Players** page saved from Chrome (Ctrl+S,
 or Ctrl+S on its view-source tab; HTML or MHTML). Each row there carries the
 owner team, waiver (`W (Dec 2)`) or free-agent status and % rostered, so a
 loaded page marks who is available, fills the opponent picker with the
-league's teams, and shows waiver dates on the add suggestions. Each page holds
+league's teams, and shows waiver dates on the add suggestions. A saved **team
+page** is better still: it is that team's whole roster with the slot each
+player is set in. Your own team page replaces `lineup_roster.json` and turns on
+start/sit suggestions; its navigation names every team in the league, and once
+every team's page is loaded, anyone on none of them counts as available. Each page holds
 25 players; load several for more. Nothing from Yahoo is committed: it stays
 in the browser. `tests/test_league_paste.py` drives the script through Node.
 
