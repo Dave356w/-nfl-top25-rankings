@@ -114,11 +114,24 @@ details summary::-webkit-details-marker{display:none}
 .setup ol{padding-left:20px} .setup li{margin:6px 0}
 code{font-family:var(--mono); font-size:12.5px; background:var(--line-soft); padding:1px 5px; border-radius:5px}
 .gain{color:var(--good); font-weight:650}
+.paste-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+.paste-grid label, .field label{display:block; font-size:12.5px; color:var(--ink-2); font-weight:600; margin-bottom:4px}
+input[type=text], textarea{width:100%; font:inherit; font-size:13.5px; color:var(--ink); background:var(--panel-2);
+  border:1px solid var(--line); border-radius:9px; padding:8px 10px}
+textarea{min-height:96px; resize:vertical; font-family:var(--mono); font-size:12.5px}
+input[type=text]{margin-bottom:6px}
+.found{font-size:12.5px; color:var(--ink-2); margin-top:6px}
+.found.none{color:var(--warn)}
+.other{margin-bottom:12px}
+select{width:100%; font:inherit; font-size:13.5px; color:var(--ink); background:var(--panel-2);
+  border:1px solid var(--line); border-radius:9px; padding:7px 10px; margin-bottom:6px}
+.other .head{display:flex; justify-content:space-between; align-items:center; margin-bottom:8px}
 @media (max-width:640px){
   .hero{grid-template-columns:1fr; text-align:left}
   .side.right{text-align:left}
   .vs{display:none}
   .pair{grid-template-columns:1fr}
+  .paste-grid{grid-template-columns:1fr}
   .pair > div + div{border-left:0; border-top:1px solid var(--line)}
   .hide-sm{display:none}
 }
@@ -141,8 +154,9 @@ code{font-family:var(--mono); font-size:12.5px; background:var(--line-soft); pad
 
   <div class="status" id="status" hidden></div>
 
-  <section id="setup" class="card pad setup" hidden>
-    <strong id="setup-title">Connect your Yahoo league</strong>
+  <details id="setup" class="card pad setup" hidden>
+    <summary><strong id="setup-title">Automatic Yahoo sync</strong>
+      <span class="meta" id="setup-note">— waiting on Yahoo's Fantasy API approval; paste rosters below meanwhile</span></summary>
     <p id="setup-error" class="meta" hidden></p>
     <ol>
       <li>Create a Yahoo app at <a href="https://developer.yahoo.com/apps/create/" rel="noopener">developer.yahoo.com/apps/create</a>
@@ -152,19 +166,23 @@ code{font-family:var(--mono); font-size:12.5px; background:var(--line-soft); pad
         (plus <code>YAHOO_LEAGUE_ID</code> if you are in more than one league).</li>
       <li>Run the <em>Weekly lineup</em> workflow, or wait for the next scheduled build.</li>
     </ol>
-  </section>
+    <p class="meta">Yahoo now reviews each app before its Fantasy API answers: apply at
+      <a href="https://sports.yahoo.com/developer/access/" rel="noopener">sports.yahoo.com/developer/access</a>.</p>
+  </details>
 
   <main id="main" hidden>
     <h2>My matchup <span class="note" id="my-note"></span></h2>
     <section class="card" id="my-matchup"></section>
 
+    <div id="moves-block">
     <h2>Lineup changes <span class="note">start/sit moves that raise this week's projection</span></h2>
     <section class="card" id="moves"></section>
+    </div>
 
     <h2>Waiver &amp; free-agent adds <span class="note">who raises your best lineup this week, and whom to drop</span></h2>
     <section class="card scroll" id="adds"></section>
 
-    <h2>All matchups <span class="note">projected from the lineups each manager has set</span></h2>
+    <h2>All matchups <span class="note" id="matchups-note">projected from the lineups each manager has set</span></h2>
     <section class="grid" id="matchups"></section>
 
     <h2>Best available <span class="note">this week's top projections not on a roster</span></h2>
@@ -174,8 +192,51 @@ code{font-family:var(--mono); font-size:12.5px; background:var(--line-soft); pad
     <h2>Notes</h2>
     <section class="card pad meta" id="notes"></section>
   </main>
+
+  <section id="paste" hidden>
+    <h2>Yahoo player list <span class="note">fills rosters and availability from Yahoo's league Players page</span></h2>
+    <div class="card pad">
+      <div class="meta">In Yahoo open <strong>Players</strong>, set Status to <em>All Players</em>, then save the page with
+        <strong>Ctrl+S</strong> (or Ctrl+U, then Ctrl+S on the source) and load it here. Each page holds 25 players,
+        and you can load several. For waivers, save Status <em>All Available</em> pages; for your opponent, also
+        paste their team page below, since one Players page rarely holds a whole roster.</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:center">
+        <label class="btn" for="p-file" style="margin:0">Load saved Yahoo page(s)…</label>
+        <input type="file" id="p-file" accept=".mhtml,.mht,.html,.htm,.txt" multiple hidden>
+        <button class="btn" id="p-file-clear" type="button">Forget loaded list</button>
+      </div>
+      <div class="found" id="p-list-found"></div>
+    </div>
+    <h2>Rosters <span class="note">open a team in Yahoo, press Ctrl+A then Ctrl+C, and paste here · saved in this browser</span></h2>
+    <div class="card pad paste-grid">
+      <div>
+        <label for="p-my-name">My team</label>
+        <input type="text" id="p-my-name" placeholder="My team">
+        <textarea id="p-my" placeholder="Leave empty to use the roster from My lineup, or paste your Yahoo team page"></textarea>
+        <div class="found" id="p-my-found"></div>
+      </div>
+      <div>
+        <label for="p-opp-name">Opponent</label>
+        <select id="p-opp-team" class="team-pick" hidden></select>
+        <input type="text" id="p-opp-name" placeholder="Opponent">
+        <textarea id="p-opp" placeholder="Paste your opponent's Yahoo team page"></textarea>
+        <div class="found" id="p-opp-found"></div>
+      </div>
+    </div>
+    <h2>Available players <span class="note">Yahoo → Players → Status: Available · paste one page per position you care about, one after another</span></h2>
+    <div class="card pad">
+      <textarea id="p-fa" placeholder="Paste Yahoo's available-players list here for waiver suggestions"></textarea>
+      <div class="found" id="p-fa-found"></div>
+    </div>
+    <h2>Other matchups <span class="note">optional · paste both teams of any matchup</span></h2>
+    <div id="p-others"></div>
+    <button class="btn" id="p-add" type="button">+ Add matchup</button>
+    <button class="btn" id="p-clear" type="button">Clear pasted rosters</button>
+  </section>
 </div>
 
+<script src="lineup-picker.js"></script>
+<script src="league-paste.js"></script>
 <script>
 (() => {
   const $ = (id) => document.getElementById(id);
@@ -233,26 +294,36 @@ code{font-family:var(--mono); font-size:12.5px; background:var(--line-soft); pad
   function renderMine() {
     const m = data.matchups.find((x) => x.mine);
     if (!m || m.teams.length < 2) {
-      $("my-matchup").innerHTML = `<div class="empty">No matchup for your team this week (bye or playoffs off-week).</div>`;
+      $("my-matchup").innerHTML = mode === "paste"
+        ? `<div class="empty">Paste your opponent's roster <a href="#paste">below</a> to project the matchup.` +
+          (m && m.teams[0] ? ` Your best lineup projects <strong>${fmt(m.teams[0].best?.mean)}</strong>.` : "") + `</div>`
+        : `<div class="empty">No matchup for your team this week (bye or playoffs off-week).</div>`;
       return;
     }
+    if (mode === "paste") view = "best";
     const [me, them] = m.teams[0].mine ? m.teams : [m.teams[1], m.teams[0]];
     const key = view === "best" ? "best" : "set";
     const probKey = view === "best" ? "win_probability_best" : "win_probability";
     const side = (t, right) => `<div class="side ${right ? "right" : ""}">
         <div class="name">${esc(t.name)}</div>
         <div class="big">${fmt(t[key]?.mean)}</div>
-        <div class="alt">${view === "best" ? "as set" : "best lineup"} ${fmt(view === "best" ? t.set?.mean : t.best?.mean)}
-          · Yahoo proj ${fmt(t.yahoo_projected)}${t.yahoo_points ? ` · scored ${fmt(t.yahoo_points)}` : ""}</div>
+        <div class="alt">${mode === "paste" ? `best lineup · ${t.count} players found`
+          : `${view === "best" ? "as set" : "best lineup"} ${fmt(view === "best" ? t.set?.mean : t.best?.mean)}
+          · Yahoo proj ${fmt(t.yahoo_projected)}${t.yahoo_points ? ` · scored ${fmt(t.yahoo_points)}` : ""}`}</div>
         ${t.empty_slots ? `<div class="alt"><span class="pill bad">${t.empty_slots} empty slot${t.empty_slots > 1 ? "s" : ""}</span></div>` : ""}
       </div>`;
-    $("my-note").textContent = view === "best"
+    $("my-note").textContent = mode === "paste" ? "both teams at their best lineup from the pasted rosters"
+      : view === "best"
       ? "both teams at their best possible lineup"
       : "both teams as their lineups are set in Yahoo";
     $("my-matchup").innerHTML = `<div class="pad">
         <div class="hero">${side(me, false)}<div class="vs">vs</div>${side(them, true)}</div>
-        <div class="prob">${probBar(me, them, probKey)}</div>
-        <div class="toggle">
+        <div class="prob">${mode === "paste" && (me.empty_slots || them.empty_slots)
+          ? `<div class="meta" style="color:var(--warn)">⚠ ${esc((them.empty_slots ? them : me).name)}'s roster looks incomplete ` +
+            `(${(them.empty_slots ? them : me).empty_slots} empty slot${(them.empty_slots ? them : me).empty_slots > 1 ? "s" : ""}), so no win odds yet. ` +
+            `Paste their Yahoo team page below, or load more Yahoo pages.</div>`
+          : probBar(me, them, probKey)}</div>
+        <div class="toggle" ${mode === "paste" ? "hidden" : ""}>
           <button class="btn" data-view="set" aria-pressed="${view === "set"}">As set in Yahoo</button>
           <button class="btn" data-view="best" aria-pressed="${view === "best"}">Best lineups</button>
         </div>
@@ -278,6 +349,10 @@ code{font-family:var(--mono); font-size:12.5px; background:var(--line-soft); pad
   function renderAdds() {
     const adds = data.suggestions?.adds || [];
     if (!data.my_team_key) { $("adds").innerHTML = ""; return; }
+    if (mode === "paste" && !data.faCount) {
+      $("adds").innerHTML = `<div class="empty">Paste Yahoo's available players <a href="#p-fa">below</a> to get waiver suggestions.</div>`;
+      return;
+    }
     if (!adds.length) { $("adds").innerHTML = `<div class="empty">No available player beats your current best lineup this week.</div>`; return; }
     $("adds").innerHTML = `<table><thead><tr><th>Add</th><th class="num">Proj</th><th>Drop</th><th class="num">Lineup gain</th><th class="hide-sm">How</th></tr></thead><tbody>` +
       adds.map((a) => `<tr>
@@ -286,7 +361,8 @@ code{font-family:var(--mono); font-size:12.5px; background:var(--line-soft); pad
         <td>${playerCell(a.drop)}<div class="meta">proj ${fmt(a.drop.mean)}</div>
           ${a.drop_warning ? `<div class="meta" style="color:var(--warn)">⚠ ${esc(a.drop_warning)}</div>` : ""}</td>
         <td class="num gain">+${fmt(a.gain)}</td>
-        <td class="hide-sm">${a.waivers ? `<span class="pill warn">waivers${a.waiver_date ? " · " + esc(a.waiver_date) : ""}</span>` : `<span class="pill good">free agent</span>`}</td>
+        <td class="hide-sm">${a.waivers === undefined ? `<span class="pill mute">available</span>`
+          : a.waivers ? `<span class="pill warn">waivers${a.waiver_date ? " · " + esc(a.waiver_date) : ""}</span>` : `<span class="pill good">free agent</span>`}</td>
       </tr>`).join("") + `</tbody></table>`;
   }
 
@@ -298,7 +374,9 @@ code{font-family:var(--mono); font-size:12.5px; background:var(--line-soft); pad
         <span class="tp">${fmt(t.set?.mean)} <span class="meta">(best ${fmt(t.best?.mean)})</span></span></div>`;
       return `<details class="card pad"><summary>
           ${line(a)}${line(b)}
-          <div class="prob">${probBar(a, b, "win_probability")}</div>
+          <div class="prob">${mode === "paste" && (a.empty_slots || b.empty_slots)
+            ? `<div class="meta" style="color:var(--warn)">roster incomplete: no odds yet</div>`
+            : probBar(a, b, "win_probability")}</div>
           ${(a.empty_slots || b.empty_slots) ? `<div class="meta"><span class="pill bad">empty slots</span></div>` : ""}
           <div class="more">Show lineups</div></summary>
         <div class="pair" style="margin-top:10px"><div class="scroll">${lineupTable(a, "set")}</div><div class="scroll">${lineupTable(b, "set")}</div></div>
@@ -313,13 +391,16 @@ code{font-family:var(--mono); font-size:12.5px; background:var(--line-soft); pad
     $("avail-tabs").querySelectorAll("[data-pos]").forEach((b) => b.addEventListener("click", () => {
       availPos = b.dataset.pos; renderAvailable();
     }));
-    const rows = data.available[availPos] || [];
+    const rows = (data.available || {})[availPos] || [];
     $("available").innerHTML = rows.length ? `<table><thead><tr><th>Player</th><th class="num">Proj</th><th class="num hide-sm">Range</th><th class="num">Rostered</th><th class="hide-sm">Status</th></tr></thead><tbody>` +
       rows.map((p) => `<tr><td>${playerCell(p)}</td><td class="num"><strong>${fmt(p.mean)}</strong></td>
         <td class="num hide-sm">${fmt(p.floor)}–${fmt(p.ceiling)}</td>
         <td class="num">${p.percent_owned != null ? fmt(p.percent_owned, 0) + "%" : "–"}</td>
-        <td class="hide-sm">${p.ownership_type === "waivers" ? `<span class="pill warn">waivers</span>` : `<span class="pill good">FA</span>`}</td></tr>`).join("") +
-      `</tbody></table>` : `<div class="empty">No projected ${esc(availPos)} available.</div>`;
+        <td class="hide-sm">${p.ownership_type === "waivers" ? `<span class="pill warn">waivers</span>`
+          : p.ownership_type ? `<span class="pill good">FA</span>` : `<span class="pill mute">available</span>`}</td></tr>`).join("") +
+      `</tbody></table>` : `<div class="empty">${mode === "paste" && !data.faCount
+        ? "Paste Yahoo's available players below to list them here."
+        : `No projected ${esc(availPos)} available.`}</div>`;
   }
 
   function render() {
@@ -328,34 +409,266 @@ code{font-family:var(--mono); font-size:12.5px; background:var(--line-soft); pad
       (L.reception_points != null ? ` · ${L.reception_points} PPR` : "");
     const when = data.generated_utc ? new Date(data.generated_utc).toLocaleString() : "unknown";
     $("status").hidden = false;
-    $("status").innerHTML = `<span>Updated <strong>${esc(when)}</strong></span><span>·</span>
+    $("status").innerHTML = mode === "paste"
+      ? `<span>Pasted rosters</span><span>·</span><span>projections updated <strong>${esc(when)}</strong></span>
+         <span>·</span><span>${esc(data.projection || "")}</span>`
+      : `<span>Updated <strong>${esc(when)}</strong></span><span>·</span>
       <span>${esc(data.projection || "")}</span><span>·</span>
       <span>${data.counts?.projected ?? 0} of ${data.counts?.players ?? 0} league players projected</span>`;
     $("main").hidden = false;
-    renderMine(); renderMoves(); renderAdds(); renderMatchups(); renderAvailable();
+    $("moves-block").hidden = mode === "paste";
+    $("matchups-note").textContent = mode === "paste" ? "every pasted matchup, at each team's best lineup"
+      : "projected from the lineups each manager has set";
+    renderMine(); if (mode !== "paste") renderMoves(); renderAdds(); renderMatchups(); renderAvailable();
     $("notes").innerHTML = (data.notes || []).map((n) => `<div>${esc(n)}</div>`).join("") +
-      `<div>Win odds treat each starter as independent, with spreads from the depth-calibrated ranges. ` +
-      `Once a game kicks off, the player's Yahoo points so far replace the matching share of his projection, and he can no longer be moved.</div>`;
+      (mode === "paste"
+        ? `<div>Players are found by name in the pasted text and priced with this site's projections (half-PPR). ` +
+          `Check the "found" list under each paste; a player the site does not project counts as zero. ` +
+          `Lineups are each roster's best, since a paste does not say who is started.</div>`
+        : `<div>Win odds treat each starter as independent, with spreads from the depth-calibrated ranges. ` +
+          `Once a game kicks off, the player's Yahoo points so far replace the matching share of his projection, and he can no longer be moved.</div>`);
+  }
+
+  // ---------------------------------------------------------- paste mode
+  // Until Yahoo approves the app, rosters come from pasted Yahoo pages and are
+  // priced with this run's published projections (see league-paste.js).
+  let mode = "api";
+  const STORE = "league-paste-v1";
+  const P = window.LeaguePaste;
+  let paste = null;  // {index, rules, myDefault, lineup, pool}
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(STORE) || "{}") || {}; } catch (e) { saved = {}; }
+  saved.others = Array.isArray(saved.others) ? saved.others : [];
+  const persist = () => { try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch (e) {} };
+
+  const view_ = (r, slot) => Object.assign({}, r, {
+    name: r.player, position: r.pos, slot: slot || r.slot, state: "pregame", selected: null});
+
+  function foundLine(id, text, rows) {
+    const el = $(id);
+    if (!text.trim()) { el.textContent = ""; el.className = "found"; return; }
+    el.className = rows.length ? "found" : "found none";
+    el.textContent = rows.length
+      ? `Found ${rows.length}: ` + rows.map((r) => `${r.player} (${r.pos}${r.unavailable ? ", out this week" : ""})`).join(", ")
+      : "No projected players found in this text. Copy the whole team page (Ctrl+A, Ctrl+C).";
+  }
+
+  // ---- Yahoo player list (saved Players page)
+  const listTeams = () => Object.entries((saved.list || {}).teams || {})
+    .filter(([id]) => id !== (saved.list || {}).myTeamId)
+    .sort((a, b) => a[1].localeCompare(b[1]));
+  function teamSelect(i, field, value) {
+    if (!listTeams().length) return "";
+    return `<select data-o="${i}" data-f="${field}"><option value="">Pick a team from the Yahoo list…</option>` +
+      listTeams().map(([id, name]) => `<option value="${esc(id)}" ${id === value ? "selected" : ""}>${esc(name)}</option>`).join("") +
+      `</select>`;
+  }
+  function listRows(teamId) {
+    if (!teamId || !saved.list) return [];
+    return Object.values(saved.list.players).filter((p) => p.team === teamId)
+      .map((p) => paste.index.byKey[p.key]).filter(Boolean);
+  }
+  const union = (a, b) => { const seen = new Set(a.map((r) => r.key)); return a.concat(b.filter((r) => !seen.has(r.key))); };
+  function availability(row) {
+    const p = saved.list && saved.list.players[row.key];
+    if (!p) return {};
+    const w = /^W\s*\(([^)]*)\)/.exec(p.status || "");
+    return {percent_owned: p.percentOwned, ownership_type: w ? "waivers" : p.status ? "freeagents" : null,
+            waiver_date: w ? w[1] : null};
+  }
+  function renderList() {
+    const list = saved.list;
+    const sel = $("p-opp-team");
+    if (!list) { $("p-list-found").textContent = ""; sel.hidden = true; return; }
+    const players = Object.values(list.players);
+    const avail = players.filter((p) => !p.team).length;
+    const mine = list.myTeamId && list.teams[list.myTeamId];
+    $("p-list-found").className = "found";
+    $("p-list-found").textContent = `Loaded ${players.length} players from ${list.pages} page(s): ` +
+      `${Object.keys(list.teams).length} teams, ${avail} available.` + (mine ? ` Your team: ${mine}.` : "") +
+      (list.unmatched.length ? ` Not projected by this site: ${list.unmatched.slice(0, 8).join(", ")}${list.unmatched.length > 8 ? "…" : ""}.` : "");
+    sel.hidden = !listTeams().length;
+    sel.innerHTML = `<option value="">Pick your opponent from the Yahoo list…</option>` +
+      listTeams().map(([id, name]) => `<option value="${esc(id)}" ${id === saved.oppTeam ? "selected" : ""}>${esc(name)}</option>`).join("");
+  }
+  async function loadFiles(files) {
+    const lists = [];
+    for (const file of files) {
+      const parsed = P.yahooPlayers(await file.text(), paste.index);
+      if (parsed.players.length || parsed.unmatched.length) lists.push(parsed);
+    }
+    if (!lists.length) {
+      $("p-list-found").className = "found none";
+      $("p-list-found").textContent = "No Yahoo player rows found in that file. Save the league's Players page (Ctrl+S).";
+      return;
+    }
+    const prev = saved.list ? [{myTeamId: saved.list.myTeamId, teams: saved.list.teams,
+                                players: Object.values(saved.list.players), unmatched: saved.list.unmatched}] : [];
+    const merged = P.mergeLists(prev.concat(lists));
+    merged.unmatched = [...new Set(merged.unmatched)];
+    merged.pages = (saved.list ? saved.list.pages : 0) + lists.length;
+    merged.loadedAt = new Date().toISOString();
+    saved.list = merged; persist(); renderList(); renderOthers(); computePaste();
+  }
+
+  function team(key, name, rows, mine) {
+    const lu = P.lineup(rows, paste.rules);
+    const seats = lu.starters.map((r) => view_(r, r.slot));
+    const stats = {mean: lu.mean, sd: lu.sd};
+    return {team_key: key, name, mine, set: stats, best: stats, set_lineup: seats, best_lineup: seats,
+            empty_slots: lu.empty, count: rows.length};
+  }
+
+  function pair(a, b) {
+    const teams = [a, b].filter(Boolean);
+    if (teams.length === 2 && b.count) {
+      const p = P.winProbability(a.set, b.set);
+      a.win_probability = p; b.win_probability = Math.round((1 - p) * 10000) / 10000;
+    } else if (teams.length === 2) {
+      teams.pop();
+    }
+    return {mine: !!a.mine, teams};
+  }
+
+  function computePaste() {
+    const myText = $("p-my").value, oppText = $("p-opp").value, faText = $("p-fa").value;
+    const myRows = myText.trim() ? P.parse(myText, paste.index) : paste.myDefault;
+    const oppRows = union(listRows(saved.oppTeam), P.parse(oppText, paste.index));
+    const faRows = P.parse(faText, paste.index);
+    $("p-my-found").className = "found";
+    if (myText.trim()) foundLine("p-my-found", myText, myRows);
+    else $("p-my-found").textContent = `Using your roster from My lineup (${myRows.length} players).`;
+    foundLine("p-opp-found", oppText, P.parse(oppText, paste.index));
+    if (saved.oppTeam && saved.list) {
+      const fromList = listRows(saved.oppTeam).length;
+      $("p-opp-found").className = "found";
+      $("p-opp-found").textContent = `${fromList} player(s) from the Yahoo list` +
+        (oppText.trim() ? `, plus the pasted page: ${oppRows.length} in all.` : ". Paste their team page too for the full roster.");
+    }
+    foundLine("p-fa-found", faText, faRows);
+
+    const listTeam = (id) => id && saved.list ? saved.list.teams[id] : null;
+    const myName = $("p-my-name").value.trim() || listTeam(saved.list && saved.list.myTeamId) || "My team";
+    const me = team("me", myName, myRows, true);
+    const opp = team("opp", $("p-opp-name").value.trim() || listTeam(saved.oppTeam) || "Opponent", oppRows, false);
+    const matchups = [pair(me, opp)];
+    const rostered = new Set(myRows.concat(oppRows).map((r) => r.key));
+    saved.others.forEach((o, i) => {
+      const a = union(listRows(o.aTeam), P.parse(o.aText || "", paste.index));
+      const b = union(listRows(o.bTeam), P.parse(o.bText || "", paste.index));
+      a.concat(b).forEach((r) => rostered.add(r.key));
+      foundLine(`p-o${i}-a-found`, o.aText || "", a);
+      foundLine(`p-o${i}-b-found`, o.bText || "", b);
+      if (a.length && b.length) {
+        matchups.push(pair(team(`o${i}a`, o.aName || listTeam(o.aTeam) || "Team A", a, false),
+                           team(`o${i}b`, o.bName || listTeam(o.bTeam) || "Team B", b, false)));
+      }
+    });
+    if (saved.list) {
+      Object.values(saved.list.players).forEach((p) => { if (p.team) rostered.add(p.key); });
+    }
+    const listAvailable = saved.list ? Object.values(saved.list.players).filter((p) => !p.team)
+      .map((p) => paste.index.byKey[p.key]).filter(Boolean) : [];
+    const available = union(faRows, listAvailable).filter((r) => !rostered.has(r.key))
+      .map((r) => Object.assign({}, r, availability(r)));
+    const adds = P.adds(myRows, available, paste.rules).map((a) => ({
+      add: view_(a.add), drop: view_(a.drop), gain: a.gain,
+      waivers: a.add.ownership_type ? a.add.ownership_type === "waivers" : undefined,
+      waiver_date: a.add.waiver_date,
+      drop_warning: a.drop.unavailable ? `${a.drop.player} is not projected this week -- check his value beyond this week before dropping` : null}));
+    const byPos = {};
+    ["QB", "RB", "WR", "TE", "K", "DEF"].forEach((pos) => {
+      byPos[pos] = available.filter((r) => r.pos === pos && r.mean > 0)
+        .sort((x, y) => y.mean - x.mean).slice(0, 10).map((r) => view_(r));
+    });
+    data = {
+      status: "ok", generated_utc: paste.lineup.generated_utc, projection: paste.lineup.projection?.method,
+      league: {name: "Pasted rosters", season: paste.lineup.season, week: paste.lineup.week},
+      my_team_key: "me", matchups, faCount: available.length,
+      suggestions: {lineup: [], adds}, available: byPos, notes: [],
+    };
+    render();
+  }
+
+  let timer = null;
+  const later = () => { clearTimeout(timer); timer = setTimeout(computePaste, 250); };
+
+  function renderOthers() {
+    $("p-others").innerHTML = saved.others.map((o, i) => `<div class="card pad other">
+        <div class="head"><strong>Matchup ${i + 2}</strong>
+          <button class="btn" type="button" data-remove="${i}">Remove</button></div>
+        <div class="paste-grid">
+          <div>${teamSelect(i, "aTeam", o.aTeam)}<input type="text" data-o="${i}" data-f="aName" placeholder="Team A" value="${esc(o.aName || "")}">
+            <textarea data-o="${i}" data-f="aText" placeholder="Paste Team A's Yahoo page">${esc(o.aText || "")}</textarea>
+            <div class="found" id="p-o${i}-a-found"></div></div>
+          <div>${teamSelect(i, "bTeam", o.bTeam)}<input type="text" data-o="${i}" data-f="bName" placeholder="Team B" value="${esc(o.bName || "")}">
+            <textarea data-o="${i}" data-f="bText" placeholder="Paste Team B's Yahoo page">${esc(o.bText || "")}</textarea>
+            <div class="found" id="p-o${i}-b-found"></div></div>
+        </div></div>`).join("");
+    $("p-others").querySelectorAll("[data-o]").forEach((el) => el.addEventListener(el.tagName === "SELECT" ? "change" : "input", () => {
+      saved.others[+el.dataset.o][el.dataset.f] = el.value; persist(); later();
+    }));
+    $("p-others").querySelectorAll("[data-remove]").forEach((el) => el.addEventListener("click", () => {
+      saved.others.splice(+el.dataset.remove, 1); persist(); renderOthers(); computePaste();
+    }));
+  }
+
+  async function startPaste(reason) {
+    mode = "paste";
+    $("setup").hidden = false;
+    if (reason) { $("setup-error").hidden = false; $("setup-error").textContent = reason; }
+    $("sub").textContent = "Pasted rosters · loading projections…";
+    try {
+      const [lineup, pool] = await Promise.all([
+        fetch("data/lineup/latest.json", {cache: "no-cache"}).then((r) => r.json()),
+        fetch("data/lineup/pool.json", {cache: "no-cache"}).then((r) => r.ok ? r.json() : {players: []}),
+      ]);
+      const mine = (lineup.starters || []).concat(lineup.bench || []);
+      paste = {
+        lineup, myDefault: mine,
+        index: P.buildIndex(mine.concat(pool.players || [])),
+        rules: {slots: lineup.slots, flexEligible: lineup.flex_eligible},
+      };
+    } catch (e) {
+      $("sub").textContent = "Could not load this week's projections.";
+      return;
+    }
+    $("paste").hidden = false;
+    [["p-my", "my"], ["p-opp", "opp"], ["p-fa", "fa"], ["p-my-name", "myName"], ["p-opp-name", "oppName"]]
+      .forEach(([id, key]) => {
+        $(id).value = saved[key] || "";
+        $(id).addEventListener("input", () => { saved[key] = $(id).value; persist(); later(); });
+      });
+    $("p-file").addEventListener("change", (e) => { loadFiles([...e.target.files]); e.target.value = ""; });
+    $("p-file-clear").addEventListener("click", () => {
+      delete saved.list; delete saved.oppTeam; persist(); renderList(); renderOthers(); computePaste();
+    });
+    $("p-opp-team").addEventListener("change", () => { saved.oppTeam = $("p-opp-team").value; persist(); computePaste(); });
+    $("p-add").addEventListener("click", () => {
+      saved.others.push({aName: "", aText: "", bName: "", bText: ""}); persist(); renderOthers(); computePaste();
+    });
+    $("p-clear").addEventListener("click", () => {
+      if (!confirm("Clear every pasted roster on this page?")) return;
+      saved = {others: [], list: saved.list}; persist();
+      ["p-my", "p-opp", "p-fa", "p-my-name", "p-opp-name"].forEach((id) => { $(id).value = ""; });
+      renderOthers(); computePaste();
+    });
+    renderList();
+    renderOthers();
+    computePaste();
   }
 
   fetch("data/league/latest.json", {cache: "no-cache"})
     .then((r) => { if (!r.ok) throw new Error("missing"); return r.json(); })
     .then((json) => {
-      data = json;
       if (json.status !== "ok") {
-        $("sub").textContent = "The last build could not read the league.";
-        $("setup").hidden = false;
-        $("setup-title").textContent = "Yahoo league unavailable";
-        $("setup-error").hidden = false;
-        $("setup-error").textContent = json.error || "Unknown error";
+        startPaste("Last automatic sync failed: " + (json.error || "unknown error"));
         return;
       }
+      data = json;
       render();
     })
-    .catch(() => {
-      $("sub").textContent = "No Yahoo league connected yet.";
-      $("setup").hidden = false;
-    });
+    .catch(() => startPaste(null));
 })();
 </script>
 </body>
