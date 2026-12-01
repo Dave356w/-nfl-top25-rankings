@@ -197,7 +197,9 @@ select{width:100%; font:inherit; font-size:13.5px; color:var(--ink); background:
     <h2>Yahoo player list <span class="note">fills rosters and availability from Yahoo's league Players page</span></h2>
     <div class="card pad">
       <div class="meta">In Yahoo open <strong>Players</strong>, set Status to <em>All Players</em>, then save the page with
-        <strong>Ctrl+S</strong> (or Ctrl+U, then Ctrl+S on the source) and load it here. Each page holds 25 players,
+        <strong>Ctrl+S</strong> (or Ctrl+U, then Ctrl+S on the source) and load it here. The best source is each
+        <strong>team's page</strong>: yours gives your current roster and start/sit checks, an opponent's gives their
+        full roster, and once every team's page is loaded, everyone else counts as available. Each page holds 25 players,
         and you can load several. For waivers, save Status <em>All Available</em> pages; for your opponent, also
         paste their team page below, since one Players page rarely holds a whole roster.</div>
       <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:center">
@@ -416,10 +418,10 @@ select{width:100%; font:inherit; font-size:13.5px; color:var(--ink); background:
       <span>${esc(data.projection || "")}</span><span>·</span>
       <span>${data.counts?.projected ?? 0} of ${data.counts?.players ?? 0} league players projected</span>`;
     $("main").hidden = false;
-    $("moves-block").hidden = mode === "paste";
+    $("moves-block").hidden = mode === "paste" && !data.hasSetLineup;
     $("matchups-note").textContent = mode === "paste" ? "every pasted matchup, at each team's best lineup"
       : "projected from the lineups each manager has set";
-    renderMine(); if (mode !== "paste") renderMoves(); renderAdds(); renderMatchups(); renderAvailable();
+    renderMine(); if (mode !== "paste" || data.hasSetLineup) renderMoves(); renderAdds(); renderMatchups(); renderAvailable();
     $("notes").innerHTML = (data.notes || []).map((n) => `<div>${esc(n)}</div>`).join("") +
       (mode === "paste"
         ? `<div>Players are found by name in the pasted text and priced with this site's projections (half-PPR). ` +
@@ -466,7 +468,8 @@ select{width:100%; font:inherit; font-size:13.5px; color:var(--ink); background:
   function listRows(teamId) {
     if (!teamId || !saved.list) return [];
     return Object.values(saved.list.players).filter((p) => p.team === teamId)
-      .map((p) => paste.index.byKey[p.key]).filter(Boolean);
+      .filter((p) => paste.index.byKey[p.key])
+      .map((p) => Object.assign({}, paste.index.byKey[p.key], {slot: p.slot || null}));
   }
   const union = (a, b) => { const seen = new Set(a.map((r) => r.key)); return a.concat(b.filter((r) => !seen.has(r.key))); };
   function availability(row) {
@@ -486,11 +489,21 @@ select{width:100%; font:inherit; font-size:13.5px; color:var(--ink); background:
     $("p-list-found").className = "found";
     $("p-list-found").textContent = `Loaded ${players.length} players from ${list.pages} page(s): ` +
       `${Object.keys(list.teams).length} teams, ${avail} available.` + (mine ? ` Your team: ${mine}.` : "") +
+      rosterProgress(list) +
       (list.unmatched.length ? ` Not projected by this site: ${list.unmatched.slice(0, 8).join(", ")}${list.unmatched.length > 8 ? "…" : ""}.` : "");
     sel.hidden = !listTeams().length;
     sel.innerHTML = `<option value="">Pick your opponent from the Yahoo list…</option>` +
       listTeams().map(([id, name]) => `<option value="${esc(id)}" ${id === saved.oppTeam ? "selected" : ""}>${esc(name)}</option>`).join("");
   }
+  function rosterProgress(list) {
+    const all = Object.keys(list.leagueTeams || {});
+    const loaded = list.teamPages || [];
+    if (!all.length) return loaded.length ? ` Team pages: ${loaded.map((id) => list.teams[id]).join(", ")}.` : "";
+    if (P.allRostersLoaded(list)) return ` All ${all.length} team rosters loaded, so everyone else counts as available.`;
+    const missing = all.filter((id) => !loaded.includes(id)).map((id) => list.teams[id]);
+    return ` Team rosters loaded: ${loaded.length} of ${all.length}. Still to load: ${missing.join(", ")}.`;
+  }
+
   async function loadFiles(files) {
     const lists = [];
     for (const file of files) {
@@ -502,7 +515,8 @@ select{width:100%; font:inherit; font-size:13.5px; color:var(--ink); background:
       $("p-list-found").textContent = "No Yahoo player rows found in that file. Save the league's Players page (Ctrl+S).";
       return;
     }
-    const prev = saved.list ? [{myTeamId: saved.list.myTeamId, teams: saved.list.teams,
+    const prev = saved.list ? [{myTeamId: saved.list.myTeamId, teams: saved.list.teams, teamPages: saved.list.teamPages,
+                                leagueTeams: saved.list.leagueTeams,
                                 players: Object.values(saved.list.players), unmatched: saved.list.unmatched}] : [];
     const merged = P.mergeLists(prev.concat(lists));
     merged.unmatched = [...new Set(merged.unmatched)];
@@ -532,12 +546,16 @@ select{width:100%; font:inherit; font-size:13.5px; color:var(--ink); background:
 
   function computePaste() {
     const myText = $("p-my").value, oppText = $("p-opp").value, faText = $("p-fa").value;
-    const myRows = myText.trim() ? P.parse(myText, paste.index) : paste.myDefault;
+    const myId = saved.list && saved.list.myTeamId;
+    const myPage = !myText.trim() && myId && (saved.list.teamPages || []).includes(myId);
+    const myRows = myText.trim() ? P.parse(myText, paste.index) : myPage ? listRows(myId) : paste.myDefault;
     const oppRows = union(listRows(saved.oppTeam), P.parse(oppText, paste.index));
     const faRows = P.parse(faText, paste.index);
     $("p-my-found").className = "found";
     if (myText.trim()) foundLine("p-my-found", myText, myRows);
-    else $("p-my-found").textContent = `Using your roster from My lineup (${myRows.length} players).`;
+    else $("p-my-found").textContent = myPage
+      ? `Using your Yahoo team page (${myRows.length} players, as set in Yahoo).`
+      : `Using your roster from My lineup (${myRows.length} players). Load your Yahoo team page for your current roster and start/sit checks.`;
     foundLine("p-opp-found", oppText, P.parse(oppText, paste.index));
     if (saved.oppTeam && saved.list) {
       const fromList = listRows(saved.oppTeam).length;
@@ -567,8 +585,10 @@ select{width:100%; font:inherit; font-size:13.5px; color:var(--ink); background:
     if (saved.list) {
       Object.values(saved.list.players).forEach((p) => { if (p.team) rostered.add(p.key); });
     }
-    const listAvailable = saved.list ? Object.values(saved.list.players).filter((p) => !p.team)
-      .map((p) => paste.index.byKey[p.key]).filter(Boolean) : [];
+    // With every team's page loaded, anyone on none of them is available.
+    const listAvailable = !saved.list ? []
+      : P.allRostersLoaded(saved.list) ? paste.index.rows.filter((r) => !rostered.has(r.key))
+      : Object.values(saved.list.players).filter((p) => !p.team).map((p) => paste.index.byKey[p.key]).filter(Boolean);
     const available = union(faRows, listAvailable).filter((r) => !rostered.has(r.key))
       .map((r) => Object.assign({}, r, availability(r)));
     const adds = P.adds(myRows, available, paste.rules).map((a) => ({
@@ -585,7 +605,9 @@ select{width:100%; font:inherit; font-size:13.5px; color:var(--ink); background:
       status: "ok", generated_utc: paste.lineup.generated_utc, projection: paste.lineup.projection?.method,
       league: {name: "Pasted rosters", season: paste.lineup.season, week: paste.lineup.week},
       my_team_key: "me", matchups, faCount: available.length,
-      suggestions: {lineup: [], adds}, available: byPos, notes: [],
+      suggestions: {lineup: myPage ? P.lineupChanges(myRows, paste.rules).map((m) => ({
+        start: view_(m.start), bench: m.bench ? view_(m.bench) : null, gain: m.gain})) : [], adds},
+      hasSetLineup: !!myPage, available: byPos, notes: [],
     };
     render();
   }

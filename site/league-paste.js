@@ -224,38 +224,76 @@ var LeaguePaste = (function () {
     var starts = [], re = /ysf-player-name/g, m;
     while ((m = re.exec(src))) starts.push(m.index);
     var mine = /[?&](?:amp;)?mid=(\d+)/.exec(src);
-    var result = { myTeamId: mine ? mine[1] : null, teams: {}, players: [], unmatched: [] };
+    var result = { myTeamId: mine ? mine[1] : null, teams: {}, players: [], unmatched: [], teamPage: null,
+                   leagueTeams: {} };
+    // Yahoo's league navigation names every team: /f1/<league>/<team>/team?...
+    var nav = /<a[^>]+href="[^"]*\/f1\/\d+\/(\d+)\/team\?[^"]*"[^>]*>([^<]+)<\/a>/g, n;
+    while ((n = nav.exec(src))) {
+      var navName = entities(n[2]).trim();
+      if (navName && !result.leagueTeams[n[1]]) result.leagueTeams[n[1]] = navName;
+    }
+    // A team's own page (/f1/<league>/<team>) has no owner column: every row
+    // belongs to that team, and each row's <tr data-pos> is the slot it is set in.
+    var canon = /<link[^>]+rel="canonical"[^>]+href="[^"]*\/f1\/\d+\/(\d+)"/.exec(src);
+    var isTeamPage = canon && src.indexOf("Roster Status") < 0;
+    if (isTeamPage) {
+      var title = /<title>([^<]*)<\/title>/.exec(src);
+      var teamName = title ? entities(title[1]).split(" | ")[0].replace(/^.* - /, "").trim() : "Team " + canon[1];
+      result.teamPage = canon[1];
+      result.teams[canon[1]] = teamName;
+      if (/<tr[^>]*class="[^"]*\beditable\b/.test(src)) result.myTeamId = canon[1];
+      // The navigation lists the other teams; this page's own team is one too.
+      if (Object.keys(result.leagueTeams).length) result.leagueTeams[canon[1]] = teamName;
+    }
     starts.forEach(function (start, k) {
       var row = src.slice(start, k + 1 < starts.length ? starts[k + 1] : start + 20000)
         .replace(/data-tooltip="[^"]*"/g, "");
       var name = /<a [^>]*class="[^"]*\bname\b[^"]*"[^>]*>([^<]+)<\/a>/.exec(row);
       var tag = /<span class="Fz-xxs">([^<]+)<\/span>/.exec(row);
       if (!name) return;
-      var owner = /class="Ta-start Nowrap Bdrend[^"]*"><div[^>]*>([\s\S]*?)<\/div><\/td>/.exec(row);
+      var owner = isTeamPage ? null : /class="Ta-start Nowrap Bdrend[^"]*"><div[^>]*>([\s\S]*?)<\/div><\/td>/.exec(row);
       var ownerHtml = owner ? owner[1] : "";
-      var link = /href="\/f1\/\d+\/(\d+)"/.exec(ownerHtml);
-      var status = text(ownerHtml);
-      var pct = /<div\s*>(\d+)%<\/div>/.exec(row);
+      var link = isTeamPage ? [null, canon[1]] : /href="\/f1\/\d+\/(\d+)"/.exec(ownerHtml);
+      var status = isTeamPage ? "" : text(ownerHtml);
+      // A team page shows % started before % rostered; the Players page only % rostered.
+      var pcts = row.match(/<div\s*>(\d+)%<\/div>/g) || [];
+      var pct = pcts.length ? /(\d+)%/.exec(pcts[isTeamPage && pcts.length > 1 ? 1 : 0]) : null;
+      var tr = src.lastIndexOf("<tr", start);
+      var slot = isTeamPage && tr >= 0 ? /data-pos="([^"]+)"/.exec(src.slice(tr, start)) : null;
       var label = entities(name[1]).trim() + "\n" + (tag ? entities(tag[1]) : "");
       var hit = parse(label, index)[0];
       var yid = /data-ys-playerid="(\d+)"/.exec(row);
       var entry = {
         key: hit ? hit.key : null, name: entities(name[1]).trim(), yahooId: yid ? yid[1] : null,
         team: link ? link[1] : null, status: link ? null : (status || "FA"),
-        percentOwned: pct ? +pct[1] : null
+        percentOwned: pct ? +pct[1] : null, slot: slot ? slot[1] : null
       };
-      if (link) result.teams[link[1]] = status;
+      if (link && !isTeamPage) result.teams[link[1]] = status;
       if (hit) result.players.push(entry); else result.unmatched.push(entry.name);
     });
     return result;
   }
 
-  /* Several loaded pages as one view; a later page wins for the same player. */
+  /* Several loaded pages as one view; a later page wins for the same player,
+   * and a team's own page replaces everything earlier pages said it owns. */
   function mergeLists(lists) {
-    var merged = { myTeamId: null, teams: {}, players: {}, unmatched: [] };
+    var merged = { myTeamId: null, teams: {}, players: {}, unmatched: [], teamPages: [], leagueTeams: {} };
     lists.forEach(function (list) {
       if (!list) return;
+      Object.keys(list.leagueTeams || {}).forEach(function (id) {
+        merged.leagueTeams[id] = list.leagueTeams[id];
+        if (!merged.teams[id]) merged.teams[id] = list.leagueTeams[id];
+      });
       merged.myTeamId = list.myTeamId || merged.myTeamId;
+      (list.teamPages || []).forEach(function (id) {
+        if (merged.teamPages.indexOf(id) < 0) merged.teamPages.push(id);
+      });
+      if (list.teamPage) {
+        Object.keys(merged.players).forEach(function (key) {
+          if (merged.players[key].team === list.teamPage) delete merged.players[key];
+        });
+        if (merged.teamPages.indexOf(list.teamPage) < 0) merged.teamPages.push(list.teamPage);
+      }
       Object.keys(list.teams || {}).forEach(function (id) { merged.teams[id] = list.teams[id]; });
       (list.players || []).forEach(function (p) { merged.players[p.key] = p; });
       merged.unmatched = merged.unmatched.concat(list.unmatched || []);
@@ -263,7 +301,35 @@ var LeaguePaste = (function () {
     return merged;
   }
 
+  /* Start/sit moves from the lineup as set in Yahoo to the best one. `rows`
+   * carry `slot` from a team page; BN and IR are the bench. */
+  function lineupChanges(rows, rules) {
+    var bench = { BN: 1, IR: 1, "IR+": 1, NA: 1 };
+    var set = rows.filter(function (r) { return r.slot && !bench[r.slot]; });
+    var best = lineup(rows, rules).starters;
+    var inSet = {}, inBest = {};
+    set.forEach(function (r) { inSet[r.key] = true; });
+    best.forEach(function (r) { inBest[r.key] = true; });
+    var start = best.filter(function (r) { return !inSet[r.key]; })
+      .sort(function (a, b) { return (b.mean || 0) - (a.mean || 0); });
+    var sit = set.filter(function (r) { return !inBest[r.key]; })
+      .sort(function (a, b) { return (a.mean || 0) - (b.mean || 0); });
+    return start.map(function (r, i) {
+      var out = sit[i] || null;
+      return { start: r, bench: out, gain: Math.round(((r.mean || 0) - (out ? out.mean || 0 : 0)) * 100) / 100 };
+    }).filter(function (m) { return m.gain >= 0.25 || !m.bench; });
+  }
+
+  /* True once a team page has been loaded for every team in the league, so
+   * anyone on none of them is available. */
+  function allRostersLoaded(list) {
+    var ids = Object.keys((list && list.leagueTeams) || {});
+    return ids.length > 0 && ids.every(function (id) { return (list.teamPages || []).indexOf(id) >= 0; });
+  }
+
   return {
+    allRostersLoaded: allRostersLoaded,
+    lineupChanges: lineupChanges,
     normalize: normalize, buildIndex: buildIndex, parse: parse, lineup: lineup,
     winProbability: winProbability, adds: adds, sd: sd,
     pageSource: pageSource, yahooPlayers: yahooPlayers, mergeLists: mergeLists
