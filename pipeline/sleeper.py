@@ -179,8 +179,12 @@ def projection_frame(raw) -> pd.DataFrame:
             # Cents, once, here. Pages round with both Python's `round` and
             # pandas', which disagree on a half-cent (15.525), and the publish
             # check rejects a player priced 0.01 apart on two pages.
-            rows.append((str(pid), round(value, 2)))
-    return pd.DataFrame(rows, columns=["player_id", "Sleeper_FP"]).drop_duplicates(
+            # Projected receptions let a season-long league that scores more
+            # (or less) than half a point per catch rescale the mean.
+            rec = pd.to_numeric(stats.get("rec"), errors="coerce")
+            rows.append((str(pid), round(value, 2),
+                         float(rec) if pd.notna(rec) and np.isfinite(rec) else np.nan))
+    return pd.DataFrame(rows, columns=["player_id", "Sleeper_FP", "Sleeper_Rec"]).drop_duplicates(
         "player_id", keep="last")
 
 
@@ -418,8 +422,12 @@ def load(slate_teams, cache_dir="sleeper_cache", timeout: float = 30, espn_fetch
     if projections.empty:
         raise SleeperError(
             f"Sleeper has no projections for {context['season']} week {context['week']}")
+    receptions = (projections[["player_id", "Sleeper_Rec"]]
+                  if "Sleeper_Rec" in projections else None)
     projections, blend_notes, espn_rows = blend_espn(players, projections, context, espn_fetch,
                                                      cbs_fetch)
+    if receptions is not None and "Sleeper_Rec" not in projections:
+        projections = projections.merge(receptions, on="player_id", how="left")
     reference = build_reference(players, projections)
     context.update(players_fetched_utc=fetched_utc, state=state,
                    projection_label=(PROJECTION_LABEL_THREE if context.get("cbs_ok")

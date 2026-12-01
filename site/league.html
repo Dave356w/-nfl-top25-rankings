@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yahoo League</title>
+<meta name="description" content="This week's Yahoo league matchups projected with the Sleeper, ESPN and CBS mean, with start/sit and waiver suggestions.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏈</text></svg>">
+<style>
+:root{
+  color-scheme: light dark;
+  --bg:#f6f7f9; --panel:#ffffff; --panel-2:#fbfbfd; --line:#e3e6ec; --line-soft:#eef0f4;
+  --ink:#12151c; --ink-2:#525a6b; --ink-3:#858d9e;
+  --accent:#1f5fd8; --accent-soft:#e8f0ff; --accent-ink:#1a4fb4;
+  --good:#0f7a4f; --good-soft:#e3f5ec;
+  --bad:#b3261e; --bad-soft:#fbe9e7;
+  --warn:#9a6207; --warn-soft:#fdf2dc;
+  --opp:#c2410c;
+  --shadow:0 1px 2px rgba(18,21,28,.06), 0 8px 24px -12px rgba(18,21,28,.18);
+  --radius:14px;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d1017; --panel:#151922; --panel-2:#1a1f2a; --line:#262c39; --line-soft:#1f2430;
+    --ink:#eef1f6; --ink-2:#a3acbd; --ink-3:#79839a;
+    --accent:#6d9bff; --accent-soft:#1b2740; --accent-ink:#9dbcff;
+    --good:#4ecb8f; --good-soft:#12301f;
+    --bad:#f28b82; --bad-soft:#3a1715;
+    --warn:#e6b662; --warn-soft:#332612;
+    --opp:#fb923c;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d1017; --panel:#151922; --panel-2:#1a1f2a; --line:#262c39; --line-soft:#1f2430;
+  --ink:#eef1f6; --ink-2:#a3acbd; --ink-3:#79839a;
+  --accent:#6d9bff; --accent-soft:#1b2740; --accent-ink:#9dbcff;
+  --good:#4ecb8f; --good-soft:#12301f;
+  --bad:#f28b82; --bad-soft:#3a1715;
+  --warn:#e6b662; --warn-soft:#332612;
+  --opp:#fb923c;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{margin:0}
+body{background:var(--bg); color:var(--ink); font-family:var(--sans);
+     font-size:15px; line-height:1.5; -webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px; margin:0 auto; padding:24px 16px 72px}
+a{color:var(--accent)}
+.top{display:flex; align-items:flex-start; gap:16px; flex-wrap:wrap; margin-bottom:20px}
+.brand{flex:1 1 320px; min-width:0}
+h1{font-size:clamp(24px,3.4vw,34px); line-height:1.15; margin:0 0 6px; letter-spacing:-.02em; font-weight:680}
+.sub{color:var(--ink-2); font-size:14.5px; margin:0}
+.top-actions{display:flex; gap:8px; flex-wrap:wrap}
+.btn{display:inline-flex; align-items:center; gap:7px; height:36px; padding:0 13px;
+  border:1px solid var(--line); border-radius:9px; background:var(--panel); color:var(--ink);
+  font:inherit; font-size:13.5px; font-weight:520; cursor:pointer; text-decoration:none; white-space:nowrap}
+.btn:hover{background:var(--panel-2); border-color:var(--ink-3)}
+.btn[aria-pressed="true"]{background:var(--accent-soft); border-color:var(--accent); color:var(--accent-ink)}
+.status{display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; padding:11px 14px; margin-bottom:18px;
+  background:var(--panel); border:1px solid var(--line); border-radius:11px; font-size:13.5px;
+  color:var(--ink-2); box-shadow:var(--shadow)}
+.status strong{color:var(--ink)}
+h2{font-size:12px; text-transform:uppercase; letter-spacing:.08em; font-weight:660; color:var(--ink-3);
+   margin:28px 0 9px; display:flex; align-items:baseline; gap:9px; flex-wrap:wrap}
+h2 .note{text-transform:none; letter-spacing:0; font-weight:500; font-size:12.5px}
+.card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden}
+.pad{padding:16px 18px}
+.scroll{overflow-x:auto}
+table{width:100%; border-collapse:collapse; font-size:14px}
+th{font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-3); font-weight:620;
+   text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); background:var(--panel-2); white-space:nowrap}
+td{padding:8px 12px; border-bottom:1px solid var(--line-soft); vertical-align:top}
+tr:last-child td{border-bottom:0}
+.num{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+.slot{font-family:var(--mono); font-size:12px; color:var(--ink-2); white-space:nowrap}
+.meta{font-size:12.5px; color:var(--ink-3)}
+.pill{display:inline-block; font-size:11.5px; font-weight:600; padding:1px 7px; border-radius:999px; white-space:nowrap}
+.pill.good{background:var(--good-soft); color:var(--good)}
+.pill.bad{background:var(--bad-soft); color:var(--bad)}
+.pill.warn{background:var(--warn-soft); color:var(--warn)}
+.pill.mute{background:var(--line-soft); color:var(--ink-2)}
+.pos{display:inline-block; min-width:30px; text-align:center; font-family:var(--mono); font-size:11.5px;
+     border:1px solid var(--line); border-radius:6px; padding:0 4px; color:var(--ink-2)}
+
+/* ---------- matchup hero ---------- */
+.hero{display:grid; grid-template-columns:1fr auto 1fr; gap:14px; align-items:center}
+.side .name{font-weight:650; font-size:17px; overflow-wrap:anywhere}
+.side .big{font-size:34px; font-weight:700; letter-spacing:-.02em; font-variant-numeric:tabular-nums; line-height:1.1}
+.side.right{text-align:right}
+.side .alt{font-size:12.5px; color:var(--ink-2)}
+.vs{color:var(--ink-3); font-weight:600}
+.prob{margin-top:14px}
+.bar{display:flex; height:10px; border-radius:999px; overflow:hidden; background:var(--line-soft)}
+.bar .me{background:var(--accent)} .bar .them{background:var(--opp)}
+.prob-labels{display:flex; justify-content:space-between; font-size:12.5px; color:var(--ink-2); margin-top:5px}
+.pair{display:grid; grid-template-columns:1fr 1fr; gap:0}
+.pair > div + div{border-left:1px solid var(--line)}
+.toggle{display:flex; gap:6px; margin:14px 0 0}
+
+/* ---------- all matchups ---------- */
+.grid{display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(310px,1fr))}
+.mrow{display:flex; justify-content:space-between; gap:10px; align-items:baseline}
+.mrow .tn{font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.mrow .tp{font-variant-numeric:tabular-nums; font-weight:650}
+details summary{cursor:pointer; list-style:none}
+details summary::-webkit-details-marker{display:none}
+.more{font-size:12.5px; color:var(--accent); margin-top:8px}
+.tabs{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px}
+.empty{padding:18px; color:var(--ink-2)}
+.setup ol{padding-left:20px} .setup li{margin:6px 0}
+code{font-family:var(--mono); font-size:12.5px; background:var(--line-soft); padding:1px 5px; border-radius:5px}
+.gain{color:var(--good); font-weight:650}
+@media (max-width:640px){
+  .hero{grid-template-columns:1fr; text-align:left}
+  .side.right{text-align:left}
+  .vs{display:none}
+  .pair{grid-template-columns:1fr}
+  .pair > div + div{border-left:0; border-top:1px solid var(--line)}
+  .hide-sm{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <h1>Yahoo League</h1>
+      <p class="sub" id="sub">Loading league…</p>
+    </div>
+    <nav class="top-actions">
+      <a class="btn" href="lineup.html">My lineup</a>
+      <a class="btn" href="index.html">Rankings</a>
+      <a class="btn" href="showdown.html">Showdown lab</a>
+      <button class="btn" id="theme" type="button" aria-label="Switch colour theme">Theme</button>
+    </nav>
+  </header>
+
+  <div class="status" id="status" hidden></div>
+
+  <section id="setup" class="card pad setup" hidden>
+    <strong id="setup-title">Connect your Yahoo league</strong>
+    <p id="setup-error" class="meta" hidden></p>
+    <ol>
+      <li>Create a Yahoo app at <a href="https://developer.yahoo.com/apps/create/" rel="noopener">developer.yahoo.com/apps/create</a>
+        with <em>Fantasy Sports — Read</em> permission and redirect URI <code>oob</code>.</li>
+      <li>On your computer run <code>python tools/yahoo_auth.py --client-id YOUR_ID</code>, open the link it prints, approve, and paste the code back.</li>
+      <li>Add repository secrets <code>YAHOO_CLIENT_ID</code>, <code>YAHOO_CLIENT_SECRET</code> and <code>YAHOO_REFRESH_TOKEN</code>
+        (plus <code>YAHOO_LEAGUE_ID</code> if you are in more than one league).</li>
+      <li>Run the <em>Weekly lineup</em> workflow, or wait for the next scheduled build.</li>
+    </ol>
+  </section>
+
+  <main id="main" hidden>
+    <h2>My matchup <span class="note" id="my-note"></span></h2>
+    <section class="card" id="my-matchup"></section>
+
+    <h2>Lineup changes <span class="note">start/sit moves that raise this week's projection</span></h2>
+    <section class="card" id="moves"></section>
+
+    <h2>Waiver &amp; free-agent adds <span class="note">who raises your best lineup this week, and whom to drop</span></h2>
+    <section class="card scroll" id="adds"></section>
+
+    <h2>All matchups <span class="note">projected from the lineups each manager has set</span></h2>
+    <section class="grid" id="matchups"></section>
+
+    <h2>Best available <span class="note">this week's top projections not on a roster</span></h2>
+    <div class="tabs" id="avail-tabs"></div>
+    <section class="card scroll" id="available"></section>
+
+    <h2>Notes</h2>
+    <section class="card pad meta" id="notes"></section>
+  </main>
+</div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) =>
+    ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+  const fmt = (v, d = 1) => (v === null || v === undefined || Number.isNaN(+v)) ? "–" : (+v).toFixed(d);
+  const pct = (v) => (v === null || v === undefined) ? "–" : Math.round(v * 100) + "%";
+
+  // ---- theme
+  const root = document.documentElement;
+  try { const t = localStorage.getItem("theme"); if (t) root.dataset.theme = t; } catch (e) {}
+  $("theme").addEventListener("click", () => {
+    const dark = root.dataset.theme === "dark" ||
+      (root.dataset.theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+    root.dataset.theme = dark ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+  });
+
+  let view = "set";
+  try { view = localStorage.getItem("league-view") || "set"; } catch (e) {}
+  let data = null, availPos = "RB";
+
+  function stateTag(p) {
+    if (p.unavailable) return `<span class="pill bad" title="${esc(p.unavailable)}">OUT</span>`;
+    if (p.state === "final") return `<span class="pill mute">final ${fmt(p.actual)}</span>`;
+    if (p.state === "live") return `<span class="pill warn">live ${fmt(p.actual)}</span>`;
+    if (p.injury) return `<span class="pill warn">${esc(p.injury)}</span>`;
+    return "";
+  }
+
+  function playerCell(p) {
+    const opp = p.opponent ? ` vs ${esc(p.opponent)}` : "";
+    return `<span class="pos">${esc(p.position)}</span> <strong>${esc(p.name)}</strong> ${stateTag(p)}
+      <div class="meta">${esc(p.team || "")}${opp}</div>`;
+  }
+
+  function lineupTable(team, mode) {
+    const rows = (mode === "best" ? team.best_lineup : team.set_lineup) || [];
+    if (!rows.length) return `<div class="empty">No starters set.</div>`;
+    return `<table><thead><tr><th>Slot</th><th>Player</th><th class="num">Proj</th></tr></thead><tbody>` +
+      rows.map((p) => `<tr><td class="slot">${esc(p.slot)}</td><td>${playerCell(p)}</td>
+        <td class="num"><strong>${fmt(p.mean)}</strong><div class="meta">${fmt(p.floor)}–${fmt(p.ceiling)}</div></td></tr>`).join("") +
+      `</tbody></table>`;
+  }
+
+  function probBar(a, b, key) {
+    const p = a[key];
+    if (p === null || p === undefined) return "";
+    const w = Math.max(2, Math.min(98, p * 100));
+    return `<div class="bar" role="img" aria-label="${esc(a.name)} ${pct(p)} to win">
+      <div class="me" style="width:${w}%"></div><div class="them" style="width:${100 - w}%"></div></div>
+      <div class="prob-labels"><span>${pct(p)}</span><span>${pct(b[key])}</span></div>`;
+  }
+
+  function renderMine() {
+    const m = data.matchups.find((x) => x.mine);
+    if (!m || m.teams.length < 2) {
+      $("my-matchup").innerHTML = `<div class="empty">No matchup for your team this week (bye or playoffs off-week).</div>`;
+      return;
+    }
+    const [me, them] = m.teams[0].mine ? m.teams : [m.teams[1], m.teams[0]];
+    const key = view === "best" ? "best" : "set";
+    const probKey = view === "best" ? "win_probability_best" : "win_probability";
+    const side = (t, right) => `<div class="side ${right ? "right" : ""}">
+        <div class="name">${esc(t.name)}</div>
+        <div class="big">${fmt(t[key]?.mean)}</div>
+        <div class="alt">${view === "best" ? "as set" : "best lineup"} ${fmt(view === "best" ? t.set?.mean : t.best?.mean)}
+          · Yahoo proj ${fmt(t.yahoo_projected)}${t.yahoo_points ? ` · scored ${fmt(t.yahoo_points)}` : ""}</div>
+        ${t.empty_slots ? `<div class="alt"><span class="pill bad">${t.empty_slots} empty slot${t.empty_slots > 1 ? "s" : ""}</span></div>` : ""}
+      </div>`;
+    $("my-note").textContent = view === "best"
+      ? "both teams at their best possible lineup"
+      : "both teams as their lineups are set in Yahoo";
+    $("my-matchup").innerHTML = `<div class="pad">
+        <div class="hero">${side(me, false)}<div class="vs">vs</div>${side(them, true)}</div>
+        <div class="prob">${probBar(me, them, probKey)}</div>
+        <div class="toggle">
+          <button class="btn" data-view="set" aria-pressed="${view === "set"}">As set in Yahoo</button>
+          <button class="btn" data-view="best" aria-pressed="${view === "best"}">Best lineups</button>
+        </div>
+      </div>
+      <div class="pair"><div class="scroll">${lineupTable(me, view)}</div><div class="scroll">${lineupTable(them, view)}</div></div>`;
+    $("my-matchup").querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => {
+      view = b.dataset.view;
+      try { localStorage.setItem("league-view", view); } catch (e) {}
+      renderMine();
+    }));
+  }
+
+  function renderMoves() {
+    const moves = data.suggestions?.lineup || [];
+    if (!data.my_team_key) { $("moves").innerHTML = `<div class="empty">No team in this league belongs to the authorized account.</div>`; return; }
+    if (!moves.length) { $("moves").innerHTML = `<div class="empty">Your set lineup is already the best one this projection allows. ✔</div>`; return; }
+    $("moves").innerHTML = `<table><thead><tr><th>Start</th><th>Bench</th><th class="num">Gain</th></tr></thead><tbody>` +
+      moves.map((m) => `<tr><td>${playerCell(m.start)}<div class="meta">proj ${fmt(m.start.mean)}</div></td>
+        <td>${m.bench ? playerCell(m.bench) + `<div class="meta">proj ${fmt(m.bench.mean)}</div>` : `<span class="meta">fills an empty slot</span>`}</td>
+        <td class="num gain">+${fmt(m.gain)}</td></tr>`).join("") + `</tbody></table>`;
+  }
+
+  function renderAdds() {
+    const adds = data.suggestions?.adds || [];
+    if (!data.my_team_key) { $("adds").innerHTML = ""; return; }
+    if (!adds.length) { $("adds").innerHTML = `<div class="empty">No available player beats your current best lineup this week.</div>`; return; }
+    $("adds").innerHTML = `<table><thead><tr><th>Add</th><th class="num">Proj</th><th>Drop</th><th class="num">Lineup gain</th><th class="hide-sm">How</th></tr></thead><tbody>` +
+      adds.map((a) => `<tr>
+        <td>${playerCell(a.add)}<div class="meta">${a.add.percent_owned != null ? fmt(a.add.percent_owned, 0) + "% rostered" : ""}</div></td>
+        <td class="num"><strong>${fmt(a.add.mean)}</strong><div class="meta">${fmt(a.add.floor)}–${fmt(a.add.ceiling)}</div></td>
+        <td>${playerCell(a.drop)}<div class="meta">proj ${fmt(a.drop.mean)}</div>
+          ${a.drop_warning ? `<div class="meta" style="color:var(--warn)">⚠ ${esc(a.drop_warning)}</div>` : ""}</td>
+        <td class="num gain">+${fmt(a.gain)}</td>
+        <td class="hide-sm">${a.waivers ? `<span class="pill warn">waivers${a.waiver_date ? " · " + esc(a.waiver_date) : ""}</span>` : `<span class="pill good">free agent</span>`}</td>
+      </tr>`).join("") + `</tbody></table>`;
+  }
+
+  function renderMatchups() {
+    $("matchups").innerHTML = data.matchups.map((m) => {
+      if (m.teams.length < 2) return "";
+      const [a, b] = m.teams;
+      const line = (t) => `<div class="mrow"><span class="tn">${t.mine ? "★ " : ""}${esc(t.name)}</span>
+        <span class="tp">${fmt(t.set?.mean)} <span class="meta">(best ${fmt(t.best?.mean)})</span></span></div>`;
+      return `<details class="card pad"><summary>
+          ${line(a)}${line(b)}
+          <div class="prob">${probBar(a, b, "win_probability")}</div>
+          ${(a.empty_slots || b.empty_slots) ? `<div class="meta"><span class="pill bad">empty slots</span></div>` : ""}
+          <div class="more">Show lineups</div></summary>
+        <div class="pair" style="margin-top:10px"><div class="scroll">${lineupTable(a, "set")}</div><div class="scroll">${lineupTable(b, "set")}</div></div>
+      </details>`;
+    }).join("");
+  }
+
+  function renderAvailable() {
+    const positions = Object.keys(data.available || {});
+    $("avail-tabs").innerHTML = positions.map((p) =>
+      `<button class="btn" data-pos="${esc(p)}" aria-pressed="${p === availPos}">${esc(p)}</button>`).join("");
+    $("avail-tabs").querySelectorAll("[data-pos]").forEach((b) => b.addEventListener("click", () => {
+      availPos = b.dataset.pos; renderAvailable();
+    }));
+    const rows = data.available[availPos] || [];
+    $("available").innerHTML = rows.length ? `<table><thead><tr><th>Player</th><th class="num">Proj</th><th class="num hide-sm">Range</th><th class="num">Rostered</th><th class="hide-sm">Status</th></tr></thead><tbody>` +
+      rows.map((p) => `<tr><td>${playerCell(p)}</td><td class="num"><strong>${fmt(p.mean)}</strong></td>
+        <td class="num hide-sm">${fmt(p.floor)}–${fmt(p.ceiling)}</td>
+        <td class="num">${p.percent_owned != null ? fmt(p.percent_owned, 0) + "%" : "–"}</td>
+        <td class="hide-sm">${p.ownership_type === "waivers" ? `<span class="pill warn">waivers</span>` : `<span class="pill good">FA</span>`}</td></tr>`).join("") +
+      `</tbody></table>` : `<div class="empty">No projected ${esc(availPos)} available.</div>`;
+  }
+
+  function render() {
+    const L = data.league || {};
+    $("sub").textContent = `${L.name || "League"} · ${L.season || ""} week ${L.week ?? "?"}` +
+      (L.reception_points != null ? ` · ${L.reception_points} PPR` : "");
+    const when = data.generated_utc ? new Date(data.generated_utc).toLocaleString() : "unknown";
+    $("status").hidden = false;
+    $("status").innerHTML = `<span>Updated <strong>${esc(when)}</strong></span><span>·</span>
+      <span>${esc(data.projection || "")}</span><span>·</span>
+      <span>${data.counts?.projected ?? 0} of ${data.counts?.players ?? 0} league players projected</span>`;
+    $("main").hidden = false;
+    renderMine(); renderMoves(); renderAdds(); renderMatchups(); renderAvailable();
+    $("notes").innerHTML = (data.notes || []).map((n) => `<div>${esc(n)}</div>`).join("") +
+      `<div>Win odds treat each starter as independent, with spreads from the depth-calibrated ranges. ` +
+      `Once a game kicks off, the player's Yahoo points so far replace the matching share of his projection, and he can no longer be moved.</div>`;
+  }
+
+  fetch("data/league/latest.json", {cache: "no-cache"})
+    .then((r) => { if (!r.ok) throw new Error("missing"); return r.json(); })
+    .then((json) => {
+      data = json;
+      if (json.status !== "ok") {
+        $("sub").textContent = "The last build could not read the league.";
+        $("setup").hidden = false;
+        $("setup-title").textContent = "Yahoo league unavailable";
+        $("setup-error").hidden = false;
+        $("setup-error").textContent = json.error || "Unknown error";
+        return;
+      }
+      render();
+    })
+    .catch(() => {
+      $("sub").textContent = "No Yahoo league connected yet.";
+      $("setup").hidden = false;
+    });
+})();
+</script>
+</body>
+</html>

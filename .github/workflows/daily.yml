@@ -107,6 +107,11 @@ jobs:
         if: steps.gate.outputs.skip != 'true'
         env:
           MARKET_DISPLAY: "1"
+          # Optional Yahoo league page; skipped when these secrets are unset.
+          YAHOO_CLIENT_ID: ${{ secrets.YAHOO_CLIENT_ID }}
+          YAHOO_CLIENT_SECRET: ${{ secrets.YAHOO_CLIENT_SECRET }}
+          YAHOO_REFRESH_TOKEN: ${{ secrets.YAHOO_REFRESH_TOKEN }}
+          YAHOO_LEAGUE_ID: ${{ secrets.YAHOO_LEAGUE_ID }}
         run: |
           for attempt in 1 2 3; do
             python run_synced.py --top-n "${{ inputs.top_n || '50' }}" && exit 0
