@@ -2,8 +2,8 @@
   "runs": [
     {
       "date": "2026-12-01",
-      "generated_utc": "2026-12-01T04:45:54Z",
-      "game_count": 16,
+      "generated_utc": "2026-12-01T10:09:29Z",
+      "game_count": 14,
       "json": "history/2026-12-01.json",
       "csv": "history/2026-12-01.csv"
     },
