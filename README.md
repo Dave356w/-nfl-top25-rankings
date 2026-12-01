@@ -700,6 +700,20 @@ than half a point gets each mean rescaled with Sleeper's projected receptions.
 Once a game kicks off, a player's Yahoo points so far replace the matching
 share of his projection and he is locked where he sits.
 
+### Paste mode (no Yahoo API needed)
+
+Yahoo now approves each app before its Fantasy API answers. Until a league is
+connected, `league.html` runs on pasted rosters instead: open a team in Yahoo,
+press Ctrl+A then Ctrl+C, and paste it into the page. `site/league-paste.js`
+finds the players by name (full names, Yahoo's "J. Smith" form, and defenses by
+their "Den - DEF" tag), prices them from `data/lineup/pool.json` and the lineup
+roster, and picks each roster's best lineup with `site/lineup-picker.js`. Your
+own team defaults to `lineup_roster.json`. Paste Yahoo's available-players list
+for waiver suggestions, and add other matchups as you like. Pastes are kept in
+the browser's `localStorage`. Lineups are each roster's best, since a pasted
+page does not say who is started; projections are the site's half-PPR means.
+`tests/test_league_paste.py` drives the script through Node.
+
 ### Connecting the league (one time)
 
 Yahoo's league API needs OAuth, so this is the one part of the site that needs
