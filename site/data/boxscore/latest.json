@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "revision": "boxscore-composite-v1.7",
- "exported_utc": "2026-11-29T22:16:58+00:00",
- "generated_utc": "2026-11-29T22:14:46.726382+00:00",
+ "exported_utc": "2026-12-01T03:10:35+00:00",
+ "generated_utc": "2026-12-01T03:08:30.767541+00:00",
  "season": 2026,
  "week": 12,
  "recipe": {
@@ -398,9 +398,9 @@
    "ready": true,
    "model_wp": 0.493933,
    "model_wp_no_home": 0.455857,
-   "market_wp": 0.595812,
+   "market_wp": 0.61139,
    "homefield_wp": 0.534917,
-   "spread_line": 3.0,
+   "spread_line": 3.5,
    "result": null,
    "home_score": null,
    "away_score": null
@@ -493,12 +493,12 @@
    "ready": true,
    "model_wp": 0.660101,
    "model_wp_no_home": 0.625037,
-   "market_wp": 0.671704,
+   "market_wp": 0.70037,
    "homefield_wp": 0.534917,
-   "spread_line": 5.5,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "spread_line": 6.5,
+   "result": -3.0,
+   "home_score": 13.0,
+   "away_score": 16.0
   },
   {
    "game_id": "2026_12_NE_LAC",
@@ -515,9 +515,9 @@
    "market_wp": 0.404188,
    "homefield_wp": 0.534917,
    "spread_line": -3.0,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": -25.0,
+   "home_score": 10.0,
+   "away_score": 35.0
   },
   {
    "game_id": "2026_12_NO_CIN",
@@ -610,9 +610,9 @@
    "market_wp": 0.451742,
    "homefield_wp": 0.534917,
    "spread_line": -1.5,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": 3.0,
+   "home_score": 20.0,
+   "away_score": 17.0
   },
   {
    "game_id": "2026_12_TEN_JAX",
@@ -648,9 +648,9 @@
    "market_wp": 0.313822,
    "homefield_wp": 0.534917,
    "spread_line": -6.0,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": -10.0,
+   "home_score": 17.0,
+   "away_score": 27.0
   }
  ],
  "season_predictions": [
@@ -3801,9 +3801,9 @@
    "ready": true,
    "model_wp": 0.493933,
    "model_wp_no_home": 0.455857,
-   "market_wp": 0.595812,
+   "market_wp": 0.61139,
    "homefield_wp": 0.534917,
-   "spread_line": 3.0,
+   "spread_line": 3.5,
    "result": null,
    "home_score": null,
    "away_score": null
@@ -3896,12 +3896,12 @@
    "ready": true,
    "model_wp": 0.660101,
    "model_wp_no_home": 0.625037,
-   "market_wp": 0.671704,
+   "market_wp": 0.70037,
    "homefield_wp": 0.534917,
-   "spread_line": 5.5,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "spread_line": 6.5,
+   "result": -3.0,
+   "home_score": 13.0,
+   "away_score": 16.0
   },
   {
    "game_id": "2026_12_NE_LAC",
@@ -3918,9 +3918,9 @@
    "market_wp": 0.404188,
    "homefield_wp": 0.534917,
    "spread_line": -3.0,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": -25.0,
+   "home_score": 10.0,
+   "away_score": 35.0
   },
   {
    "game_id": "2026_12_NO_CIN",
@@ -4013,9 +4013,9 @@
    "market_wp": 0.451742,
    "homefield_wp": 0.534917,
    "spread_line": -1.5,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": 3.0,
+   "home_score": 20.0,
+   "away_score": 17.0
   },
   {
    "game_id": "2026_12_TEN_JAX",
@@ -4051,9 +4051,9 @@
    "market_wp": 0.313822,
    "homefield_wp": 0.534917,
    "spread_line": -6.0,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": -10.0,
+   "home_score": 17.0,
+   "away_score": 27.0
   }
  ],
  "outer_predictions": [
@@ -14665,12 +14665,12 @@
   "newly acquired QBs have no team history; with no rostered QB history the league backup prior is used"
  ],
  "control_long_run": {
-  "wins": 3247,
-  "losses": 3197,
+  "wins": 3249,
+  "losses": 3199,
   "pushes": 201,
-  "cover_rate": 0.5038795779019243,
-  "cover_rate_ci95": 0.012207739017950015,
-  "roi_at_minus_110": -0.036897188590190824,
+  "cover_rate": 0.5038771712158809,
+  "cover_rate_ci95": 0.012203952366657538,
+  "roi_at_minus_110": -0.03690233664665912,
   "first_season": 2001,
   "last_season": 2026
  }
