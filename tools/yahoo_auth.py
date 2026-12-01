@@ -22,6 +22,7 @@ import getpass
 import json
 import sys
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
@@ -37,7 +38,13 @@ def main(argv=None) -> int:
                         help="prompted for (hidden) when omitted")
     parser.add_argument("--redirect-uri", default="oob")
     args = parser.parse_args(argv)
-    secret = args.client_secret or getpass.getpass("Client secret: ")
+    secret = (args.client_secret or getpass.getpass("Client secret: ")).strip()
+    # The prompt hides what was typed; the length confirms a paste landed.
+    print(f"(secret received: {len(secret)} characters)")
+    if not secret:
+        print("No secret was entered; paste it again (Ctrl+Shift+V) at the prompt.",
+              file=sys.stderr)
+        return 1
 
     link = yl.AUTH_URL + "?" + urlencode({"client_id": args.client_id,
                                          "redirect_uri": args.redirect_uri,
@@ -52,8 +59,20 @@ def main(argv=None) -> int:
         "grant_type": "authorization_code", "redirect_uri": args.redirect_uri, "code": code,
     }).encode(), headers={"Authorization": f"Basic {basic}",
                           "Content-Type": "application/x-www-form-urlencoded"})
-    with urlopen(request, timeout=30) as response:
-        tokens = json.loads(response.read().decode("utf-8"))
+    try:
+        with urlopen(request, timeout=30) as response:
+            tokens = json.loads(response.read().decode("utf-8"))
+    except HTTPError as exc:
+        detail = exc.read().decode("utf-8", "replace")
+        print(f"\nYahoo refused the code (HTTP {exc.code}): {detail}", file=sys.stderr)
+        print("\nCommon causes:\n"
+              "  invalid_grant  -> the code expired or was already used: run again and\n"
+              "                    paste the new code within a minute\n"
+              "  invalid_client -> the client id or secret is wrong (check for a missing\n"
+              "                    or extra character)\n"
+              "  redirect_uri   -> the app's Redirect URI is not 'oob': pass the same\n"
+              "                    value with --redirect-uri", file=sys.stderr)
+        return 1
     refresh = tokens.get("refresh_token")
     if not refresh:
         print(f"No refresh token in Yahoo's answer: {sorted(tokens)}", file=sys.stderr)
