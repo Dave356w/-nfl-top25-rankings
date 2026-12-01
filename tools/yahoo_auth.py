@@ -37,6 +37,10 @@ def main(argv=None) -> int:
     parser.add_argument("--client-secret", default=None,
                         help="prompted for (hidden) when omitted")
     parser.add_argument("--redirect-uri", default="oob")
+    # Newer Yahoo apps grant Fantasy access only when the link asks for it;
+    # without it every Fantasy call answers 403 "not authorized".
+    parser.add_argument("--scope", default="fspt-r",
+                        help="OAuth scope to request (default fspt-r, Fantasy Sports read)")
     args = parser.parse_args(argv)
     secret = (args.client_secret or getpass.getpass("Client secret: ")).strip()
     # The prompt hides what was typed; the length confirms a paste landed.
@@ -48,7 +52,8 @@ def main(argv=None) -> int:
 
     link = yl.AUTH_URL + "?" + urlencode({"client_id": args.client_id,
                                          "redirect_uri": args.redirect_uri,
-                                         "response_type": "code"})
+                                         "response_type": "code",
+                                         **({"scope": args.scope} if args.scope else {})})
     print(f"\nOpen this link, sign in and approve:\n\n  {link}\n")
     code = input("Paste the code: ").strip()
     if "code=" in code:
