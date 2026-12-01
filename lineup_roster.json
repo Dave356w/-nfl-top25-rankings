@@ -2,28 +2,24 @@
   "_comment": "Edit this file to change the team. Positions: QB, RB, WR, TE, K.",
   "roster": [
     {
-      "Name": "Dak Prescott",
+      "Name": "C.J. Stroud",
       "Position": "QB"
+    },
+    {
+      "Name": "Bijan Robinson",
+      "Position": "RB"
     },
     {
       "Name": "James Cook III",
       "Position": "RB"
     },
     {
-      "Name": "Emmett Johnson",
-      "Position": "RB"
-    },
-    {
-      "Name": "Tee Higgins",
-      "Position": "WR"
-    },
-    {
       "Name": "Jameson Williams",
       "Position": "WR"
     },
     {
-      "Name": "Mike Gesicki",
-      "Position": "TE"
+      "Name": "Jaylen Waddle",
+      "Position": "WR"
     },
     {
       "Name": "Brandon Aubrey",
@@ -38,16 +34,20 @@
       "Position": "RB"
     },
     {
-      "Name": "C.J. Stroud",
+      "Name": "Dak Prescott",
       "Position": "QB"
-    },
-    {
-      "Name": "Jaylen Waddle",
-      "Position": "WR"
     },
     {
       "Name": "Cairo Santos",
       "Position": "K"
+    },
+    {
+      "Name": "Emmett Johnson",
+      "Position": "RB"
+    },
+    {
+      "Name": "Mike Gesicki",
+      "Position": "TE"
     },
     {
       "Name": "Keenan Allen",
@@ -58,16 +58,8 @@
       "Position": "DEF"
     },
     {
-      "Name": "Brenton Strange",
-      "Position": "TE"
-    },
-    {
-      "Name": "Bijan Robinson",
-      "Position": "RB"
-    },
-    {
-      "Name": "Terrance Ferguson",
-      "Position": "TE"
+      "Name": "Tee Higgins",
+      "Position": "WR"
     }
   ]
 }
