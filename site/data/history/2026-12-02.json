@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "status": "ok",
-  "generated_utc": "2026-12-02T16:44:02Z",
-  "snapshot_id": "2026-12-02T16:44:02Z",
+  "generated_utc": "2026-12-02T17:00:14Z",
+  "snapshot_id": "2026-12-02T17:00:14Z",
   "run_date": "2026-12-02",
   "top_n": 50,
   "positions": [
@@ -132,9 +132,9 @@
         "depth": 1,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 20.4,
+        "market_fp": 20.36,
         "market_quality": "good",
-        "market_props": "Pa 208 \u00b7 PaTD 1.5 \u00b7 INT 0.5 \u00b7 Ru 28.5 \u00b7 TD 32%"
+        "market_props": "Pa 207.5 \u00b7 PaTD 1.5 \u00b7 INT 0.5 \u00b7 Ru 28.5 \u00b7 TD 33%"
       },
       {
         "rank": 2,
@@ -149,9 +149,9 @@
         "depth": 1,
         "kickoff_utc": "2026-12-06 21:25",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 23.14,
+        "market_fp": 23.06,
         "market_quality": "good",
-        "market_props": "Pa 229.5 \u00b7 PaTD 1.5 \u00b7 INT 0.5 \u00b7 Ru 26 \u00b7 TD 59%"
+        "market_props": "Pa 229.5 \u00b7 PaTD 1.5 \u00b7 INT 0.5 \u00b7 Ru 26 \u00b7 TD 58%"
       },
       {
         "rank": 3,
@@ -166,7 +166,7 @@
         "depth": 1,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 20.84,
+        "market_fp": 20.86,
         "market_quality": "good",
         "market_props": "Pa 272 \u00b7 PaTD 1.5 \u00b7 INT 0.5 \u00b7 Ru 10 \u00b7 TD 15%"
       },
@@ -202,7 +202,7 @@
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
         "market_fp": 18.69,
         "market_quality": "good",
-        "market_props": "Pa 244 \u00b7 PaTD 1.5 \u00b7 INT 0.5 \u00b7 Ru 5.5 \u00b7 TD 9%"
+        "market_props": "Pa 244 \u00b7 PaTD 1.5 \u00b7 INT 0.5 \u00b7 Ru 5.5 \u00b7 TD 8%"
       },
       {
         "rank": 6,
@@ -268,7 +268,7 @@
         "depth": 1,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 18.86,
+        "market_fp": 18.88,
         "market_quality": "good",
         "market_props": "Pa 235.5 \u00b7 PaTD 1.5 \u00b7 INT 0.5 \u00b7 Ru 19.5 \u00b7 TD 19%"
       },
@@ -285,7 +285,7 @@
         "depth": 1,
         "kickoff_utc": "2026-12-06 21:05",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 15.32,
+        "market_fp": 15.34,
         "market_quality": "good",
         "market_props": "Pa 204.5 \u00b7 PaTD 1.5 \u00b7 INT 0.5 \u00b7 Ru 8 \u00b7 TD 15%"
       },
@@ -319,7 +319,7 @@
         "depth": 1,
         "kickoff_utc": "2026-12-06 21:05",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 18.94,
+        "market_fp": 18.93,
         "market_quality": "good",
         "market_props": "Pa 221.5 \u00b7 PaTD 1.5 \u00b7 INT 0.5 \u00b7 Ru 27.5 \u00b7 TD 30%"
       },
@@ -404,9 +404,9 @@
         "depth": 1,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 15.88,
+        "market_fp": 15.74,
         "market_quality": "good",
-        "market_props": "Pa 204.5 \u00b7 PaTD 1.5 \u00b7 INT 0.5 \u00b7 Ru 15.5 \u00b7 TD 16%"
+        "market_props": "Pa 205 \u00b7 PaTD 1.5 \u00b7 INT 0.5 \u00b7 Ru 16 \u00b7 TD 16%"
       },
       {
         "rank": 18,
@@ -455,9 +455,9 @@
         "depth": 1,
         "kickoff_utc": "2026-12-06 21:25",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 14.18,
+        "market_fp": 13.83,
         "market_quality": "good",
-        "market_props": "Pa 226.5 \u00b7 PaTD 0.5 \u00b7 INT 0.5 \u00b7 Ru 3 \u00b7 TD 13%"
+        "market_props": "Pa 226.5 \u00b7 PaTD 0.5 \u00b7 INT 0.5 \u00b7 Ru 2.5 \u00b7 TD 13%"
       },
       {
         "rank": 21,
@@ -506,7 +506,7 @@
         "depth": 1,
         "kickoff_utc": "2026-12-04 01:15",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 14.0,
+        "market_fp": 13.99,
         "market_quality": "good",
         "market_props": "Pa 214.5 \u00b7 PaTD 1.5 \u00b7 INT 0.5 \u00b7 Ru 0.5 \u00b7 TD 18%"
       },
@@ -591,7 +591,7 @@
         "depth": 1,
         "kickoff_utc": "2026-12-06 21:05",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 7.86,
+        "market_fp": 7.85,
         "market_quality": "good",
         "market_props": "Pa 144.5 \u00b7 PaTD 0.5 \u00b7 INT 0.5 \u00b7 Ru 6.5 \u00b7 TD 7%"
       }
@@ -661,7 +661,7 @@
         "depth": 1,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 18.95,
+        "market_fp": 18.94,
         "market_quality": "good",
         "market_props": "Ru 83.5 \u00b7 Rec 2.5 \u00b7 RecYd 15.5 \u00b7 TD 63%"
       },
@@ -695,9 +695,9 @@
         "depth": 1,
         "kickoff_utc": "2026-12-04 01:15",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 14.74,
+        "market_fp": 14.64,
         "market_quality": "good",
-        "market_props": "Ru 62 \u00b7 Rec 2.5 \u00b7 RecYd 15 \u00b7 TD 49%"
+        "market_props": "Ru 61.5 \u00b7 Rec 2.5 \u00b7 RecYd 15 \u00b7 TD 49%"
       },
       {
         "rank": 7,
@@ -712,7 +712,7 @@
         "depth": 1,
         "kickoff_utc": "2026-12-06 21:05",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 21.29,
+        "market_fp": 21.25,
         "market_quality": "good",
         "market_props": "Ru 80.5 \u00b7 Rec 3.5 \u00b7 RecYd 28.5 \u00b7 TD 68%"
       },
@@ -763,7 +763,7 @@
         "depth": 1,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 13.3,
+        "market_fp": 13.27,
         "market_quality": "good",
         "market_props": "Ru 45 \u00b7 Rec 2.5 \u00b7 RecYd 17 \u00b7 TD 51%"
       },
@@ -780,7 +780,7 @@
         "depth": 1,
         "kickoff_utc": "2026-12-04 01:15",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 15.25,
+        "market_fp": 15.24,
         "market_quality": "good",
         "market_props": "Ru 70.5 \u00b7 Rec 2.5 \u00b7 RecYd 15.5 \u00b7 TD 48%"
       },
@@ -797,9 +797,9 @@
         "depth": 1,
         "kickoff_utc": "2026-12-08 01:15",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 14.77,
+        "market_fp": 15.03,
         "market_quality": "good",
-        "market_props": "Ru 69 \u00b7 Rec 1.5 \u00b7 RecYd 9.5 \u00b7 TD 59%"
+        "market_props": "Ru 69 \u00b7 Rec 1.5 \u00b7 RecYd 9.5 \u00b7 TD 60%"
       },
       {
         "rank": 13,
@@ -831,9 +831,9 @@
         "depth": 1,
         "kickoff_utc": "2026-12-08 01:15",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 13.18,
+        "market_fp": 13.16,
         "market_quality": "good",
-        "market_props": "Ru 58 \u00b7 Rec 2.5 \u00b7 RecYd 10.5 \u00b7 TD 54%"
+        "market_props": "Ru 58 \u00b7 Rec 2.5 \u00b7 RecYd 10.5 \u00b7 TD 53%"
       },
       {
         "rank": 15,
@@ -848,7 +848,7 @@
         "depth": 1,
         "kickoff_utc": "2026-12-07 01:20",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 14.01,
+        "market_fp": 14.05,
         "market_quality": "good",
         "market_props": "Ru 61.5 \u00b7 Rec 2.5 \u00b7 RecYd 17 \u00b7 TD 41%"
       },
@@ -865,7 +865,7 @@
         "depth": 1,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 15.21,
+        "market_fp": 15.2,
         "market_quality": "td-estimate",
         "market_props": "TD 53%"
       },
@@ -882,7 +882,7 @@
         "depth": 1,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 11.19,
+        "market_fp": 11.18,
         "market_quality": "good",
         "market_props": "Ru 58.5 \u00b7 Rec 1.5 \u00b7 RecYd 6.5 \u00b7 TD 44%"
       },
@@ -916,9 +916,9 @@
         "depth": 1,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 12.97,
+        "market_fp": 12.87,
         "market_quality": "good",
-        "market_props": "Ru 41.5 \u00b7 Rec 3.5 \u00b7 RecYd 20 \u00b7 TD 43%"
+        "market_props": "Ru 40.5 \u00b7 Rec 3.5 \u00b7 RecYd 20 \u00b7 TD 43%"
       },
       {
         "rank": 20,
@@ -950,9 +950,9 @@
         "depth": 1,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 12.79,
+        "market_fp": 12.7,
         "market_quality": "good",
-        "market_props": "Ru 56.5 \u00b7 Rec 2 \u00b7 RecYd 11 \u00b7 TD 50%"
+        "market_props": "Ru 56.5 \u00b7 Rec 2 \u00b7 RecYd 11 \u00b7 TD 49%"
       },
       {
         "rank": 22,
@@ -984,9 +984,9 @@
         "depth": 1,
         "kickoff_utc": "2026-12-06 21:25",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 9.63,
+        "market_fp": 9.42,
         "market_quality": "good",
-        "market_props": "Ru 53.5 \u00b7 Rec 0.5 \u00b7 RecYd 2.5 \u00b7 TD 39%"
+        "market_props": "Ru 53.5 \u00b7 Rec 0.5 \u00b7 RecYd 2.5 \u00b7 TD 37%"
       },
       {
         "rank": 24,
@@ -1001,7 +1001,7 @@
         "depth": 1,
         "kickoff_utc": "2026-12-06 21:05",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 9.07,
+        "market_fp": 9.09,
         "market_quality": "td-estimate",
         "market_props": "TD 32%"
       },
@@ -1018,7 +1018,7 @@
         "depth": 1,
         "kickoff_utc": "2026-12-06 21:05",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 11.16,
+        "market_fp": 11.15,
         "market_quality": "good",
         "market_props": "Ru 51 \u00b7 Rec 2.5 \u00b7 RecYd 13 \u00b7 TD 26%"
       },
@@ -1052,7 +1052,7 @@
         "depth": 1,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 13.47,
+        "market_fp": 13.46,
         "market_quality": "td-estimate",
         "market_props": "TD 48%"
       },
@@ -1086,9 +1086,9 @@
         "depth": 1,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 9.98,
+        "market_fp": 10.15,
         "market_quality": "good",
-        "market_props": "Ru 45.5 \u00b7 Rec 1.5 \u00b7 RecYd 10.5 \u00b7 TD 34%"
+        "market_props": "Ru 45.5 \u00b7 Rec 2 \u00b7 RecYd 10.5 \u00b7 TD 35%"
       },
       {
         "rank": 30,
@@ -1120,7 +1120,7 @@
         "depth": 2,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 11.17,
+        "market_fp": 11.16,
         "market_quality": "td-estimate",
         "market_props": "TD 40%"
       },
@@ -1154,7 +1154,7 @@
         "depth": 2,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 7.24,
+        "market_fp": 7.23,
         "market_quality": "good",
         "market_props": "Ru 32.5 \u00b7 Rec 0.5 \u00b7 RecYd 2.5 \u00b7 TD 36%"
       },
@@ -1171,7 +1171,7 @@
         "depth": 2,
         "kickoff_utc": "2026-12-04 01:15",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 8.55,
+        "market_fp": 8.6,
         "market_quality": "good",
         "market_props": "Ru 22 \u00b7 Rec 2 \u00b7 RecYd 15.5 \u00b7 TD 29%"
       },
@@ -1188,9 +1188,9 @@
         "depth": 2,
         "kickoff_utc": "2026-12-07 01:20",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 8.37,
+        "market_fp": 8.34,
         "market_quality": "good",
-        "market_props": "Ru 35 \u00b7 Rec 1.5 \u00b7 RecYd 8.5 \u00b7 TD 31%"
+        "market_props": "Ru 35 \u00b7 Rec 1.5 \u00b7 RecYd 8.5 \u00b7 TD 30%"
       },
       {
         "rank": 36,
@@ -1205,7 +1205,7 @@
         "depth": 2,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 8.85,
+        "market_fp": 8.84,
         "market_quality": "good",
         "market_props": "Ru 32 \u00b7 Rec 1.5 \u00b7 RecYd 9.5 \u00b7 TD 27%"
       },
@@ -1273,9 +1273,9 @@
         "depth": 2,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 7.77,
+        "market_fp": 8.13,
         "market_quality": "td-estimate",
-        "market_props": "TD 27%"
+        "market_props": "TD 29%"
       },
       {
         "rank": 41,
@@ -1358,7 +1358,7 @@
         "depth": 3,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 7.22,
+        "market_fp": 7.24,
         "market_quality": "td-estimate",
         "market_props": "TD 25%"
       },
@@ -1375,7 +1375,7 @@
         "depth": 3,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 4.17,
+        "market_fp": 4.18,
         "market_quality": "good",
         "market_props": "Ru 22.5 \u00b7 Rec 0.5 \u00b7 RecYd 2.5 \u00b7 TD 16%"
       },
@@ -1394,7 +1394,7 @@
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
         "market_fp": null,
         "market_quality": "partial",
-        "market_props": "Ru 17 \u00b7 TD 22%"
+        "market_props": "Ru 16.5 \u00b7 TD 22%"
       },
       {
         "rank": 48,
@@ -1409,7 +1409,7 @@
         "depth": 2,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 5.53,
+        "market_fp": 5.57,
         "market_quality": "td-estimate",
         "market_props": "TD 17%"
       },
@@ -1426,7 +1426,7 @@
         "depth": 2,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 5.42,
+        "market_fp": 5.45,
         "market_quality": "td-estimate",
         "market_props": "TD 16%"
       },
@@ -1443,7 +1443,7 @@
         "depth": 2,
         "kickoff_utc": "2026-12-06 21:05",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 5.66,
+        "market_fp": 5.73,
         "market_quality": "td-estimate",
         "market_props": "TD 17%"
       }
@@ -1496,7 +1496,7 @@
         "depth": 1,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 17.12,
+        "market_fp": 17.13,
         "market_quality": "good",
         "market_props": "Rec 7.5 \u00b7 RecYd 86.5 \u00b7 TD 46%"
       },
@@ -1530,7 +1530,7 @@
         "depth": 1,
         "kickoff_utc": "2026-12-06 21:25",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 16.77,
+        "market_fp": 16.76,
         "market_quality": "good",
         "market_props": "Rec 6.5 \u00b7 RecYd 82.5 \u00b7 TD 48%"
       },
@@ -1632,9 +1632,9 @@
         "depth": 1,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 11.52,
+        "market_fp": 11.49,
         "market_quality": "good",
-        "market_props": "Rec 5.5 \u00b7 RecYd 59.5 \u00b7 TD 30%"
+        "market_props": "Rec 5.5 \u00b7 RecYd 59.5 \u00b7 TD 29%"
       },
       {
         "rank": 12,
@@ -1666,7 +1666,7 @@
         "depth": 1,
         "kickoff_utc": "2026-12-07 01:20",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 12.13,
+        "market_fp": 12.12,
         "market_quality": "good",
         "market_props": "Rec 4.5 \u00b7 RecYd 64.5 \u00b7 TD 32%"
       },
@@ -1683,9 +1683,9 @@
         "depth": 1,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 11.01,
+        "market_fp": 11.23,
         "market_quality": "good",
-        "market_props": "Rec 5.5 \u00b7 RecYd 53.5 \u00b7 TD 29%"
+        "market_props": "Rec 5.5 \u00b7 RecYd 55 \u00b7 TD 30%"
       },
       {
         "rank": 15,
@@ -1700,9 +1700,9 @@
         "depth": 1,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 12.07,
+        "market_fp": 12.11,
         "market_quality": "good",
-        "market_props": "Rec 5 \u00b7 RecYd 64 \u00b7 TD 31%"
+        "market_props": "Rec 5.5 \u00b7 RecYd 64 \u00b7 TD 31%"
       },
       {
         "rank": 16,
@@ -1717,9 +1717,9 @@
         "depth": 2,
         "kickoff_utc": "2026-12-08 01:15",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 12.56,
+        "market_fp": 12.46,
         "market_quality": "good",
-        "market_props": "Rec 5.5 \u00b7 RecYd 64 \u00b7 TD 37%"
+        "market_props": "Rec 5.5 \u00b7 RecYd 63.5 \u00b7 TD 36%"
       },
       {
         "rank": 17,
@@ -1734,7 +1734,7 @@
         "depth": 2,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 11.47,
+        "market_fp": 11.46,
         "market_quality": "good",
         "market_props": "Rec 3.5 \u00b7 RecYd 56.5 \u00b7 TD 38%"
       },
@@ -1751,7 +1751,7 @@
         "depth": 1,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 11.01,
+        "market_fp": 11.06,
         "market_quality": "good",
         "market_props": "Rec 4.5 \u00b7 RecYd 54.5 \u00b7 TD 31%"
       },
@@ -1768,7 +1768,7 @@
         "depth": 1,
         "kickoff_utc": "2026-12-06 21:25",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 10.36,
+        "market_fp": 10.31,
         "market_quality": "good",
         "market_props": "Rec 3.5 \u00b7 RecYd 51.5 \u00b7 TD 31%"
       },
@@ -1785,7 +1785,7 @@
         "depth": 2,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 10.36,
+        "market_fp": 10.39,
         "market_quality": "good",
         "market_props": "Rec 3.5 \u00b7 RecYd 54 \u00b7 TD 28%"
       },
@@ -1802,7 +1802,7 @@
         "depth": 1,
         "kickoff_utc": "2026-12-06 21:25",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 11.66,
+        "market_fp": 11.62,
         "market_quality": "good",
         "market_props": "Rec 4.5 \u00b7 RecYd 61 \u00b7 TD 30%"
       },
@@ -1836,9 +1836,9 @@
         "depth": 1,
         "kickoff_utc": "2026-12-04 01:15",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 9.55,
+        "market_fp": 9.68,
         "market_quality": "good",
-        "market_props": "Rec 4.5 \u00b7 RecYd 44 \u00b7 TD 28%"
+        "market_props": "Rec 4.5 \u00b7 RecYd 44 \u00b7 TD 30%"
       },
       {
         "rank": 24,
@@ -1870,7 +1870,7 @@
         "depth": 1,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 8.21,
+        "market_fp": 8.27,
         "market_quality": "td-estimate",
         "market_props": "TD 26%"
       },
@@ -1904,7 +1904,7 @@
         "depth": 1,
         "kickoff_utc": "2026-12-06 21:05",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 9.35,
+        "market_fp": 9.34,
         "market_quality": "good",
         "market_props": "Rec 3.5 \u00b7 RecYd 45.5 \u00b7 TD 26%"
       },
@@ -1921,9 +1921,9 @@
         "depth": 2,
         "kickoff_utc": "2026-12-06 21:25",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 9.44,
+        "market_fp": 9.39,
         "market_quality": "good",
-        "market_props": "Rec 3.5 \u00b7 RecYd 47 \u00b7 TD 26%"
+        "market_props": "Rec 3.5 \u00b7 RecYd 47 \u00b7 TD 25%"
       },
       {
         "rank": 29,
@@ -1938,7 +1938,7 @@
         "depth": 2,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 7.92,
+        "market_fp": 7.96,
         "market_quality": "td-estimate",
         "market_props": "TD 25%"
       },
@@ -1955,7 +1955,7 @@
         "depth": 2,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 10.35,
+        "market_fp": 10.4,
         "market_quality": "td-estimate",
         "market_props": "TD 32%"
       },
@@ -1989,9 +1989,9 @@
         "depth": 2,
         "kickoff_utc": "2026-12-06 21:25",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 8.42,
+        "market_fp": 8.26,
         "market_quality": "good",
-        "market_props": "Rec 3.5 \u00b7 RecYd 36 \u00b7 TD 28%"
+        "market_props": "Rec 3.5 \u00b7 RecYd 35.5 \u00b7 TD 26%"
       },
       {
         "rank": 33,
@@ -2006,7 +2006,7 @@
         "depth": 1,
         "kickoff_utc": "2026-12-07 01:20",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 8.24,
+        "market_fp": 8.23,
         "market_quality": "good",
         "market_props": "Rec 2.5 \u00b7 RecYd 37.5 \u00b7 TD 25%"
       },
@@ -2074,7 +2074,7 @@
         "depth": 2,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 8.36,
+        "market_fp": 8.39,
         "market_quality": "td-estimate",
         "market_props": "TD 26%"
       },
@@ -2091,9 +2091,9 @@
         "depth": 2,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 8.13,
+        "market_fp": 8.21,
         "market_quality": "good",
-        "market_props": "Rec 3.5 \u00b7 RecYd 38 \u00b7 TD 23%"
+        "market_props": "Rec 3.5 \u00b7 RecYd 39 \u00b7 TD 23%"
       },
       {
         "rank": 39,
@@ -2108,7 +2108,7 @@
         "depth": 2,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 8.52,
+        "market_fp": 8.45,
         "market_quality": "good",
         "market_props": "Rec 3.5 \u00b7 RecYd 37 \u00b7 TD 25%"
       },
@@ -2227,7 +2227,7 @@
         "depth": 2,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 4.85,
+        "market_fp": 4.88,
         "market_quality": "td-estimate",
         "market_props": "TD 15%"
       },
@@ -2261,9 +2261,9 @@
         "depth": 3,
         "kickoff_utc": "2026-12-06 21:05",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 6.27,
+        "market_fp": 6.26,
         "market_quality": "good",
-        "market_props": "Rec 2.5 \u00b7 RecYd 23 \u00b7 TD 23%"
+        "market_props": "Rec 2.5 \u00b7 RecYd 23.5 \u00b7 TD 23%"
       },
       {
         "rank": 49,
@@ -2278,7 +2278,7 @@
         "depth": 1,
         "kickoff_utc": "2026-12-06 21:25",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 4.58,
+        "market_fp": 4.64,
         "market_quality": "td-estimate",
         "market_props": "TD 14%"
       },
@@ -2295,7 +2295,7 @@
         "depth": 2,
         "kickoff_utc": "2026-12-06 21:05",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 8.75,
+        "market_fp": 8.74,
         "market_quality": "good",
         "market_props": "Rec 3.5 \u00b7 RecYd 40.5 \u00b7 TD 25%"
       }
@@ -2314,7 +2314,7 @@
         "depth": 1,
         "kickoff_utc": "2026-12-06 21:05",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 11.96,
+        "market_fp": 11.95,
         "market_quality": "good",
         "market_props": "Rec 6.5 \u00b7 RecYd 59.5 \u00b7 TD 32%"
       },
@@ -2433,9 +2433,9 @@
         "depth": 1,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 9.02,
+        "market_fp": 8.98,
         "market_quality": "good",
-        "market_props": "Rec 3.5 \u00b7 RecYd 36.5 \u00b7 TD 32%"
+        "market_props": "Rec 3.5 \u00b7 RecYd 37 \u00b7 TD 32%"
       },
       {
         "rank": 9,
@@ -2450,9 +2450,9 @@
         "depth": 1,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 8.88,
+        "market_fp": 8.78,
         "market_quality": "td-estimate",
-        "market_props": "TD 31%"
+        "market_props": "TD 30%"
       },
       {
         "rank": 10,
@@ -2467,7 +2467,7 @@
         "depth": 1,
         "kickoff_utc": "2026-12-06 21:25",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 7.68,
+        "market_fp": 7.69,
         "market_quality": "good",
         "market_props": "Rec 2.5 \u00b7 RecYd 31.5 \u00b7 TD 27%"
       },
@@ -2484,9 +2484,9 @@
         "depth": 1,
         "kickoff_utc": "2026-12-08 01:15",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 7.84,
+        "market_fp": 7.72,
         "market_quality": "good",
-        "market_props": "Rec 2.5 \u00b7 RecYd 25.5 \u00b7 TD 35%"
+        "market_props": "Rec 2.5 \u00b7 RecYd 25.5 \u00b7 TD 34%"
       },
       {
         "rank": 12,
@@ -2501,7 +2501,7 @@
         "depth": 1,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 8.82,
+        "market_fp": 8.81,
         "market_quality": "good",
         "market_props": "Rec 3.5 \u00b7 RecYd 38 \u00b7 TD 29%"
       },
@@ -2518,7 +2518,7 @@
         "depth": 1,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 7.68,
+        "market_fp": 7.85,
         "market_quality": "td-estimate",
         "market_props": "TD 27%"
       },
@@ -2569,7 +2569,7 @@
         "depth": 1,
         "kickoff_utc": "2026-12-07 01:20",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 5.46,
+        "market_fp": 5.47,
         "market_quality": "good",
         "market_props": "Rec 2.5 \u00b7 RecYd 18 \u00b7 TD 21%"
       },
@@ -2586,7 +2586,7 @@
         "depth": 1,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 6.34,
+        "market_fp": 6.45,
         "market_quality": "td-estimate",
         "market_props": "TD 22%"
       },
@@ -2603,9 +2603,9 @@
         "depth": 1,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 6.11,
+        "market_fp": 6.05,
         "market_quality": "td-estimate",
-        "market_props": "TD 22%"
+        "market_props": "TD 21%"
       },
       {
         "rank": 19,
@@ -2654,7 +2654,7 @@
         "depth": 1,
         "kickoff_utc": "2026-12-04 01:15",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 7.44,
+        "market_fp": 7.43,
         "market_quality": "good",
         "market_props": "Rec 3.5 \u00b7 RecYd 29.5 \u00b7 TD 25%"
       },
@@ -2688,9 +2688,9 @@
         "depth": 1,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 6.87,
+        "market_fp": 6.9,
         "market_quality": "good",
-        "market_props": "Rec 3 \u00b7 RecYd 24 \u00b7 TD 25%"
+        "market_props": "Rec 3 \u00b7 RecYd 24.5 \u00b7 TD 25%"
       },
       {
         "rank": 24,
@@ -2705,7 +2705,7 @@
         "depth": 1,
         "kickoff_utc": "2026-12-06 21:05",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 4.87,
+        "market_fp": 4.83,
         "market_quality": "good",
         "market_props": "Rec 2 \u00b7 RecYd 15.5 \u00b7 TD 17%"
       },
@@ -2773,7 +2773,7 @@
         "depth": 2,
         "kickoff_utc": "2026-12-07 01:20",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 6.11,
+        "market_fp": 6.23,
         "market_quality": "td-estimate",
         "market_props": "TD 22%"
       },
@@ -2790,9 +2790,9 @@
         "depth": 1,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 6.17,
+        "market_fp": 6.13,
         "market_quality": "good",
-        "market_props": "Rec 2.5 \u00b7 RecYd 20 \u00b7 TD 23%"
+        "market_props": "Rec 2.5 \u00b7 RecYd 20.5 \u00b7 TD 22%"
       },
       {
         "rank": 30,
@@ -2807,7 +2807,7 @@
         "depth": 2,
         "kickoff_utc": "2026-12-06 21:05",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 3.42,
+        "market_fp": 3.46,
         "market_quality": "td-estimate",
         "market_props": "TD 11%"
       },
@@ -2824,7 +2824,7 @@
         "depth": 2,
         "kickoff_utc": "2026-12-06 21:25",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 4.73,
+        "market_fp": 4.74,
         "market_quality": "good",
         "market_props": "Rec 2 \u00b7 RecYd 15.5 \u00b7 TD 15%"
       },
@@ -2841,7 +2841,7 @@
         "depth": 2,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 6.26,
+        "market_fp": 6.36,
         "market_quality": "td-estimate",
         "market_props": "TD 22%"
       },
@@ -2875,7 +2875,7 @@
         "depth": 2,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 2.81,
+        "market_fp": 2.82,
         "market_quality": "td-estimate",
         "market_props": "TD 9%"
       },
@@ -2892,7 +2892,7 @@
         "depth": 2,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 4.51,
+        "market_fp": 4.68,
         "market_quality": "td-estimate",
         "market_props": "TD 16%"
       },
@@ -2909,7 +2909,7 @@
         "depth": 3,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 3.01,
+        "market_fp": 3.04,
         "market_quality": "td-estimate",
         "market_props": "TD 9%"
       },
@@ -2943,7 +2943,7 @@
         "depth": 2,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 3.5,
+        "market_fp": 3.53,
         "market_quality": "td-estimate",
         "market_props": "TD 11%"
       },
@@ -2977,9 +2977,9 @@
         "depth": 2,
         "kickoff_utc": "2026-12-06 21:25",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 3.34,
+        "market_fp": 4.05,
         "market_quality": "good",
-        "market_props": "Rec 1.5 \u00b7 RecYd 9.5 \u00b7 TD 20%"
+        "market_props": "Rec 1.5 \u00b7 RecYd 10 \u00b7 TD 15%"
       },
       {
         "rank": 41,
@@ -2994,7 +2994,7 @@
         "depth": 3,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 4.02,
+        "market_fp": 4.08,
         "market_quality": "td-estimate",
         "market_props": "TD 14%"
       },
@@ -3011,7 +3011,7 @@
         "depth": 2,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 3.02,
+        "market_fp": 4.15,
         "market_quality": "good",
         "market_props": "Rec 1.5 \u00b7 RecYd 10 \u00b7 TD 15%"
       },
@@ -3028,7 +3028,7 @@
         "depth": 3,
         "kickoff_utc": "2026-12-06 21:05",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 2.96,
+        "market_fp": 2.99,
         "market_quality": "td-estimate",
         "market_props": "TD 9%"
       },
@@ -3045,7 +3045,7 @@
         "depth": 2,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 2.84,
+        "market_fp": 2.86,
         "market_quality": "td-estimate",
         "market_props": "TD 9%"
       },
@@ -3062,7 +3062,7 @@
         "depth": 2,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 4.02,
+        "market_fp": 4.08,
         "market_quality": "td-estimate",
         "market_props": "TD 14%"
       },
@@ -3079,7 +3079,7 @@
         "depth": 3,
         "kickoff_utc": "2026-12-06 21:05",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 2.28,
+        "market_fp": 2.29,
         "market_quality": "td-estimate",
         "market_props": "TD 6%"
       },
@@ -3096,7 +3096,7 @@
         "depth": 2,
         "kickoff_utc": "2026-12-06 21:05",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 3.52,
+        "market_fp": 3.57,
         "market_quality": "td-estimate",
         "market_props": "TD 12%"
       },
@@ -3113,7 +3113,7 @@
         "depth": 2,
         "kickoff_utc": "2026-12-06 21:05",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 4.69,
+        "market_fp": 4.77,
         "market_quality": "td-estimate",
         "market_props": "TD 16%"
       },
@@ -3130,7 +3130,7 @@
         "depth": 2,
         "kickoff_utc": "2026-12-08 01:15",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 4.43,
+        "market_fp": 4.5,
         "market_quality": "td-estimate",
         "market_props": "TD 15%"
       },
@@ -3147,7 +3147,7 @@
         "depth": 2,
         "kickoff_utc": "2026-12-06 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)",
-        "market_fp": 5.18,
+        "market_fp": 5.28,
         "market_quality": "td-estimate",
         "market_props": "TD 18%"
       }
@@ -3644,7 +3644,7 @@
     "Sleeper + ESPN + CBS half-PPR mean (2026 week 13)": 395
   },
   "log": [
-    "Yahoo slate: 14 game(s), 560 priced player(s); publishing rankings, lineup and Showdown (snapshot 2026-12-02T16:44:02Z)",
+    "Yahoo slate: 14 game(s), 560 priced player(s); publishing rankings, lineup and Showdown (snapshot 2026-12-02T17:00:14Z)",
     "  Sleeper: 2026 regular week 13 projections; player dump fetched 2026-12-02T12:30:52.662281+00:00.",
     "  ESPN: matched 433 of 437 projected players; blend weight 0.50.",
     "    ESPN: out: 5 -- Tyrone Tracy Jr. (NYG) S=6.3 E=0.0, Jeremiyah Love (ARI) S=5.5 E=0.0, Jonathon Brooks (CAR) S=4.42 E=3.3, Tank Bigsby (PHI) S=2.44 E=0.0, Romeo Doubs (NE) S=6.12 E=0.0",
