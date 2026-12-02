@@ -18,8 +18,12 @@
       "Position": "WR"
     },
     {
-      "Name": "Jaylen Waddle",
+      "Name": "Tee Higgins",
       "Position": "WR"
+    },
+    {
+      "Name": "Mike Gesicki",
+      "Position": "TE"
     },
     {
       "Name": "Brandon Aubrey",
@@ -38,16 +42,16 @@
       "Position": "QB"
     },
     {
+      "Name": "Jaylen Waddle",
+      "Position": "WR"
+    },
+    {
       "Name": "Cairo Santos",
       "Position": "K"
     },
     {
       "Name": "Emmett Johnson",
       "Position": "RB"
-    },
-    {
-      "Name": "Mike Gesicki",
-      "Position": "TE"
     },
     {
       "Name": "Keenan Allen",
@@ -58,13 +62,8 @@
       "Position": "DEF"
     },
     {
-      "Name": "Tee Higgins",
-      "Position": "WR"
-    },
-    {
-      "Name": "DeMario Douglas",
+      "Name": "Malachi Fields",
       "Position": "WR"
     }
   ]
 }
-
