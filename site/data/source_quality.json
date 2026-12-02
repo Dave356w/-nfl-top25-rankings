@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-11-24T23:59:21Z",
+  "generated_utc": "2026-12-02T13:09:57Z",
   "season": 2026,
   "weeks": [
     1,
@@ -12,436 +12,437 @@
     8,
     9,
     10,
-    11
+    11,
+    12
   ],
   "sample": {
-    "player_weeks": 2482,
-    "players": 323,
+    "player_weeks": 2745,
+    "players": 335,
     "min_projection": 5.0
   },
   "overall": [
     {
       "source": "Sleeper",
-      "n": 2482,
-      "mae": 4.815,
-      "rmse": 6.161,
-      "bias": -0.15,
-      "rank_rho": 0.325,
-      "calibration_slope": 0.937
+      "n": 2745,
+      "mae": 4.816,
+      "rmse": 6.206,
+      "bias": -0.148,
+      "rank_rho": 0.33,
+      "calibration_slope": 0.946
     },
     {
       "source": "ESPN",
-      "n": 2482,
-      "mae": 4.835,
-      "rmse": 6.196,
-      "bias": -0.241,
-      "rank_rho": 0.312,
-      "calibration_slope": 0.936
+      "n": 2745,
+      "mae": 4.848,
+      "rmse": 6.254,
+      "bias": -0.227,
+      "rank_rho": 0.317,
+      "calibration_slope": 0.945
     },
     {
       "source": "CBS",
-      "n": 2482,
-      "mae": 4.874,
-      "rmse": 6.234,
-      "bias": -0.181,
-      "rank_rho": 0.339,
-      "calibration_slope": 0.893
+      "n": 2745,
+      "mae": 4.878,
+      "rmse": 6.279,
+      "bias": -0.169,
+      "rank_rho": 0.342,
+      "calibration_slope": 0.905
     },
     {
       "source": "Sleeper+ESPN",
-      "n": 2482,
-      "mae": 4.791,
-      "rmse": 6.138,
-      "bias": -0.196,
-      "rank_rho": 0.324,
-      "calibration_slope": 0.961
+      "n": 2745,
+      "mae": 4.795,
+      "rmse": 6.188,
+      "bias": -0.187,
+      "rank_rho": 0.331,
+      "calibration_slope": 0.971
     },
     {
       "source": "Mean of 3",
-      "n": 2482,
-      "mae": 4.704,
-      "rmse": 6.013,
-      "bias": -0.191,
-      "rank_rho": 0.367,
-      "calibration_slope": 1.035
+      "n": 2745,
+      "mae": 4.717,
+      "rmse": 6.075,
+      "bias": -0.181,
+      "rank_rho": 0.37,
+      "calibration_slope": 1.04
     }
   ],
   "by_position": {
     "DEF": [
       {
         "source": "Sleeper",
-        "n": 298,
-        "mae": 4.311,
-        "rmse": 5.501,
-        "bias": -0.189,
-        "rank_rho": 0.248,
-        "calibration_slope": 0.781
+        "n": 327,
+        "mae": 4.336,
+        "rmse": 5.572,
+        "bias": -0.291,
+        "rank_rho": 0.243,
+        "calibration_slope": 0.802
       },
       {
         "source": "ESPN",
-        "n": 298,
-        "mae": 4.299,
-        "rmse": 5.767,
-        "bias": -1.785,
-        "rank_rho": 0.229,
-        "calibration_slope": 0.812
+        "n": 327,
+        "mae": 4.326,
+        "rmse": 5.838,
+        "bias": -1.86,
+        "rank_rho": 0.227,
+        "calibration_slope": 0.871
       },
       {
         "source": "CBS",
-        "n": 298,
-        "mae": 4.599,
-        "rmse": 5.701,
-        "bias": -0.073,
-        "rank_rho": 0.114,
-        "calibration_slope": 0.365
+        "n": 327,
+        "mae": 4.6,
+        "rmse": 5.75,
+        "bias": -0.188,
+        "rank_rho": 0.121,
+        "calibration_slope": 0.395
       },
       {
         "source": "Sleeper+ESPN",
-        "n": 298,
-        "mae": 4.245,
-        "rmse": 5.561,
-        "bias": -0.987,
-        "rank_rho": 0.251,
-        "calibration_slope": 0.887
+        "n": 327,
+        "mae": 4.266,
+        "rmse": 5.634,
+        "bias": -1.075,
+        "rank_rho": 0.249,
+        "calibration_slope": 0.935
       },
       {
         "source": "Mean of 3",
-        "n": 298,
-        "mae": 4.222,
-        "rmse": 5.479,
-        "bias": -0.682,
-        "rank_rho": 0.26,
-        "calibration_slope": 1.132
+        "n": 327,
+        "mae": 4.247,
+        "rmse": 5.552,
+        "bias": -0.779,
+        "rank_rho": 0.257,
+        "calibration_slope": 1.162
       }
     ],
     "K": [
       {
         "source": "Sleeper",
-        "n": 290,
-        "mae": 3.81,
-        "rmse": 4.819,
-        "bias": -0.885,
-        "rank_rho": 0.07,
-        "calibration_slope": 0.402
+        "n": 321,
+        "mae": 3.754,
+        "rmse": 4.753,
+        "bias": -0.876,
+        "rank_rho": 0.099,
+        "calibration_slope": 0.516
       },
       {
         "source": "ESPN",
-        "n": 290,
-        "mae": 3.862,
-        "rmse": 4.831,
-        "bias": -0.046,
-        "rank_rho": 0.042,
-        "calibration_slope": 0.096
+        "n": 321,
+        "mae": 3.786,
+        "rmse": 4.758,
+        "bias": -0.02,
+        "rank_rho": 0.066,
+        "calibration_slope": 0.225
       },
       {
         "source": "CBS",
-        "n": 290,
-        "mae": 3.787,
-        "rmse": 4.75,
-        "bias": -0.768,
+        "n": 321,
+        "mae": 3.748,
+        "rmse": 4.696,
+        "bias": -0.741,
         "rank_rho": 0.181,
-        "calibration_slope": 0.565
+        "calibration_slope": 0.578
       },
       {
         "source": "Sleeper+ESPN",
-        "n": 290,
-        "mae": 3.8,
-        "rmse": 4.784,
-        "bias": -0.466,
-        "rank_rho": 0.049,
-        "calibration_slope": 0.275
+        "n": 321,
+        "mae": 3.731,
+        "rmse": 4.712,
+        "bias": -0.448,
+        "rank_rho": 0.078,
+        "calibration_slope": 0.421
       },
       {
         "source": "Mean of 3",
-        "n": 290,
-        "mae": 3.759,
-        "rmse": 4.73,
-        "bias": -0.566,
-        "rank_rho": 0.129,
-        "calibration_slope": 0.608
+        "n": 321,
+        "mae": 3.703,
+        "rmse": 4.665,
+        "bias": -0.546,
+        "rank_rho": 0.146,
+        "calibration_slope": 0.691
       }
     ],
     "QB": [
       {
         "source": "Sleeper",
-        "n": 278,
-        "mae": 5.849,
-        "rmse": 7.296,
-        "bias": -0.397,
-        "rank_rho": 0.347,
-        "calibration_slope": 0.884
+        "n": 310,
+        "mae": 5.836,
+        "rmse": 7.285,
+        "bias": -0.168,
+        "rank_rho": 0.341,
+        "calibration_slope": 0.865
       },
       {
         "source": "ESPN",
-        "n": 278,
-        "mae": 5.793,
-        "rmse": 7.313,
-        "bias": -0.867,
-        "rank_rho": 0.307,
-        "calibration_slope": 0.905
+        "n": 310,
+        "mae": 5.808,
+        "rmse": 7.314,
+        "bias": -0.648,
+        "rank_rho": 0.297,
+        "calibration_slope": 0.865
       },
       {
         "source": "CBS",
-        "n": 278,
-        "mae": 6.5,
-        "rmse": 8.173,
-        "bias": -1.327,
-        "rank_rho": 0.357,
-        "calibration_slope": 0.434
+        "n": 310,
+        "mae": 6.418,
+        "rmse": 8.074,
+        "bias": -0.983,
+        "rank_rho": 0.354,
+        "calibration_slope": 0.437
       },
       {
         "source": "Sleeper+ESPN",
-        "n": 278,
-        "mae": 5.789,
-        "rmse": 7.263,
-        "bias": -0.632,
-        "rank_rho": 0.339,
-        "calibration_slope": 0.951
+        "n": 310,
+        "mae": 5.786,
+        "rmse": 7.255,
+        "bias": -0.408,
+        "rank_rho": 0.33,
+        "calibration_slope": 0.923
       },
       {
         "source": "Mean of 3",
-        "n": 278,
-        "mae": 5.666,
-        "rmse": 7.152,
-        "bias": -0.864,
-        "rank_rho": 0.405,
-        "calibration_slope": 0.917
+        "n": 310,
+        "mae": 5.674,
+        "rmse": 7.15,
+        "bias": -0.6,
+        "rank_rho": 0.396,
+        "calibration_slope": 0.895
       }
     ],
     "RB": [
       {
         "source": "Sleeper",
-        "n": 511,
-        "mae": 5.154,
-        "rmse": 6.637,
-        "bias": 0.031,
-        "rank_rho": 0.579,
-        "calibration_slope": 0.942
+        "n": 566,
+        "mae": 5.233,
+        "rmse": 6.854,
+        "bias": -0.148,
+        "rank_rho": 0.591,
+        "calibration_slope": 1.006
       },
       {
         "source": "ESPN",
-        "n": 511,
-        "mae": 5.266,
-        "rmse": 6.689,
-        "bias": 0.221,
-        "rank_rho": 0.579,
-        "calibration_slope": 0.933
+        "n": 566,
+        "mae": 5.356,
+        "rmse": 6.926,
+        "bias": 0.052,
+        "rank_rho": 0.587,
+        "calibration_slope": 0.994
       },
       {
         "source": "CBS",
-        "n": 511,
-        "mae": 5.301,
-        "rmse": 6.843,
-        "bias": 0.089,
-        "rank_rho": 0.544,
-        "calibration_slope": 0.904
+        "n": 566,
+        "mae": 5.387,
+        "rmse": 7.057,
+        "bias": -0.097,
+        "rank_rho": 0.557,
+        "calibration_slope": 0.968
       },
       {
         "source": "Sleeper+ESPN",
-        "n": 511,
-        "mae": 5.177,
-        "rmse": 6.624,
-        "bias": 0.126,
-        "rank_rho": 0.584,
-        "calibration_slope": 0.957
+        "n": 566,
+        "mae": 5.261,
+        "rmse": 6.852,
+        "bias": -0.048,
+        "rank_rho": 0.595,
+        "calibration_slope": 1.022
       },
       {
         "source": "Mean of 3",
-        "n": 511,
-        "mae": 5.083,
-        "rmse": 6.488,
-        "bias": 0.113,
-        "rank_rho": 0.607,
-        "calibration_slope": 1.063
+        "n": 566,
+        "mae": 5.18,
+        "rmse": 6.734,
+        "bias": -0.064,
+        "rank_rho": 0.616,
+        "calibration_slope": 1.126
       }
     ],
     "TE": [
       {
         "source": "Sleeper",
-        "n": 341,
-        "mae": 4.593,
-        "rmse": 5.661,
-        "bias": 0.326,
-        "rank_rho": 0.267,
-        "calibration_slope": 0.804
+        "n": 372,
+        "mae": 4.576,
+        "rmse": 5.626,
+        "bias": 0.452,
+        "rank_rho": 0.264,
+        "calibration_slope": 0.79
       },
       {
         "source": "ESPN",
-        "n": 341,
-        "mae": 4.522,
-        "rmse": 5.61,
-        "bias": 0.066,
-        "rank_rho": 0.279,
-        "calibration_slope": 0.849
+        "n": 372,
+        "mae": 4.481,
+        "rmse": 5.543,
+        "bias": 0.174,
+        "rank_rho": 0.285,
+        "calibration_slope": 0.861
       },
       {
         "source": "CBS",
-        "n": 341,
-        "mae": 4.437,
-        "rmse": 5.509,
-        "bias": 0.197,
-        "rank_rho": 0.36,
-        "calibration_slope": 0.819
+        "n": 372,
+        "mae": 4.416,
+        "rmse": 5.466,
+        "bias": 0.312,
+        "rank_rho": 0.354,
+        "calibration_slope": 0.817
       },
       {
         "source": "Sleeper+ESPN",
-        "n": 341,
-        "mae": 4.538,
-        "rmse": 5.608,
-        "bias": 0.196,
-        "rank_rho": 0.279,
-        "calibration_slope": 0.87
+        "n": 372,
+        "mae": 4.507,
+        "rmse": 5.556,
+        "bias": 0.313,
+        "rank_rho": 0.282,
+        "calibration_slope": 0.871
       },
       {
         "source": "Mean of 3",
-        "n": 341,
-        "mae": 4.443,
-        "rmse": 5.499,
-        "bias": 0.196,
+        "n": 372,
+        "mae": 4.419,
+        "rmse": 5.454,
+        "bias": 0.313,
         "rank_rho": 0.327,
-        "calibration_slope": 0.979
+        "calibration_slope": 0.974
       }
     ],
     "WR": [
       {
         "source": "Sleeper",
-        "n": 764,
-        "mae": 4.889,
-        "rmse": 6.289,
-        "bias": -0.099,
-        "rank_rho": 0.437,
-        "calibration_slope": 0.839
+        "n": 849,
+        "mae": 4.857,
+        "rmse": 6.281,
+        "bias": -0.072,
+        "rank_rho": 0.444,
+        "calibration_slope": 0.846
       },
       {
         "source": "ESPN",
-        "n": 764,
-        "mae": 4.916,
-        "rmse": 6.282,
-        "bias": 0.068,
-        "rank_rho": 0.434,
-        "calibration_slope": 0.914
+        "n": 849,
+        "mae": 4.922,
+        "rmse": 6.309,
+        "bias": 0.116,
+        "rank_rho": 0.439,
+        "calibration_slope": 0.913
       },
       {
         "source": "CBS",
-        "n": 764,
-        "mae": 4.711,
-        "rmse": 5.986,
-        "bias": 0.068,
-        "rank_rho": 0.48,
-        "calibration_slope": 1.072
+        "n": 849,
+        "mae": 4.712,
+        "rmse": 6.026,
+        "bias": 0.091,
+        "rank_rho": 0.483,
+        "calibration_slope": 1.067
       },
       {
         "source": "Sleeper+ESPN",
-        "n": 764,
-        "mae": 4.872,
-        "rmse": 6.249,
-        "bias": -0.015,
-        "rank_rho": 0.443,
-        "calibration_slope": 0.902
+        "n": 849,
+        "mae": 4.856,
+        "rmse": 6.256,
+        "bias": 0.022,
+        "rank_rho": 0.451,
+        "calibration_slope": 0.908
       },
       {
         "source": "Mean of 3",
-        "n": 764,
-        "mae": 4.762,
-        "rmse": 6.083,
-        "bias": 0.013,
-        "rank_rho": 0.472,
-        "calibration_slope": 1.034
+        "n": 849,
+        "mae": 4.754,
+        "rmse": 6.106,
+        "bias": 0.045,
+        "rank_rho": 0.479,
+        "calibration_slope": 1.03
       }
     ]
   },
   "paired_vs_sleeper": [
     {
       "source": "ESPN",
-      "mae_minus_sleeper": 0.02,
+      "mae_minus_sleeper": 0.032,
       "ci95": [
-        -0.032,
-        0.07
+        -0.018,
+        0.083
       ],
       "significant": false
     },
     {
       "source": "CBS",
-      "mae_minus_sleeper": 0.059,
+      "mae_minus_sleeper": 0.062,
       "ci95": [
-        -0.048,
-        0.17
+        -0.034,
+        0.167
       ],
       "significant": false
     },
     {
       "source": "Sleeper+ESPN",
-      "mae_minus_sleeper": -0.024,
+      "mae_minus_sleeper": -0.021,
       "ci95": [
-        -0.05,
-        0.002
+        -0.046,
+        0.003
       ],
       "significant": false
     },
     {
       "source": "Mean of 3",
-      "mae_minus_sleeper": -0.111,
+      "mae_minus_sleeper": -0.099,
       "ci95": [
-        -0.151,
-        -0.071
+        -0.136,
+        -0.063
       ],
       "significant": true
     }
   ],
   "time_split": {
     "test_weeks": [
-      6,
       7,
       8,
       9,
       10,
-      11
+      11,
+      12
     ],
     "test": [
       {
         "source": "Sleeper",
-        "n": 1311,
-        "mae": 4.803,
-        "rmse": 6.119,
-        "bias": 0.024,
-        "rank_rho": 0.332,
-        "calibration_slope": 0.886
+        "n": 1364,
+        "mae": 4.828,
+        "rmse": 6.251,
+        "bias": 0.017,
+        "rank_rho": 0.351,
+        "calibration_slope": 0.95
       },
       {
         "source": "ESPN",
-        "n": 1311,
-        "mae": 4.779,
-        "rmse": 6.129,
-        "bias": -0.067,
-        "rank_rho": 0.334,
-        "calibration_slope": 0.887
+        "n": 1364,
+        "mae": 4.857,
+        "rmse": 6.314,
+        "bias": -0.032,
+        "rank_rho": 0.346,
+        "calibration_slope": 0.947
       },
       {
         "source": "CBS",
-        "n": 1311,
-        "mae": 4.799,
-        "rmse": 6.079,
-        "bias": -0.071,
-        "rank_rho": 0.333,
-        "calibration_slope": 0.888
+        "n": 1364,
+        "mae": 4.81,
+        "rmse": 6.205,
+        "bias": -0.068,
+        "rank_rho": 0.355,
+        "calibration_slope": 0.958
       },
       {
         "source": "Sleeper+ESPN",
-        "n": 1311,
-        "mae": 4.755,
-        "rmse": 6.081,
-        "bias": -0.022,
-        "rank_rho": 0.334,
-        "calibration_slope": 0.91
+        "n": 1364,
+        "mae": 4.801,
+        "rmse": 6.238,
+        "bias": -0.008,
+        "rank_rho": 0.355,
+        "calibration_slope": 0.976
       },
       {
         "source": "Mean of 3",
-        "n": 1311,
-        "mae": 4.67,
-        "rmse": 5.943,
-        "bias": -0.038,
-        "rank_rho": 0.359,
-        "calibration_slope": 0.981
+        "n": 1364,
+        "mae": 4.731,
+        "rmse": 6.126,
+        "bias": -0.028,
+        "rank_rho": 0.38,
+        "calibration_slope": 1.034
       }
     ]
   },
@@ -522,6 +523,13 @@
       "CBS": 4.325,
       "Sleeper+ESPN": 4.338,
       "Mean of 3": 4.32
+    },
+    "12": {
+      "Sleeper": 4.825,
+      "ESPN": 4.971,
+      "CBS": 4.915,
+      "Sleeper+ESPN": 4.838,
+      "Mean of 3": 4.841
     }
   },
   "origin": {
@@ -576,6 +584,11 @@
       "CBS": "pregame archive"
     },
     "11": {
+      "Sleeper": "pregame archive",
+      "ESPN": "pregame archive",
+      "CBS": "pregame archive"
+    },
+    "12": {
       "Sleeper": "pregame archive",
       "ESPN": "pregame archive",
       "CBS": "pregame archive"
