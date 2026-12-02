@@ -1,17 +1,17 @@
 slot,player,pos,team,opponent,kickoff_utc,mean,floor,ceiling,salary,depth,depth_source,source,sleeper_mean,espn_mean,cbs_mean,market_mean,market_quality,market_props,injury,unavailable,locked,review
-QB,C.J. Stroud,QB,HOU,PIT,2026-12-07 01:20,16.84,11.21,27.13,37.0,1.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),18.15,16.1,16.27,17.17,good,Pa 233.5 · PaTD 1.5 · INT 0.5 · Ru 14 · TD 10%,,,False,ok
-RB,Bijan Robinson,RB,ATL,DET,2026-12-06 18:00,19.84,10.91,36.0,39.0,1.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),19.41,19.31,20.79,21.6,good,Ru 90.5 · Rec 3.5 · RecYd 32 · TD 62%,,,False,ok
-RB,James Cook III,RB,BUF,NE,2026-12-06 21:25,17.41,9.58,31.59,40.0,1.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),17.96,17.56,16.72,16.34,good,Ru 87.5 · Rec 1.5 · RecYd 10.5 · TD 58%,,,False,ok
-WR,Tee Higgins,WR,CIN,CLE,2026-12-06 18:00,11.89,5.74,22.93,35.0,2.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),12.19,11.31,12.18,13.2,good,Rec 5.5 · RecYd 71.5 · TD 38%,Out,,False,injury Out
-WR,Jameson Williams,WR,DET,ATL,2026-12-06 18:00,11.02,5.32,21.25,27.0,2.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),11.61,10.79,10.66,11.45,good,Rec 3.5 · RecYd 56.5 · TD 38%,,,False,ok
-TE,Mike Gesicki,TE,CIN,CLE,2026-12-06 18:00,6.13,2.8,12.09,13.0,1.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),6.33,5.63,6.43,8.06,td-estimate,TD 28%,,,False,ok
-K,Brandon Aubrey,K,DAL,SEA,2026-12-08 01:15,8.62,5.09,15.04,,1.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),8.26,9.97,7.64,,,,,,False,ok
-DEF,Denver Broncos,DEF,DEN,MIA,2026-12-06 21:05,10.27,4.27,20.91,18.0,1.0,Sleeper projection order,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),12.46,7.61,10.73,,,,,,False,ok
-FLEX,Jaylen Warren,RB,PIT,HOU,2026-12-07 01:20,12.33,6.78,22.37,26.0,1.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),12.18,12.64,12.17,14.13,good,Ru 61.5 · Rec 2.5 · RecYd 18.5 · TD 41%,,,False,ok
-BENCH,Dak Prescott,QB,DAL,SEA,2026-12-08 01:15,16.26,10.83,26.19,38.0,1.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),15.36,17.25,16.18,17.51,good,Pa 257 · PaTD 1.5 · INT 0.5 · Ru 8.5 · TD 13%,,,False,ok
-BENCH,Jaylen Waddle,WR,DEN,MIA,2026-12-06 21:05,8.82,4.66,16.34,18.0,1.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),9.78,7.62,9.05,10.18,td-estimate,TD 33%,,,False,ok
-BENCH,Emmett Johnson,RB,KC,LA,2026-12-04 01:15,8.48,4.67,15.39,30.0,1.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),6.77,5.8,12.86,8.54,good,Ru 20.5 · Rec 2 · RecYd 15.5 · TD 30%,,,False,ok
-BENCH,Cairo Santos,K,CHI,JAC,2026-12-06 18:00,8.05,4.75,14.05,,1.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),7.6,8.61,7.93,,,,,,False,ok
-BENCH,DeMario Douglas,WR,NE,BUF,2026-12-06 21:25,5.97,2.88,11.51,15.0,2.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),6.08,6.31,5.53,3.8,td-estimate,TD 13%,,,False,ok
-BENCH,Keenan Allen,WR,SF,NYG,2026-12-06 18:00,5.76,1.9,12.44,15.0,3.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),6.12,5.4,5.77,4.93,td-estimate,TD 17%,,,False,depth 3
-BENCH,Los Angeles Rams,DEF,LA,KC,2026-12-04 01:15,5.23,2.18,10.65,18.0,1.0,Sleeper projection order,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),6.01,4.87,4.8,,,,,,False,ok
+QB,C.J. Stroud,QB,HOU,PIT,2026-12-07 01:20,16.81,11.19,27.08,37.0,1.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),18.04,16.1,16.3,17.06,good,Pa 237 · PaTD 1.5 · INT 0.5 · Ru 14 · TD 10%,,,False,ok
+RB,Bijan Robinson,RB,ATL,DET,2026-12-06 18:00,19.77,10.88,35.87,39.0,1.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),19.41,19.31,20.58,21.53,good,Ru 90.5 · Rec 3.5 · RecYd 32 · TD 62%,,,False,ok
+RB,James Cook III,RB,BUF,NE,2026-12-06 21:25,17.36,9.55,31.5,40.0,1.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),17.97,17.56,16.55,16.32,good,Ru 91.5 · Rec 1.5 · RecYd 7.5 · TD 58%,,,False,ok
+WR,Jameson Williams,WR,DET,ATL,2026-12-06 18:00,10.99,5.3,21.2,27.0,2.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),11.61,10.79,10.58,11.45,good,Rec 3.5 · RecYd 56.5 · TD 38%,,,False,ok
+WR,Tee Higgins,WR,CIN,CLE,2026-12-06 18:00,9.92,4.79,19.13,35.0,2.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),12.34,11.31,6.11,12.15,good,Rec 4.5 · RecYd 63.5 · TD 38%,Questionable,,False,injury Questionable
+TE,Mike Gesicki,TE,CIN,CLE,2026-12-06 18:00,6.15,2.8,12.13,13.0,1.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),6.38,5.63,6.45,7.71,td-estimate,TD 28%,,,False,ok
+K,Brandon Aubrey,K,DAL,SEA,2026-12-08 01:15,8.61,5.08,15.03,,1.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),8.26,9.97,7.6,,,,,,False,ok
+DEF,Denver Broncos,DEF,DEN,MIA,2026-12-06 21:05,10.29,4.28,20.95,18.0,1.0,Sleeper projection order,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),12.46,7.61,10.8,,,,,,False,ok
+FLEX,Jaylen Warren,RB,PIT,HOU,2026-12-07 01:20,12.32,6.78,22.35,26.0,1.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),12.26,12.64,12.05,14.03,good,Ru 61.5 · Rec 2.5 · RecYd 17.5 · TD 41%,,,False,ok
+BENCH,Dak Prescott,QB,DAL,SEA,2026-12-08 01:15,16.42,10.94,26.45,38.0,1.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),15.37,17.25,16.65,17.46,good,Pa 256.5 · PaTD 1.5 · INT 0.5 · Ru 8.5 · TD 13%,,,False,ok
+BENCH,Jaylen Waddle,WR,DEN,MIA,2026-12-06 21:05,8.79,4.64,16.29,18.0,1.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),9.77,7.62,8.98,8.85,good,Rec 3.5 · RecYd 45.5 · TD 30%,,,False,ok
+BENCH,Cairo Santos,K,CHI,JAC,2026-12-06 18:00,8.01,4.73,13.98,,1.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),7.54,8.61,7.89,,,,,,False,ok
+BENCH,Emmett Johnson,RB,KC,LA,2026-12-04 01:15,7.62,2.95,15.84,30.0,2.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),6.75,5.8,10.32,8.53,good,Ru 20.5 · Rec 2 · RecYd 15.5 · TD 30%,,,False,ok
+BENCH,Keenan Allen,WR,SF,NYG,2026-12-06 18:00,6.23,2.05,13.45,15.0,3.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),6.12,5.4,7.18,5.21,td-estimate,TD 17%,,,False,depth 3
+BENCH,DeMario Douglas,WR,NE,BUF,2026-12-06 21:25,5.96,2.88,11.49,15.0,2.0,Sleeper depth chart,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),6.08,6.31,5.48,5.11,td-estimate,TD 17%,,,False,ok
+BENCH,Los Angeles Rams,DEF,LA,KC,2026-12-04 01:15,5.24,2.18,10.67,18.0,1.0,Sleeper projection order,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),5.98,4.87,4.87,,,,,,False,ok
