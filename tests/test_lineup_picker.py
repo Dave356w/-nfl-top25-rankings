@@ -88,13 +88,14 @@ class PickerAgreementTests(unittest.TestCase):
         self.roster = _roster()
         self.rows = _rows(self.roster)
 
-    def _browser(self, excluded, objective):
+    def _browser(self, excluded, objective, locks=None):
         payload = {
             "rows": self.rows,
             "options": {
                 "slots": dict(lo.STARTING_POSITIONS),
                 "flexEligible": list(lo.FLEX_ELIGIBLE),
                 "objective": objective,
+                "locks": locks or {},
                 "excluded": [lo.normalize_name(name) for name in excluded],
             },
         }
@@ -109,16 +110,16 @@ class PickerAgreementTests(unittest.TestCase):
             raise AssertionError(f"node harness failed:\n{result.stderr}")
         return json.loads(result.stdout)
 
-    def _python(self, excluded, objective):
-        starters, bench = lo.optimize(self.roster, excluded, objective)
+    def _python(self, excluded, objective, locks=None):
+        starters, bench = lo.optimize(self.roster, excluded, objective, locks=locks)
         return (
             sorted((p.Name, p.Slot) for _, p in starters.iterrows()),
             sorted(bench["Name"].tolist()),
         )
 
-    def _assert_same(self, excluded, objective):
-        picked = self._browser(excluded, objective)
-        starters, bench = self._python(excluded, objective)
+    def _assert_same(self, excluded, objective, locks=None):
+        picked = self._browser(excluded, objective, locks)
+        starters, bench = self._python(excluded, objective, locks)
         self.assertEqual(
             sorted((row["player"], row["slot"]) for row in picked["starters"]),
             starters, f"{objective} with {excluded or 'nobody'} benched")
@@ -156,6 +157,19 @@ class PickerAgreementTests(unittest.TestCase):
         starters, _ = self._python([], "FP")
         self.assertIn(("Jaylen Waddle", "FLEX"), starters)
         self._assert_same([], "FP")
+
+    def test_locked_starter_flex_and_bench_survive_every_objective(self):
+        locks = {
+            lo.normalize_name("Tyrod Taylor"): "QB",
+            lo.normalize_name("Tee Higgins"): "FLEX",
+            lo.normalize_name("Puka Nacua"): None,
+        }
+        for objective in ("FP", "Floor_P25", "Ceiling_P90"):
+            self._assert_same(["Tyrod Taylor", "Tee Higgins"], objective, locks)
+            picked = self._browser(["Tyrod Taylor", "Tee Higgins"], objective, locks)
+            self.assertIn({"player": "Tyrod Taylor", "slot": "QB"}, picked["starters"])
+            self.assertIn({"player": "Tee Higgins", "slot": "FLEX"}, picked["starters"])
+            self.assertIn("Puka Nacua", picked["bench"])
 
     def test_totals_match_the_published_arithmetic(self):
         # `run_lineup._total`: a starter with no band contributes his mean to

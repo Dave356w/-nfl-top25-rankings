@@ -385,6 +385,15 @@ footer{
     </div>
   </details>
 
+  <p id="objective-control" hidden>
+    <label for="objective">Lineup objective</label>
+    <select class="depth-pick" id="objective">
+      <option value="FP">Expected points</option>
+      <option value="Floor_P25">Sum of player P25</option>
+      <option value="Ceiling_P90">Sum of player P90</option>
+    </select>
+  </p>
+
   <div class="depth-edits" id="depth-edits" role="status" hidden>
     <span id="depth-edits-text"></span>
     <button class="btn sm" type="button" id="depth-reset">Reset depth edits</button>
@@ -464,12 +473,10 @@ footer{
       </ul>
       <p>If CBS is unreachable the run publishes the Sleeper + ESPN average; if ESPN is
          also down, Sleeper alone. The label on each player says which was used.</p>
-      <p><b>Why an average:</b> on 2026 weeks 1&ndash;9 no single source was more accurate
-         than another, and only the three-way average beat Sleeper alone by a reliable
-         margin (about 0.1 point less error per player-week). A check reruns every
-         Tuesday; results are on the <a href="./#detail">rankings page</a>.</p>
+      <p>The <a href="./#detail">rankings page</a> shows how the blend and its
+         sources compare with actual scores.</p>
       <div class="legend">
-        <div><span class="badge model">sleeper</span> projection average (label names the sources used)</div>
+        <div><span class="badge model">Sleeper + ESPN + CBS</span> sources used for that player</div>
       </div>
       <h4>Projection sources in this lineup</h4>
       <div class="chips" id="methods"></div>
@@ -573,10 +580,13 @@ footer{
 
   // The projection source is a sentence, not an enum. Badge it by what
   // produced the number and keep the full text in the tooltip.
-  function source(text) {
+  function source(text, contributors) {
     var s = String(text || "").toLowerCase();
-    if (s.indexOf("sleeper") >= 0) return { cls: "model", label: "sleeper" };
-    if (s.indexOf("override") >= 0) return { cls: "override", label: "override" };
+    if (s.indexOf("override") >= 0) return { cls: "override", label: "Override" };
+    if (contributors) return { cls: "model", label: contributors };
+    if (contributors === "") return { cls: "bad", label: "None" };
+    if (s.indexOf(" + ") >= 0) return { cls: "model", label: "Blend" };
+    if (s.indexOf("sleeper") >= 0) return { cls: "model", label: "Sleeper" };
     if (s.indexOf("no weekly projection") >= 0) return { cls: "bad", label: "none" };
     return { cls: "fallback", label: "fallback" };
   }
@@ -594,8 +604,8 @@ footer{
   }
 
   function objectiveLabel(objective) {
-    if (objective === "Floor_P25") return "Floor (P25)";
-    if (objective === "Ceiling_P90") return "Ceiling (P90)";
+    if (objective === "Floor_P25") return "Sum of player P25";
+    if (objective === "Ceiling_P90") return "Sum of player P90";
     return "Expected points";
   }
 
@@ -612,6 +622,8 @@ footer{
   // v2 adds the published-roster fingerprint. This also retires stale v1
   // edits that could hide a newly committed lineup_roster.json indefinitely.
   var STORE_KEY = "nfl-lineup-roster-v2";
+  var objective = "FP";
+  var lastView = null;
   var published = null;    // latest.json, exactly as the workflow published it
   var known = {};          // player key -> the row this run priced him at
   var pool = [];           // pool.json, fetched the first time the editor needs it
@@ -656,6 +668,35 @@ footer{
     return edits ? edits.roster.map(rowFor) : publishedRows();
   }
 
+  function hasKickedOff(row) {
+    if (!row) return false;
+    var kickoff = parseUtc(row.kickoff_utc);
+    return row.locked || (!!kickoff && kickoff.getTime() <= Date.now());
+  }
+
+  function currentLocks() {
+    var view = lastView || published;
+    var locks = Object.create(null);
+    (view.starters || []).forEach(function (row) {
+      if (hasKickedOff(row)) locks[row.key] = row.slot;
+    });
+    (view.bench || []).forEach(function (row) {
+      if (hasKickedOff(row)) locks[row.key] = null;
+    });
+    return locks;
+  }
+
+  function lockedRows(rows, locks) {
+    var keys = new Set(rows.map(function (row) { return row.key; }));
+    var prior = lastView || published;
+    var missing = (prior.starters || []).concat(prior.bench || []).filter(function (row) {
+      return !keys.has(row.key) && Object.prototype.hasOwnProperty.call(locks, row.key);
+    }).map(function (row) {
+      return Object.assign({}, rowFor(entryOf(row)), { kickoff_utc: row.kickoff_utc });
+    });
+    return rows.concat(missing);
+  }
+
   // Whom the run itself kept out, so an edited lineup starts from the same
   // benchings rather than quietly starting someone the workflow benched.
   function benchedByRun(row) {
@@ -675,7 +716,7 @@ footer{
   function depthCount() { return Object.keys(depths).length; }
 
   function canEditDepth(r) {
-    return !!depthModel && canEdit && DEPTH_POSITIONS.indexOf(r.pos) >= 0 && num(r.depth);
+    return !hasKickedOff(r) && !!depthModel && canEdit && DEPTH_POSITIONS.indexOf(r.pos) >= 0 && num(r.depth);
   }
 
   // The row as the run would have priced it at the edited depth. Sleeper's mean
@@ -707,6 +748,7 @@ footer{
 
   function setDepth(key, depth) {
     ensurePool().then(function () {
+      if (hasKickedOff(known[key])) return;
       var rows = knownRows();
       var changes = DepthModel.move(rows.map(function (r) {
         return {
@@ -750,19 +792,29 @@ footer{
   }
 
   function buildView() {
-    if (!edits && !depthCount()) {
+    var locks = currentLocks();
+    var publishedSlots = Object.fromEntries(publishedRows().map(function (row) {
+      return [row.key, row.slot || null];
+    }));
+    var customLocks = Object.keys(locks).some(function (key) {
+      return locks[key] !== publishedSlots[key];
+    });
+    if (!edits && !depthCount() && !customLocks && objective === (published.objective || "FP")) {
       return {
         starters: published.starters || [], bench: published.bench || [],
         totals: published.totals || {}, counts: published.counts || {},
         custom: false
       };
     }
-    var rows = rosterRows().map(adjust);
+    var rows = lockedRows(rosterRows(), locks).map(function (row) {
+      return hasKickedOff(row) ? row : adjust(row);
+    });
     var picked = LineupPicker.pick(rows, {
       slots: published.slots,
       flexEligible: published.flex_eligible,
-      objective: published.objective,
-      excluded: rows.filter(isBenched).map(function (r) { return r.key; })
+      objective: objective,
+      locks: locks,
+      excluded: rows.filter(function (row) { return hasKickedOff(row) || isBenched(row); }).map(function (r) { return r.key; })
     });
     return {
       starters: picked.starters, bench: picked.bench,
@@ -825,7 +877,7 @@ footer{
 
   function addPlayer(key) {
     var row = known[key];
-    if (!row) return;
+    if (!row || hasKickedOff(row)) return;
     beginEdit();
     if (edits.roster.some(function (e) { return e.key === key; })) return;
     edits.roster.push(entryOf(row));
@@ -833,6 +885,7 @@ footer{
   }
 
   function dropPlayer(key) {
+    if (hasKickedOff(known[key])) return;
     beginEdit();
     edits.roster = edits.roster.filter(function (e) { return e.key !== key; });
     delete edits.bench[key];
@@ -840,9 +893,9 @@ footer{
   }
 
   function toggleBench(key) {
-    beginEdit();
     var row = rosterRows().filter(function (r) { return r.key === key; })[0];
-    if (!row) return;
+    if (!row || hasKickedOff(row)) return;
+    beginEdit();
     edits.bench[key] = !isBenched(row);
     commit();
   }
@@ -856,19 +909,16 @@ footer{
         return r.json();
       })
       .then(function (d) {
+        var snapshot = published.snapshot_id || published.generated_utc;
+        if (!snapshot || (d.snapshot_id || d.generated_utc) !== snapshot) {
+          throw new Error("the add list belongs to a different snapshot. Reload the page");
+        }
         pool = (d.players || []).filter(function (r) { return r && r.key; });
         remember(pool);
         // Second, so a rostered player is always described by the row the
         // lineup was actually built from.
         remember(publishedRows());
-        if (d.run_date && published.run_date && d.run_date !== published.run_date) {
-          poolNote = "This add list is from the " + d.run_date + " run, not the " +
-            "one above; an added player is priced off that run's lines.";
-        } else if (d.note) {
-          poolNote = d.note;
-        } else {
-          poolNote = "";
-        }
+        poolNote = d.note || "";
       })
       .catch(function (err) {
         pool = [];
@@ -886,8 +936,9 @@ footer{
   }
 
   function rosterRowHtml(r) {
-    var benched = isBenched(r);
-    r = adjust(r);
+    var locked = hasKickedOff(r);
+    var benched = locked ? !currentLocks()[r.key] : isBenched(r);
+    if (!locked) r = adjust(r);
     var line = [matchup(r), fmt(r.mean, 1) + " proj"];
     if (r.review && r.review !== "ok") line.push(r.review);
     return '<div class="roster-row' + (benched ? " benched" : "") + '">' +
@@ -895,10 +946,11 @@ footer{
       '<span class="who"><b>' + escapeHtml(r.player) + "</b><span>" +
         escapeHtml(line.join(" · ")) + "</span></span>" +
       '<span class="row-actions">' +
+        (locked ? '<span class="badge">Locked</span>' :
         '<button class="btn sm' + (benched ? " on" : "") + '" type="button" data-bench="' +
           escapeHtml(r.key) + '">' + (benched ? "Benched" : "Bench") + "</button>" +
         '<button class="btn sm" type="button" data-drop="' + escapeHtml(r.key) +
-          '">Drop</button>' +
+          '">Drop</button>') +
       "</span></div>";
   }
 
@@ -928,7 +980,7 @@ footer{
     rosterRows().forEach(function (r) { rostered[r.key] = true; });
     var needle = query.trim().toLowerCase();
     var rows = pool.filter(function (r) {
-      if (rostered[r.key]) return false;
+      if (rostered[r.key] || hasKickedOff(r)) return false;
       // "Bye / IR": players this run does not project -- a bye, IR, ruled
       // out. They add at zero and start on the bench, as the run would.
       if (filterPos === "OUT") { if (!r.unavailable) return false; }
@@ -1009,7 +1061,11 @@ footer{
     var title = "Market " + fmt(r.market_mean) + " (" + escapeHtml(r.market_quality || "") + ")" +
       (num(r.mean) ? ", " + (gap >= 0 ? "+" : "") + fmt(gap) + " vs projection" : "");
     return '<span class="mkt' + (dev ? " dev" : "") + (td ? " td" : "") + '" title="' + title + '">' +
-      (td ? "~" : "") + fmt(r.market_mean) + "</span>";
+      (td ? "~" : "") + fmt(r.market_mean) + "</span>" +
+      (!td && num(r.mean)
+        ? '<span class="props" aria-label="Market minus projection">' +
+          (gap >= 0 ? "+" : "") + fmt(gap) + "</span>"
+        : "");
   }
 
   // The posted lines behind market_mean, e.g. "Ru 56.5 · Rec 2.5 · TD 34%".
@@ -1018,13 +1074,13 @@ footer{
   }
 
   function rowHtml(r, slot, top) {
-    var src = source(r.source);
+    var src = source(r.source, r.contributors);
     var pct = top > 0 && num(r.mean) ? Math.max(3, (r.mean / top) * 100) : 0;
     var isFlex = String(slot).toUpperCase() === "FLEX";
     var kickoff = localKickoff(r.kickoff_utc);
     var where = [r.team, r.opponent ? "vs " + r.opponent : ""].filter(Boolean).join(" ");
     var meta = [
-      '<span class="badge ' + src.cls + '">' + src.label + "</span>",
+      '<span class="badge ' + src.cls + '">' + escapeHtml(src.label) + "</span>",
       "<span>P25 " + fmt(r.floor) + " · P90 " + fmt(r.ceiling) + "</span>",
       "<span>Market " + marketCell(r) + (r.market_props ? " · " + escapeHtml(r.market_props) : "") + "</span>",
       "<span>Depth " + depthControl(r) + "</span>",
@@ -1048,7 +1104,7 @@ footer{
       '<td class="num mono">' + fmt(r.ceiling) + "</td>" +
       '<td class="num mono">' + depthControl(r) + "</td>" +
       '<td><span class="badge ' + src.cls + '" title="' + escapeHtml(r.source) + '">' +
-        src.label + "</span></td>" +
+        escapeHtml(src.label) + "</span></td>" +
       '<td class="note-cell">' + escapeHtml(r.review === "ok" ? "—" : r.review) + "</td>" +
       '<td data-cell="meta"><span class="meta-line">' + meta + "</span></td>" +
       "</tr>";
@@ -1080,7 +1136,7 @@ footer{
       { k: "Projected total", v: fmt(t.mean, 1), n: band },
       { k: "Week", v: num(d.week) ? "Week " + d.week : "—",
         n: d.season ? d.season + " season" : "" },
-      { k: "Objective", v: objectiveLabel(d.objective), n: slots },
+      { k: "Objective", v: objectiveLabel(objective), n: slots },
       { k: "Projections", v: (function (mm) {
           mm = String(mm || "");
           return mm.indexOf("CBS") >= 0 ? "3-source avg" : mm.indexOf("ESPN") >= 0 ? "Sleeper+ESPN" : "Sleeper";
@@ -1101,7 +1157,7 @@ footer{
     el("sub").textContent =
       (num(d.week) ? "Week " + d.week + " " : "") + "lineup from " +
       counts.roster + " rostered player(s), maximizing " +
-      objectiveLabel(d.objective).toLowerCase() + "." +
+      objectiveLabel(objective).toLowerCase() + "." +
       (view.custom
         ? (edits ? " Re-picked in your browser from your edited roster."
                  : " Re-picked in your browser with your depth edits.")
@@ -1125,7 +1181,7 @@ footer{
 
     var methods = {};
     rows.forEach(function (r) {
-      var key = r.source || "unknown";
+      var key = r.contributors || r.source || "unknown";
       methods[key] = (methods[key] || 0) + 1;
     });
     el("methods").innerHTML = Object.keys(methods).sort(function (a, b) {
@@ -1160,7 +1216,7 @@ footer{
 
   /* ---------- downloads ---------- */
   var CSV_COLUMNS = ["slot", "player", "pos", "team", "opponent", "kickoff_utc",
-                     "mean", "floor", "ceiling", "depth", "source", "review"];
+                     "mean", "floor", "ceiling", "depth", "source", "contributors", "review"];
 
   function csvCell(value) {
     if (value === null || value === undefined) return "";
@@ -1194,15 +1250,36 @@ footer{
   }
 
   /* ---------- render ---------- */
+  function placement(row) {
+    return {
+      key: row.key, player: row.player, pos: row.pos, slot: row.slot,
+      kickoff_utc: row.kickoff_utc, locked: row.locked
+    };
+  }
+
   function renderAll() {
     var d = published;
     renderDepthEdits();
     var view = buildView();
+    lastView = view;
+    try {
+      var key = "nfl-lineup-view";
+      if (view.custom) {
+        localStorage.setItem(key, JSON.stringify({
+          season: d.season, week: d.week, roster: d.roster_fingerprint,
+          objective: objective, starters: view.starters.map(placement),
+          bench: view.bench.map(placement)
+        }));
+      } else {
+        localStorage.removeItem(key);
+      }
+    } catch (e) {}
     var starters = view.starters.slice().sort(function (a, b) {
       var diff = slotRank(a.slot) - slotRank(b.slot);
       return diff !== 0 ? diff : (b.mean || 0) - (a.mean || 0);
     });
 
+    el("objective-control").hidden = !canEdit;
     renderStats(d, view);
     renderMeta(d, view);
     renderDownload(view);
@@ -1243,6 +1320,11 @@ footer{
       el("bench-card").hidden = true;
     }
   }
+
+  el("objective").addEventListener("change", function (event) {
+    objective = event.target.value;
+    renderAll();
+  });
 
   /* ---------- editor wiring ---------- */
   el("open-editor").addEventListener("click", function () {
@@ -1296,9 +1378,16 @@ footer{
   });
 
   el("reset").addEventListener("click", function () {
-    edits = null;
+    var locks = currentLocks();
+    var original = publishedRows();
+    var rows = lockedRows(original, locks).filter(function (row) {
+      return !hasKickedOff(row) || Object.prototype.hasOwnProperty.call(locks, row.key);
+    });
+    edits = rows.length === original.length &&
+      rows.every(function (row, i) { return row.key === original[i].key; })
+      ? null : { roster: rows.map(entryOf), bench: {} };
     commit();
-    flash("Back to the published roster.");
+    flash("Roster reset for games that have yet to start.");
   });
 
   el("copy").addEventListener("click", function () {
@@ -1336,12 +1425,27 @@ footer{
       // to the wrong player.
       canEdit = publishedRows().every(function (r) { return !!r.key; });
       edits = canEdit ? loadEdits() : null;
+      objective = ["FP", "Floor_P25", "Ceiling_P90"].includes(d.objective) ? d.objective : "FP";
+      if (canEdit) {
+        try {
+          var saved = JSON.parse(localStorage.getItem("nfl-lineup-view"));
+          if (saved && d.roster_fingerprint && saved.roster === d.roster_fingerprint &&
+              saved.season === d.season && saved.week === d.week &&
+              Array.isArray(saved.starters) && Array.isArray(saved.bench)) {
+            lastView = saved;
+            if (["FP", "Floor_P25", "Ceiling_P90"].includes(saved.objective)) {
+              objective = saved.objective;
+            }
+          }
+        } catch (e) {}
+        el("objective").value = objective;
+      }
       depthStore = DepthModel.store(DEPTH_KEY, d.snapshot_id || d.generated_utc);
       el("edit-footnote").innerHTML =
         "Edits live in this browser only. To make one stick — so the next " +
         "scheduled run picks from it — copy the JSON into " +
         "<code>lineup_roster.json</code> and commit it.";
-      renderAll();
+      if (!edits) renderAll();
       // A stored edit can name a player the lineup itself never mentions, so
       // his projection has to be on hand before the first render settles.
       if (edits) ensurePool().then(renderAll);

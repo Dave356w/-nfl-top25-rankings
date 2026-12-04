@@ -63,8 +63,9 @@ another, and only the three-way mean beat Sleeper reliably (MAE 4.70 vs 4.80,
 95% CI of the gain -0.15 to -0.06; also better on held-out later weeks).
 Per-position source picks overfit and lost out of sample, so there are none.
 `tools/evaluate_sources.py` reruns this every Tuesday (`source_quality.yml`)
-and writes `site/data/source_quality.json`; it uses archived pregame captures
-where they exist and marks refetched past weeks as unverified.
+and writes `site/data/source_quality.json`. It selects the latest capture with
+all three feeds before each game's kickoff. Refetched forecasts are grouped
+separately because their pregame timing cannot be verified.
 
 ### Market column (display only)
 
@@ -88,15 +89,27 @@ It never feeds the optimizer. On 2026 week 1 (142 player-weeks) adding it to
 the three-source mean changed MAE by +0.018 (95% CI -0.035 to +0.071): the
 market agrees with Sleeper and ESPN too closely to add information, though it
 had the smallest bias. Feed failures leave the column blank and are noted in
-the run log.
+the run log. The weekly source-quality workflow also writes
+`model/market_evaluation.json`. It compares the published projection, Market,
+and their 50/50 average on the same player-games. Both forecasts must be
+captured before kickoff. Touchdown-only estimates are graded separately, and
+older snapshots without a capture time for Market are omitted.
 
 ### Game-day reruns and kickoff locks
 
 `daily.yml` refreshes twice daily (14:23 and 21:37 UTC, each with a backup that runs only if the primary has not landed), and reruns after each kickoff window's inactive lists. A rerun reads
 the last published `latest.json`; any player whose kickoff has passed keeps
 the slot (or bench spot) it gave him, and only players yet to play are
-re-optimized. Kickers borrow their team's kickoff, since Yahoo does not price
-them. Each build retries three times before giving up, and a failed build
+re-optimized. The browser lineup editor carries forward the slots of players
+who have already kicked off, including after a page reload in the same week.
+Its objective menu changes how open slots are filled. The P25 and P90
+objectives sum the player percentiles, and the published lineup has a separate
+simulated range for the total. Kickers borrow their team's kickoff, since Yahoo
+does not price them. The QB/kicker residual check can be reproduced with
+`python tools/calibrate_game_correlations.py --qb-k --seasons 2016-2025`.
+The 2024–2025 holdout estimate was 0.040 across 1,013 pairs (approximate 95%
+interval −0.021 to 0.102), so the live band still assumes zero kicker correlation.
+Each build retries three times before giving up, and a failed build
 publishes nothing, so the last good snapshot stays live. Yahoo
 FPPG is no longer read or shown. The frozen
 salary-position-depth regression in `model/salary_projection.json` is kept only
@@ -1036,8 +1049,9 @@ in the JSON does not enable a live model; integration requires a reviewed change
 
 ### Pregame archive and evaluation
 
-Every synchronized publish now retains a compressed immutable snapshot under
-`site/data/projection_archive/`. Raw Yahoo payloads are
+Every synchronized publish retains a compressed immutable snapshot under
+`site/data/projection_archive/` in this repository. The Pages upload excludes
+that archive. Raw Yahoo payloads are
 content-addressed and deduplicated. Forecasts include identity, kickoff, capture
 time, final mean, role-adjusted fallback baseline, marginal percentiles, scoring
 settings, code hash, the fitted model artifact, role reports and Showdown models.

@@ -217,6 +217,12 @@ def blend(players: pd.DataFrame, projections: pd.DataFrame, espn: pd.DataFrame,
     flag[out_flag & s_ok] = "ESPN: out"
     work["Sleeper_FP"] = mean.round(2)
     work["Projection_Flag"] = flag
+    uses_sleeper = s_ok & ~news & ~out_flag & (~both | (weight != 1))
+    uses_espn = (espn_only | news | (both & (weight != 0))) & ~out_flag
+    work["Projection_Contributors"] = [
+        " + ".join(name for name, used in (("Sleeper", has_s), ("ESPN", has_e)) if used)
+        for has_s, has_e in zip(uses_sleeper, uses_espn)
+    ]
 
     projected = s_ok | e_ok
     notes.append(f"ESPN: matched {int((matched & projected).sum())} of {int(projected.sum())} "
@@ -227,7 +233,8 @@ def blend(players: pd.DataFrame, projections: pd.DataFrame, espn: pd.DataFrame,
             show = ", ".join(f"{r.Sleeper_Name} ({r.Team}) S={r.Sleeper_Raw_FP} E={r.ESPN_FP}"
                              for r in rows.head(12).itertuples())
             notes.append(f"  {label}: {len(rows)} -- {show}")
-    keep = ["player_id", "Sleeper_FP", "Sleeper_Raw_FP", "ESPN_FP", "ESPN_Status", "Projection_Flag"]
+    keep = ["player_id", "Sleeper_FP", "Sleeper_Raw_FP", "ESPN_FP", "ESPN_Status", "Projection_Flag",
+            "Projection_Contributors"]
     result = work.loc[work["Sleeper_FP"].notna(), keep].drop_duplicates("player_id")
     return result.reset_index(drop=True), notes
 

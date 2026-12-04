@@ -777,6 +777,8 @@ def apply_sleeper_reference(players, reference, context=None, cfg=None):
     columns = ["player_id", "Injury_Status",
                "Injury_Body_Part", "Practice_Status", "Depth_Slot", "Chart_Tier",
                "Role_Tier", "Depth_Rank", "Sleeper_FP"]
+    if "Projection_Contributors" in reference:
+        columns.append("Projection_Contributors")
     joined = reference[columns].rename(columns={"player_id": "Sleeper_ID"})
     out = out.drop(columns=[c for c in columns[1:] if c in out], errors="ignore")
     out = out.merge(joined, on="Sleeper_ID", how="left")

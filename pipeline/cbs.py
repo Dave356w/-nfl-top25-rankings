@@ -171,6 +171,12 @@ def combine(players: pd.DataFrame, blended: pd.DataFrame, cbs: pd.DataFrame
     work.loc[projected, "Sleeper_FP"] = mean[projected].round(2)
     work["Sources_Used"] = parts.notna().sum(axis=1).where(projected, 0).astype(int)
 
+    work["Projection_Contributors"] = [
+        " + ".join(name for name, used in zip(("Sleeper", "ESPN", "CBS"), available) if used)
+        if active else ""
+        for active, available in zip(projected, parts.notna().to_numpy())
+    ]
+
     disagree = flag.eq("sources disagree")
     rows = disagree & has_c
     verdict[rows] = np.where((c - e).abs()[rows] <= (c - s).abs()[rows],
@@ -203,7 +209,8 @@ def combine(players: pd.DataFrame, blended: pd.DataFrame, cbs: pd.DataFrame
     for r in conflicts[:15]:
         notes.append(f"  {r['player']} ({r['team']} {r['pos']}): S={r['sleeper']} E={r['espn']} "
                      f"C={r['cbs']} -> {r['final']} [{r['verdict']}]")
-    keep = list(blended.columns) + ["CBS_FP", "CBS_Verdict", "Sources_Used"]
+    keep = list(dict.fromkeys([*blended.columns, "CBS_FP", "CBS_Verdict", "Sources_Used",
+                               "Projection_Contributors"]))
     return work[keep], notes, conflicts
 
 

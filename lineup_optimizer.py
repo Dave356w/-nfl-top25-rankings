@@ -266,7 +266,7 @@ def build_roster(configured: list[dict], yahoo: pd.DataFrame, ctx: dict) -> pd.D
     for column in ["Depth_Rank", "Projection_CV"]:
         roster[column] = np.nan
     for column in ["Depth_Source", "report_status", "practice_status",
-                   "report_primary_injury", "Projection_Flag"]:
+                   "report_primary_injury", "Projection_Flag", "Projection_Contributors"]:
         roster[column] = pd.Series(pd.NA, index=roster.index, dtype="object")
 
     source = _projection_source(ctx)
@@ -297,6 +297,9 @@ def build_roster(configured: list[dict], yahoo: pd.DataFrame, ctx: dict) -> pd.D
         for column in ("Sleeper_Raw_FP", "ESPN_FP", "CBS_FP"):
             value = pd.to_numeric(row.get(column), errors="coerce")
             roster.at[i, column] = float(value) if pd.notna(value) else np.nan
+        contributors = row.get("Projection_Contributors")
+        if isinstance(contributors, str) and str(p.Projection_Source) != "manual override":
+            roster.at[i, "Projection_Contributors"] = contributors
         flag = row.get("Projection_Flag")
         if flag is not None and pd.notna(flag):
             roster.at[i, "Projection_Flag"] = flag
