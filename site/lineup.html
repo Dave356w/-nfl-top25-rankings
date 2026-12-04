@@ -64,6 +64,25 @@ h1{
 }
 .sub{color:var(--ink-2); font-size:14.5px; margin:0}
 .top-actions{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+.site-nav{position:relative}
+.site-nav summary{list-style:none}
+.site-nav summary::-webkit-details-marker{display:none}
+.site-nav summary::after{content:"▾"}
+.site-nav nav{position:absolute; z-index:2; right:0; top:calc(100% + 4px); min-width:155px;
+  display:grid; gap:4px; padding:6px; border:1px solid var(--line); border-radius:9px;
+  background:var(--panel); box-shadow:var(--shadow)}
+.starters-tools{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between;
+  gap:6px 12px; margin:22px 0 8px}
+.starters-tools h2{margin:0}
+#objective-control{margin:0; font-size:13px}
+.objective-changes{margin:0 0 10px; font-size:13px; color:var(--ink-2)}
+.objective-changes:empty{display:none}
+.slot-lock{display:block; margin-top:3px; font-size:10px; font-weight:650; color:var(--ink-2)}
+.market-delta{display:inline-block; font-weight:700; color:var(--ink)}
+.market-delta.dev{color:var(--warn)}
+.market-value{color:var(--ink-2); font-size:11px}
+.market-props summary{cursor:pointer; color:var(--ink-2); font-size:12px}
+.market-props p{white-space:normal; margin:3px 0; font-size:12px; max-width:180px}
 
 .btn{
   display:inline-flex; align-items:center; gap:7px; height:36px; padding:0 13px;
@@ -256,7 +275,7 @@ details.panel>summary:hover{background:var(--panel-2)}
 .mkt.none{opacity:.45}
 .mkt.td{opacity:.7; font-style:italic}
 .mkt.dev{color:#b7791f; font-weight:650}
-.mkt-cell .props{display:block; font-size:10.5px; line-height:1.25; opacity:.65; white-space:normal; max-width:150px; margin-left:auto; text-align:right}
+.mkt-cell .market-value,.mkt-cell .market-delta{display:block}
 .edit-actions{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:16px}
 .edit-actions .said{font-size:12.5px; color:var(--good)}
 .custom{background:var(--accent-soft); color:var(--accent-ink)}
@@ -270,7 +289,16 @@ footer{
 
 /* ---------- mobile: table becomes cards ---------- */
 @media (max-width:760px){
-  .wrap{padding:18px 14px 56px}
+  .wrap{padding:16px 14px 56px}
+  .top{gap:10px; margin-bottom:12px}
+  .top-actions{gap:5px}
+  .top-actions .btn{padding:0 8px; font-size:12px}
+  .status{margin-bottom:10px; padding:7px 10px; font-size:12px}
+  .stats{grid-template-columns:1fr; margin-bottom:12px}
+  .stat{padding:9px 12px}
+  .stat .v{font-size:18px}
+  .starters-tools{margin-top:12px}
+  #editor:not([open]){display:none}
   thead{display:none}
   tbody td{display:none; padding:0; border:0}
   tbody tr{
@@ -306,6 +334,24 @@ footer{
         </svg>
         Edit roster
       </button>
+      <a class="btn" id="csv" href="data/lineup/latest.csv" download hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        CSV
+      </a>
+      <button class="btn" id="theme" type="button" aria-label="Switch colour theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+        </svg>
+        Theme
+      </button>
+      <details class="site-nav">
+        <summary class="btn">More</summary>
+        <nav aria-label="More pages">
       <a class="btn" href="league.html">Yahoo league</a>
       <a class="btn" href="showdown.html">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -332,21 +378,8 @@ footer{
         </svg>
         Margin research
       </a>
-      <a class="btn" id="csv" href="data/lineup/latest.csv" download hidden>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-          <polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
-        </svg>
-        CSV
-      </a>
-      <button class="btn" id="theme" type="button" aria-label="Switch colour theme">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
-        </svg>
-        Theme
-      </button>
+        </nav>
+      </details>
     </div>
   </header>
 
@@ -385,6 +418,13 @@ footer{
     </div>
   </details>
 
+  <div class="depth-edits" id="depth-edits" role="status" hidden>
+    <span id="depth-edits-text"></span>
+    <button class="btn sm" type="button" id="depth-reset">Reset depth edits</button>
+  </div>
+
+  <div class="starters-tools">
+  <h2 id="starters-head" hidden>Starters <span class="note" id="starters-note"></span></h2>
   <p id="objective-control" hidden>
     <label for="objective">Lineup objective</label>
     <select class="depth-pick" id="objective">
@@ -394,12 +434,8 @@ footer{
     </select>
   </p>
 
-  <div class="depth-edits" id="depth-edits" role="status" hidden>
-    <span id="depth-edits-text"></span>
-    <button class="btn sm" type="button" id="depth-reset">Reset depth edits</button>
   </div>
-
-  <h2 id="starters-head" hidden>Starters <span class="note" id="starters-note"></span></h2>
+  <p class="objective-changes" id="objective-changes" role="status"></p>
   <div class="card" id="starters-card" hidden>
     <div class="scroll">
       <table>
@@ -408,7 +444,7 @@ footer{
             <th style="width:76px">Slot</th>
             <th>Player</th>
             <th class="num">Proj FP</th>
-            <th class="num" title="Market-implied points from Bovada and Underdog props. Display only; blank means the books do not price him.">Market</th>
+            <th class="num" title="Market-implied points from Bovada and Underdog props. Display only; blank means the books do not price him.">Market Δ</th>
             <th class="num">P25</th>
             <th class="num">P90</th>
             <th class="num">Depth</th>
@@ -430,7 +466,7 @@ footer{
             <th style="width:76px">Slot</th>
             <th>Player</th>
             <th class="num">Proj FP</th>
-            <th class="num" title="Market-implied points from Bovada and Underdog props. Display only; blank means the books do not price him.">Market</th>
+            <th class="num" title="Market-implied points from Bovada and Underdog props. Display only; blank means the books do not price him.">Market Δ</th>
             <th class="num">P25</th>
             <th class="num">P90</th>
             <th class="num">Depth</th>
@@ -623,6 +659,7 @@ footer{
   // edits that could hide a newly committed lineup_roster.json indefinitely.
   var STORE_KEY = "nfl-lineup-roster-v2";
   var objective = "FP";
+  var objectiveBaseline = null;
   var lastView = null;
   var published = null;    // latest.json, exactly as the workflow published it
   var known = {};          // player key -> the row this run priced him at
@@ -749,6 +786,7 @@ footer{
   function setDepth(key, depth) {
     ensurePool().then(function () {
       if (hasKickedOff(known[key])) return;
+      objectiveBaseline = null;
       var rows = knownRows();
       var changes = DepthModel.move(rows.map(function (r) {
         return {
@@ -871,6 +909,7 @@ footer{
   }
 
   function commit() {
+    objectiveBaseline = null;
     saveEdits();
     renderAll();
   }
@@ -1044,36 +1083,27 @@ footer{
   }
 
   /* ---------- rendering the lineup ---------- */
-  // Display only: the optimizer never reads market_mean. "—" = no prop lines
-  // this week; "~" = touchdown-only estimate; amber = at least 2.5 points and
-  // 25% away from the projection.
-  function marketCell(r) {
-    if (!num(r.market_mean)) {
-      var why = r.market_props ? "Incomplete lines: not a full-game estimate"
-                               : "No market lines for this player";
-      return '<span class="mkt none" title="' + why + '">—</span>';
-    }
+  function marketCell(r, mobile) {
+    var value = "";
     var td = r.market_quality === "td-estimate";
-    var gap = num(r.mean) ? r.market_mean - r.mean : 0;
-    // Only a direct, complete component sum is compared with the projection.
-    var dev = !td && num(r.mean) && Math.abs(gap) >= 2.5 &&
-      Math.abs(gap) >= 0.25 * Math.max(r.mean, 1);
-    var title = "Market " + fmt(r.market_mean) + " (" + escapeHtml(r.market_quality || "") + ")" +
-      (num(r.mean) ? ", " + (gap >= 0 ? "+" : "") + fmt(gap) + " vs projection" : "");
-    return '<span class="mkt' + (dev ? " dev" : "") + (td ? " td" : "") + '" title="' + title + '">' +
-      (td ? "~" : "") + fmt(r.market_mean) + "</span>" +
-      (!td && num(r.mean)
-        ? '<span class="props" aria-label="Market minus projection">' +
-          (gap >= 0 ? "+" : "") + fmt(gap) + "</span>"
-        : "");
+    if (num(r.market_mean)) {
+      value = '<span class="market-value">Market ' + (td ? "~" : "") + fmt(r.market_mean) + "</span>";
+    }
+    if (!td && num(r.market_mean) && num(r.mean)) {
+      var gap = Math.round((r.market_mean - r.mean) * 100) / 100;
+      var dev = Math.abs(gap) >= 2.5 && Math.abs(gap) >= 0.25 * Math.max(r.mean, 1);
+      value = '<span class="market-delta' + (dev ? " dev" : "") + '" aria-label="Market minus projection">' +
+        (mobile ? "Market Δ " : "") + (gap > 0 ? "+" : "") + fmt(gap, 2) + "</span>" +
+        (mobile ? " · " : "") + value;
+    }
+    if (r.market_props) {
+      value += '<details class="market-props"><summary>Prop lines</summary><p>' +
+        escapeHtml(r.market_props) + "</p></details>";
+    }
+    return value || '<span class="market-value" title="No market lines for this player">—</span>';
   }
 
-  // The posted lines behind market_mean, e.g. "Ru 56.5 · Rec 2.5 · TD 34%".
-  function propsLine(r) {
-    return r.market_props ? '<span class="props">' + escapeHtml(r.market_props) + "</span>" : "";
-  }
-
-  function rowHtml(r, slot, top) {
+  function rowHtml(r, slot, top, starter) {
     var src = source(r.source, r.contributors);
     var pct = top > 0 && num(r.mean) ? Math.max(3, (r.mean / top) * 100) : 0;
     var isFlex = String(slot).toUpperCase() === "FLEX";
@@ -1082,15 +1112,15 @@ footer{
     var meta = [
       '<span class="badge ' + src.cls + '">' + escapeHtml(src.label) + "</span>",
       "<span>P25 " + fmt(r.floor) + " · P90 " + fmt(r.ceiling) + "</span>",
-      "<span>Market " + marketCell(r) + (r.market_props ? " · " + escapeHtml(r.market_props) : "") + "</span>",
+      '<div class="mobile-market">' + marketCell(r, true) + "</div>",
       "<span>Depth " + depthControl(r) + "</span>",
-      kickoff ? "<span>" + escapeHtml(kickoff) + "</span>" : "",
       r.review && r.review !== "ok" ? "<span>" + escapeHtml(r.review) + "</span>" : ""
     ].join("");
 
     return '<tr class="' + (r.unavailable ? "out" : "") + '">' +
       '<td data-cell="slot"><span class="slot' + (isFlex ? " flex" : "") + '">' +
-        escapeHtml(slot) + "</span></td>" +
+        escapeHtml(slot) + "</span>" +
+        (starter && hasKickedOff(r) ? '<span class="slot-lock">Locked</span>' : "") + "</td>" +
       '<td data-cell="player"><span class="who"><b>' + escapeHtml(r.player) + "</b><span>" +
         escapeHtml(where) + (kickoff ? " · " + escapeHtml(kickoff) : "") + "</span></span></td>" +
       '<td class="num" data-cell="fp"><span class="fp"><b>' + fmt(r.mean) +
@@ -1099,21 +1129,21 @@ footer{
         (num(r.published_mean) && r.published_mean !== r.mean
           ? '<span class="was" title="Published projection">' + fmt(r.published_mean) + "</span>"
           : "") + "</span></td>" +
-      '<td class="num mono mkt-cell">' + marketCell(r) + propsLine(r) + "</td>" +
+      '<td class="num mono mkt-cell">' + marketCell(r, false) + "</td>" +
       '<td class="num mono">' + fmt(r.floor) + "</td>" +
       '<td class="num mono">' + fmt(r.ceiling) + "</td>" +
       '<td class="num mono">' + depthControl(r) + "</td>" +
       '<td><span class="badge ' + src.cls + '" title="' + escapeHtml(r.source) + '">' +
         escapeHtml(src.label) + "</span></td>" +
       '<td class="note-cell">' + escapeHtml(r.review === "ok" ? "—" : r.review) + "</td>" +
-      '<td data-cell="meta"><span class="meta-line">' + meta + "</span></td>" +
+      '<td data-cell="meta"><div class="meta-line">' + meta + "</div></td>" +
       "</tr>";
   }
 
   function renderTable(id, rows, slotOf) {
     var top = rows.reduce(function (m, r) { return num(r.mean) && r.mean > m ? r.mean : m; }, 0);
     el(id).innerHTML = rows.map(function (r) {
-      return rowHtml(r, slotOf(r), top);
+      return rowHtml(r, slotOf(r), top, id === "starters");
     }).join("");
   }
 
@@ -1128,24 +1158,12 @@ footer{
       : num(t.floor) && num(t.ceiling)
         ? "Sum of player P25 " + fmt(t.floor, 1) + " → P90 " + fmt(t.ceiling, 1)
         : "range unavailable";
-    var slots = Object.keys(d.slots || {}).map(function (k) {
-      return d.slots[k] + " " + k;
-    }).join(" · ");
-
-    el("stats").innerHTML = [
-      { k: "Projected total", v: fmt(t.mean, 1), n: band },
-      { k: "Week", v: num(d.week) ? "Week " + d.week : "—",
-        n: d.season ? d.season + " season" : "" },
-      { k: "Objective", v: objectiveLabel(objective), n: slots },
-      { k: "Projections", v: (function (mm) {
-          mm = String(mm || "");
-          return mm.indexOf("CBS") >= 0 ? "3-source avg" : mm.indexOf("ESPN") >= 0 ? "Sleeper+ESPN" : "Sleeper";
-        })((d.projection || {}).method),
-        n: num(m.week) ? "half-PPR, week " + m.week : "half-PPR" }
-    ].map(function (s) {
-      return '<div class="stat"><div class="k">' + escapeHtml(s.k) + '</div><div class="v">' +
-        escapeHtml(s.v) + '</div><div class="n">' + escapeHtml(s.n) + "</div></div>";
-    }).join("");
+    var method = String(m.method || "");
+    var sourceLabel = method.includes("CBS") ? "3-source avg" : method.includes("ESPN") ? "Sleeper + ESPN" : "Sleeper";
+    var slate = (num(d.week) ? "Week " + d.week + " · " : "") + sourceLabel + " · half-PPR";
+    el("stats").innerHTML = '<div class="stat"><div class="k">' + escapeHtml(slate) +
+      '</div><div class="v">' + escapeHtml(fmt(t.mean, 1)) + ' projected</div><div class="n">' +
+      escapeHtml(band) + "</div></div>";
     el("stats").hidden = false;
   }
 
@@ -1254,6 +1272,24 @@ footer{
     };
   }
 
+  function renderObjectiveChanges(view) {
+    var message = "";
+    if (objectiveBaseline) {
+      var previous = new Map(objectiveBaseline.starters.map(function (row) { return [row.key, row]; }));
+      var next = new Map(view.starters.map(function (row) { return [row.key, row]; }));
+      var changes = [];
+      previous.forEach(function (row, key) {
+        if (!next.has(key)) changes.push(row.player + " → bench");
+      });
+      next.forEach(function (row, key) {
+        var before = previous.get(key);
+        if (!before || before.slot !== row.slot) changes.push(row.player + " → " + row.slot);
+      });
+      message = changes.length ? changes.join(" · ") : "No lineup changes for this objective.";
+    }
+    el("objective-changes").textContent = message;
+  }
+
   function renderAll() {
     var d = published;
     renderDepthEdits();
@@ -1277,6 +1313,7 @@ footer{
     });
 
     el("objective-control").hidden = !canEdit;
+    renderObjectiveChanges(view);
     renderStats(d, view);
     renderMeta(d, view);
     renderDownload(view);
@@ -1319,6 +1356,7 @@ footer{
   }
 
   el("objective").addEventListener("change", function (event) {
+    objectiveBaseline = lastView || published;
     objective = event.target.value;
     renderAll();
   });
@@ -1369,6 +1407,7 @@ footer{
   });
 
   el("depth-reset").addEventListener("click", function () {
+    objectiveBaseline = null;
     depths = {};
     if (depthStore) depthStore.write(depths);
     renderAll();
