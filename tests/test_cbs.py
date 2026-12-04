@@ -63,15 +63,18 @@ class CBSRefereeTest(unittest.TestCase):
 
     def test_promotion_averages_espn_and_cbs(self):
         self.assertAlmostEqual(self.by.loc["1", "Sleeper_FP"], 14.09)
+        self.assertEqual(self.by.loc["1", "Projection_Contributors"], "ESPN + CBS")
         self.assertIn("CBS confirms the promotion", self.by.loc["1", "Projection_Flag"])
 
     def test_disagreement_takes_the_three_way_mean(self):
         self.assertAlmostEqual(self.by.loc["2", "Sleeper_FP"], 6.26)  # mean(7.58, 4.01, 7.2)
         self.assertEqual(self.by.loc["2", "Sources_Used"], 3)
+        self.assertEqual(self.by.loc["2", "Projection_Contributors"], "Sleeper + ESPN + CBS")
         self.assertIn("CBS sides with Sleeper", self.by.loc["2", "CBS_Verdict"])
 
     def test_out_stays_zero_but_is_called_out(self):
         self.assertEqual(self.by.loc["3", "Sleeper_FP"], 0.0)
+        self.assertEqual(self.by.loc["3", "Projection_Contributors"], "")
         self.assertEqual(self.by.loc["3", "CBS_Verdict"], "CBS still projects him -- review")
 
     def test_every_projected_player_gets_the_mean_of_his_sources(self):

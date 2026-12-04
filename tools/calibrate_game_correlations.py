@@ -198,6 +198,49 @@ def compare(fitted: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
+def fit_qb_kicker(weekly: pd.DataFrame) -> pd.DataFrame:
+    """Audit same-team QB/K residuals with starters ranked on past workload."""
+    weekly = weekly.sort_values(["player_id", "season", "week"])
+    qb = weekly[weekly["position"].eq("QB")].copy()
+    kicker = weekly[weekly["position"].eq("K")].copy()
+    qb["points"] = fantasy_points(qb)
+    # Standard Yahoo: three points per FG below 40 yards, four at 40–49,
+    # five at 50+, and one per made extra point.
+    kicker["points"] = (
+        3 * kicker["fg_made"].fillna(0) + kicker["fg_made_40_49"].fillna(0)
+        + 2 * (kicker["fg_made_50_59"].fillna(0) + kicker["fg_made_60_"].fillna(0))
+        + kicker["pat_made"].fillna(0)
+    )
+    kicker["attempts"] = kicker["fg_att"].fillna(0) + kicker["pat_att"].fillna(0)
+
+    keys = ["season", "week", "team"]
+    primary = []
+    for players in (qb, kicker):
+        players["workload"] = _lagged_rolling(players, "attempts", OPPORTUNITY_GAMES, 1)
+        players["residual"] = players["points"] - _lagged_rolling(
+            players, "points", EXPECTATION_GAMES, MIN_EXPECTATION_GAMES)
+        starter = (
+            players.dropna(subset=["workload", "residual"])
+            .sort_values("workload", kind="stable").drop_duplicates(keys, keep="last")
+        )
+        primary.append(starter[keys + ["residual"]])
+    pairs = primary[0].merge(primary[1], on=keys, suffixes=("_qb", "_k"))
+    seasons = sorted(weekly["season"].unique())
+    holdout = seasons[-2:] if len(seasons) >= 3 else []
+    splits = [("All seasons", pairs)]
+    if holdout:
+        splits.extend([("Earlier seasons", pairs[~pairs["season"].isin(holdout)]),
+                       ("Final two seasons", pairs[pairs["season"].isin(holdout)])])
+    rows = []
+    for label, group in splits:
+        r = group["residual_qb"].corr(group["residual_k"])
+        interval = (np.tanh(np.arctanh(r) + np.array([-1.96, 1.96]) / np.sqrt(len(group) - 3))
+                    if len(group) > 3 and np.isfinite(r) and abs(r) < 1 else [np.nan, np.nan])
+        rows.append({"Sample": label, "Pairs": len(group), "Correlation": r,
+                     "CI low": interval[0], "CI high": interval[1]})
+    return pd.DataFrame(rows)
+
+
 def parse_seasons(text: str) -> list[int]:
     if "-" in text:
         start, end = text.split("-", 1)
@@ -209,6 +252,8 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--seasons", default="2016-2025",
                         help="Season range, e.g. 2016-2025, or a comma list.")
+    parser.add_argument("--qb-k", action="store_true",
+                        help="Audit same-team QB and kicker residuals with a season holdout.")
     parser.add_argument("--by-depth", action="store_true",
                         help="Break each relationship out by depth-bucket pair.")
     parser.add_argument("--emit-python", action="store_true",
@@ -216,6 +261,9 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
 
     weekly = load_weekly(parse_seasons(args.seasons))
+    if args.qb_k:
+        print(fit_qb_kicker(weekly).round(3).to_string(index=False))
+        return 0
     observations = build_observations(weekly)
     fitted = fit(observations, by_depth=args.by_depth)
     print(f"\n{len(observations):,} player-games, "

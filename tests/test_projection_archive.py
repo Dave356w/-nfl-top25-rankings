@@ -48,6 +48,25 @@ class ProjectionArchiveTests(unittest.TestCase):
         self.assertEqual(report['overall']['baseline_mae'],4)
         self.assertEqual(report['rejected_postkickoff_or_manual'],1)
 
+    def test_market_pairs_use_the_same_pregame_capture_and_exclude_postkickoff_props(self):
+        def priced(captured, mean, marketstamp, market=14, quality="good"):
+            data = snapshot(captured, mean)
+            data["predictions"][0].update(
+                market_fp=market, market_quality=quality, market_captured_utc=marketstamp,
+                contributors="Sleeper + ESPN + CBS")
+            return data
+
+        capture = priced("2026-09-13T16:00:00Z", 10, "2026-09-13T16:05:00Z")
+        too_late = priced("2026-09-13T16:30:00Z", 30, "2026-09-13T17:00:00Z", market=25)
+        estimate = priced("2026-09-13T16:40:00Z", 20, "2026-09-13T16:45:00Z", quality="td-estimate")
+        result = archive.evaluate([capture, too_late, estimate], self.actuals())["market"]
+        self.assertEqual(result["direct"]["n"], 1)
+        self.assertEqual(result["direct"]["projection"]["mae"], 2)
+        self.assertEqual(result["direct"]["market"]["mae"], 2)
+        self.assertEqual(result["direct"]["blend_50_50"]["mae"], 0)
+        self.assertEqual(result["three_source"]["n"], 1)
+        self.assertEqual(result["td_estimate"]["n"], 1)
+
     def test_unmatched_actuals_are_not_assumed_zero(self):
         report=archive.evaluate([snapshot()],self.actuals().iloc[:0])
         self.assertEqual(report['overall']['n'],0)

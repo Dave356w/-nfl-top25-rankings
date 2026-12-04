@@ -33,21 +33,35 @@ var LineupPicker = (function () {
    * before the fixed slots would strand a position at a worse player.
    *
    * `rows` are player rows as published; `options` carries the run's own rules:
-   * `slots`, `flexEligible`, `objective`, and the `excluded` keys to bench.
+   * `slots`, `flexEligible`, `objective`, the `excluded` keys to bench, and
+   * `locks` mapping started players to their slot (null for the bench).
    * Returns fresh row objects, so a caller can re-pick as often as it likes.
    */
   function pick(rows, options) {
-    var slots = options.slots || {};
+    var slots = Object.assign({}, options.slots);
     var eligible = options.flexEligible || [];
     var objective = options.objective;
-    var excluded = {};
+    var excluded = Object.create(null);
     (options.excluded || []).forEach(function (key) { excluded[key] = true; });
 
-    var ranked = rows.filter(function (r) { return !excluded[r.key]; })
+    var locks = options.locks || {};
+    var taken = Object.create(null), starters = [];
+    rows = rows.map(function (r) {
+      if (!Object.prototype.hasOwnProperty.call(locks, r.key)) return r;
+      var slot = locks[r.key];
+      var locked = Object.assign({}, r, { locked: true });
+      if (slot && slots[slot] > 0) {
+        slots[slot]--;
+        taken[r.key] = true;
+        starters.push(Object.assign({}, locked, { slot: slot }));
+      }
+      return locked;
+    });
+
+    var ranked = rows.filter(function (r) { return !r.locked && !excluded[r.key]; })
       // Array sort is stable, so equal scores keep roster order -- the tie
       // break pandas' nlargest applies.
       .sort(function (a, b) { return score(b, objective) - score(a, objective); });
-    var taken = {}, starters = [];
 
     function fill(count, wanted, label) {
       for (var i = 0; i < ranked.length && count > 0; i++) {
@@ -71,7 +85,7 @@ var LineupPicker = (function () {
     return {
       starters: starters,
       bench: rows.filter(function (r) { return !taken[r.key]; })
-        .map(function (r) { return Object.assign({}, r); })
+        .map(function (r) { return Object.assign({}, r, { slot: null }); })
         .sort(function (a, b) { return (b.mean || 0) - (a.mean || 0); })
     };
   }

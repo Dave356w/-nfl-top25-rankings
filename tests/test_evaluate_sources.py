@@ -1,5 +1,8 @@
 """Offline checks for tools/evaluate_sources.py scoring."""
+import gzip
+import json
 import sys
+import tempfile
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
@@ -36,6 +39,33 @@ class EvaluateSourcesTest(unittest.TestCase):
         self.assertIn("| Source |", ev.markdown({"weeks": [1], "sample": {"player_weeks": 12, "players": 12},
                                                 "overall": ev.metrics(d), "paired_vs_sleeper": list(paired.values()),
                                                 "time_split": None, "origin": {1: {"ESPN": "refetched"}}}))
+
+    def test_archives_are_selected_before_each_games_kickoff(self):
+        schedule = pd.DataFrame([
+            dict(week=1, home_team="KC", away_team="DEN", gameday="2026-09-10", gametime="20:20"),
+            dict(week=1, home_team="SEA", away_team="NE", gameday="2026-09-13", gametime="09:30"),
+            dict(week=1, home_team="BUF", away_team="NYJ", gameday="2026-09-13", gametime="13:00"),
+        ])
+        kickoffs = ev.game_kickoffs(schedule)
+        with tempfile.TemporaryDirectory() as directory:
+            archive = Path(directory)
+            (archive / "snapshots").mkdir()
+            def write(tag, stamp, sources):
+                snap = {"snapshot_id": tag, "captured_utc": stamp,
+                        "projection_model": {"season": 2026, "week": 1},
+                        "raw_input_refs": {source: f"{tag}/{source}" for source in sources}}
+                (archive / "snapshots" / f"{tag}.json.gz").write_bytes(
+                    gzip.compress(json.dumps(snap).encode()))
+
+            write("thursday", "2026-09-11T00:20:00Z", ev.ARCHIVE_SOURCES)
+            write("international", "2026-09-13T12:00:00Z", ev.ARCHIVE_SOURCES)
+            write("sunday", "2026-09-13T15:00:00Z", ev.ARCHIVE_SOURCES)
+            write("incomplete", "2026-09-13T16:00:00Z", ev.ARCHIVE_SOURCES[:2])
+            captures = ev.archived_pregame(kickoffs, [1], archive)
+
+        self.assertNotIn((1, "KC"), captures)
+        self.assertTrue(captures[1, "SEA"][1][0].startswith("international/"))
+        self.assertTrue(captures[1, "BUF"][1][0].startswith("sunday/"))
 
     def test_completed_weeks_waits_for_monday_night(self):
         self.assertEqual(ev.completed_weeks(datetime(2026, 9, 15, 11, tzinfo=timezone.utc)), [])

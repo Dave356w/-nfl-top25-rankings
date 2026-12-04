@@ -216,7 +216,8 @@ def build_synced_payloads(
     return {
         "league": league_payload,
         "prepared_players": prepared["players"],
-        "projection_archive": projection_archive.capture(prepared, cfg, snapshot_id, showdown_payloads),
+        "projection_archive": projection_archive.capture(
+            {**prepared, "players": showdown_players}, cfg, snapshot_id, showdown_payloads),
         "generated_at": generated_at,
         "snapshot_id": snapshot_id,
         "rankings": rankings_payload,

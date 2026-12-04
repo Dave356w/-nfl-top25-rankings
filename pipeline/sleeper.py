@@ -428,6 +428,9 @@ def load(slate_teams, cache_dir="sleeper_cache", timeout: float = 30, espn_fetch
                                                      cbs_fetch)
     if receptions is not None and "Sleeper_Rec" not in projections:
         projections = projections.merge(receptions, on="player_id", how="left")
+    if "Projection_Contributors" not in projections:
+        projections = projections.assign(
+            Projection_Contributors=projections["Sleeper_FP"].gt(0).map({True: "Sleeper", False: ""}))
     reference = build_reference(players, projections)
     context.update(players_fetched_utc=fetched_utc, state=state,
                    projection_label=(PROJECTION_LABEL_THREE if context.get("cbs_ok")

@@ -12,6 +12,8 @@ import pandas as pd
 
 
 def clean(value):
+    if value is pd.NA or value is pd.NaT:
+        return None
     if is_dataclass(value):
         return clean(asdict(value))
     if isinstance(value, dict):
@@ -30,7 +32,7 @@ def clean(value):
 def capture(prepared, cfg, snapshot_id, showdown_payloads):
     from pipeline import notebook as nb
     root=Path(__file__).resolve().parents[1]
-    files=sorted((root/'pipeline').glob('*.py'))+[root/'site/showdown-worker.js']
+    files=sorted((root/'pipeline').glob('*.py'))+[root/'site/showdown-worker.js', root/'run_lineup.py']
     digest=hashlib.sha256()
     for path in files:
         digest.update(str(path.relative_to(root)).encode());digest.update(path.read_bytes())
@@ -46,7 +48,10 @@ def capture(prepared, cfg, snapshot_id, showdown_payloads):
             team=row['Team'],position=row['Position'],kickoff_utc=row['Game Time'],
             expected_fp=mean,baseline_fp=row.get('Role_Adjusted_Baseline_FP'),
             p25=quantile(-.6744897501960817),p90=quantile(1.2815515655446004),
-            source=row['Projection_Source'],salary=row['Salary']))
+            source=row['Projection_Source'],salary=row['Salary'],
+            contributors=row.get('Projection_Contributors'),
+            market_fp=row.get('Market_FP'),market_quality=row.get('Market_Quality'),
+            market_captured_utc=row.get('Market_Captured_UTC')))
     return clean(dict(schema=1,snapshot_id=snapshot_id,
         captured_utc=prepared.get('inputs_captured_utc',datetime.now(timezone.utc).isoformat()),
         code_sha256=digest.hexdigest(),settings=asdict(cfg),predictions=rows,
@@ -122,7 +127,7 @@ def evaluate(snapshots, actuals, excluded=None):
     if actuals.duplicated(['game_id','player_key']).any():
         raise ValueError('Duplicate actual game/player identities')
     lookup=actuals.set_index(['game_id','player_key']).to_dict('index')
-    latest={};rejected=0
+    latest={};latest_market={};rejected=0
     for snapshot in snapshots:
         captured=pd.Timestamp(snapshot['captured_utc'])
         if captured.tzinfo is None: raise ValueError('Snapshot timestamp must include timezone')
@@ -133,6 +138,15 @@ def evaluate(snapshots, actuals, excluded=None):
                 rejected+=1;continue
             key=(str(row['game_id']),row['player_key'])
             if key not in latest or captured>latest[key][0]: latest[key]=(captured,row)
+            quality = row.get('market_quality')
+            if row.get('market_fp') is None or quality not in {'good', 'fair', 'td-estimate'}:
+                continue
+            stamp = pd.Timestamp(row.get('market_captured_utc'))
+            if stamp.tzinfo is None or not captured <= stamp < kickoff:
+                continue
+            previous = latest_market.get((key, quality == 'td-estimate'))
+            if previous is None or stamp > previous[0]:
+                latest_market[(key, quality == 'td-estimate')] = (stamp, row)
     pairs=[]
     for key,(_, row) in latest.items():
         actual=lookup.get(key)
@@ -157,10 +171,34 @@ def evaluate(snapshots, actuals, excluded=None):
             result['baseline_mae']=float(np.mean([abs(row['baseline_fp']-v) for row,v in matched]))
             result['paired_model_mae']=float(np.mean([abs(row['expected_fp']-v) for row,v in matched]))
         return result
-    return dict(schema=1,selection='latest captured before kickoff; unique game/player',
+    market_pairs = [(row, float(lookup[key]['actual_fp'])) for (key, _), (_, row)
+                    in latest_market.items() if key in lookup]
+    direct = [(row, value) for row, value in market_pairs if row['market_quality'] != 'td-estimate']
+    return dict(schema=1,market={
+        'selection': 'latest paired pregame forecasts per player and game, within estimate type',
+        'direct': market_metrics(direct),
+        'three_source': market_metrics([(row, value) for row, value in direct
+                                        if row.get('contributors') == 'Sleeper + ESPN + CBS']),
+        'td_estimate': market_metrics([(row, value) for row, value in market_pairs
+                                       if row['market_quality'] == 'td-estimate']),
+    },selection='latest captured before kickoff; unique game/player',
         excluded_snapshots=skipped,rejected_postkickoff_or_manual=rejected,unmatched_predictions=len(latest)-len(pairs),
         overall=metrics(pairs),by_position={p:metrics([(r,v) for r,v in pairs if r['position']==p])
             for p in sorted({r['position'] for r,_ in pairs})},
         limitations=['Empirical evaluation of archived forecasts; does not refit weights.',
           'Nominal below-P25/P90 rates are 25%/90%; discrete scores can produce ties.'])
 
+
+
+def market_metrics(pairs):
+    if not pairs:
+        return {'n': 0}
+    projection, market, actual = np.array([
+        (row['expected_fp'], row['market_fp'], value) for row, value in pairs
+    ]).T
+    return {'n': len(pairs), **{
+        name: {'mae': float(np.abs(error).mean()), 'rmse': float(np.sqrt(np.square(error).mean())),
+               'bias': float(error.mean())}
+        for name, error in (('projection', projection - actual), ('market', market - actual),
+                            ('blend_50_50', (projection + market) / 2 - actual))
+    }}

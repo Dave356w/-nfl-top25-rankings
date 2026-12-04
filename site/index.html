@@ -543,23 +543,32 @@ footer{
     fetch("data/source_quality.json", { cache: "no-store" })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (q) {
-        if (!q || !q.overall || !q.overall.length) return;
-        var paired = {};
-        (q.paired_vs_sleeper || []).forEach(function (p) { paired[p.source] = p; });
-        var rows = q.overall.map(function (r) {
-          var p = paired[r.source];
-          var diff = p ? (p.mae_minus_sleeper > 0 ? "+" : "") + p.mae_minus_sleeper.toFixed(2) +
-            (p.significant ? (p.mae_minus_sleeper < 0 ? " ✓" : " ✗") : "") : "—";
-          return "<tr><td>" + escapeHtml(r.source) + "</td><td>" + r.mae.toFixed(2) +
-            "</td><td>" + diff + "</td><td>" + (r.rank_rho == null ? "—" : r.rank_rho.toFixed(2)) + "</td></tr>";
-        }).join("");
-        var weeks = q.weeks || [];
-        el("sq").innerHTML =
-          "<table class=\"sq-table\"><thead><tr><th>Source</th><th>Avg miss</th>" +
-          "<th>vs Sleeper</th><th>Rank ρ</th></tr></thead><tbody>" + rows + "</tbody></table>" +
-          "<p class=\"sq-foot\">" + escapeHtml(q.sample.player_weeks + " player-weeks, weeks " +
-          weeks[0] + "–" + weeks[weeks.length - 1] + ", checked " + String(q.generated_utc).slice(0, 10)) +
-          ". Avg miss = mean absolute error in points; ✓ = reliably better than Sleeper (95%).</p>";
+        if (!q || !q.overall) return;
+        function table(group, label) {
+          if (!group.overall.length) {
+            return "<p class=\"sq-foot\">" + label + " · No comparable player-weeks yet.</p>";
+          }
+          var paired = {};
+          (group.paired_vs_sleeper || []).forEach(function (p) { paired[p.source] = p; });
+          var rows = group.overall.map(function (r) {
+            var p = paired[r.source];
+            var diff = p ? (p.mae_minus_sleeper > 0 ? "+" : "") + p.mae_minus_sleeper.toFixed(2) +
+              (p.significant ? (p.mae_minus_sleeper < 0 ? " ✓" : " ✗") : "") : "—";
+            return "<tr><td>" + escapeHtml(r.source) + "</td><td>" + r.mae.toFixed(2) +
+              "</td><td>" + diff + "</td><td>" + (r.rank_rho == null ? "—" : r.rank_rho.toFixed(2)) + "</td></tr>";
+          }).join("");
+          var weeks = group.weeks || [];
+          return '<p class="sq-foot"><strong>' + label + '</strong> · ' +
+            escapeHtml(group.sample.player_weeks + " player-weeks, weeks " +
+              weeks[0] + "–" + weeks[weeks.length - 1]) + "</p>" +
+            '<table class="sq-table"><thead><tr><th>Source</th><th>Avg miss</th>' +
+            "<th>vs Sleeper</th><th>Rank ρ</th></tr></thead><tbody>" + rows + "</tbody></table>";
+        }
+        el("sq").innerHTML = table(q, q.schema === 2 ? "Archived before kickoff" :
+          "Historical results include refetched projections") +
+          (q.refetched ? table(q.refetched, "Refetched, pregame timing unverified") : "") +
+          '<p class="sq-foot">Checked ' + escapeHtml(String(q.generated_utc).slice(0, 10)) +
+          ". Avg miss = mean absolute error in points. ✓ = lower error than Sleeper at 95% confidence.</p>";
         el("sq").hidden = false;
         document.querySelectorAll(".sq-note").forEach(function (n) {
           n.textContent = "; latest results below";

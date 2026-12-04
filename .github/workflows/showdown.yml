@@ -84,9 +84,14 @@ jobs:
       - uses: actions/configure-pages@v5
 
       # A job rerun gets its own artifact. All deploy attempts in this job reuse it.
+      - name: Stage public Pages files
+        shell: bash
+        run: |
+          mkdir -p _site
+          tar -C site --exclude='./data/projection_archive' -cf - . | tar -C _site -xf -
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: _site
           name: ${{ env.PAGES_ARTIFACT }}
 
       - id: deployment

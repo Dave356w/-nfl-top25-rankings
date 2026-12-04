@@ -8,12 +8,9 @@ the three-way mean the pipeline publishes. Writes
 
 Guards (read these before trusting a number):
 
-* Pregame only. Where the projection archive holds a capture taken before the
-  week's first Sunday kickoff, that capture is used; otherwise the provider's
-  current page for the past week is used and the source is marked
-  ``refetched`` -- a provider could have revised it after kickoff. Sleeper's
-  refetched past weeks matched archived pregame captures within ~0.1 pt
-  (weeks 8-9 2026); ESPN and CBS are archived only from 2026-11-14 on.
+* Use the latest capture with all three sources before each team's actual
+  kickoff. Evaluate refetched projections separately for teams without such a
+  capture. Refetched forecasts may have been revised after kickoff.
 * Sample is defined pregame: player-weeks where every source projects him and
   at least one projects >= MIN_PROJECTION. A player with no stat line scored 0.
   CBS lists ~100 per position, so this is fantasy-relevant players, not depth.
@@ -37,12 +34,13 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from pipeline import cbs, espn, sleeper  # noqa: E402
+from pipeline import ats_research, cbs, espn, sleeper  # noqa: E402
+from pipeline.projection_archive import load_exclusions  # noqa: E402
 
 # ------------------------------------------------------------------ settings
 SEASON = 2026
 WEEK1_SUNDAY = date(2026, 9, 13)      # first-Sunday kickoff anchors the pregame cutoff
-CUTOFF_UTC_HOUR = 17                  # 17:00 UTC Sunday: before every 1pm ET kickoff
+CUTOFF_UTC_HOUR = 17                  # Used only to decide which weeks are complete
 MIN_PROJECTION = 5.0
 BOOTSTRAPS = 2000
 CACHE = ROOT / "source_eval_cache"    # past weeks never change; refetch is skipped
@@ -86,32 +84,78 @@ def completed_weeks(now=None) -> list[int]:
 
 
 # ------------------------------------------------------------- pregame archive
-def archived_pregame() -> dict[int, dict[str, object]]:
-    """Latest pre-cutoff capture per week per source, from the projection archive."""
-    found: dict[int, dict[str, tuple]] = {}
-    for path in (ARCHIVE / "snapshots").glob("*.json.gz"):
+ARCHIVE_SOURCES = ("sleeper_projections", "espn_projections", "cbs_projections")
+
+
+def game_kickoffs(schedule):
+    """Map each scheduled team-week to its kickoff, including early games."""
+    return {(int(game.week), sleeper.normalize_team(team)): kickoff
+            for game in schedule.itertuples()
+            if (kickoff := ats_research.kickoff_utc(game.gameday, game.gametime)) is not None
+            for team in (game.home_team, game.away_team)}
+
+
+def archived_pregame(kickoffs, weeks, archive=None):
+    """Select one common, complete pregame capture per scheduled team-week."""
+    archive = ARCHIVE if archive is None else archive
+    excluded = load_exclusions(archive / "excluded_snapshots.json")
+    targets = {week: {team: time for (w, team), time in kickoffs.items() if w == week}
+               for week in weeks}
+    found = {}
+    for path in sorted((archive / "snapshots").glob("*.json.gz")):
         try:
             snap = json.loads(gzip.decompress(path.read_bytes()))
-        except (OSError, ValueError):
+            captured = pd.Timestamp(snap.get("captured_utc"))
+        except (OSError, ValueError, TypeError):
+            continue
+        if snap.get("snapshot_id") in excluded or captured.tzinfo is None:
             continue
         model = snap.get("projection_model") or {}
-        week, refs = model.get("week"), snap.get("raw_input_refs") or {}
-        captured = pd.Timestamp(snap.get("captured_utc"))
-        if week is None or captured.tzinfo is None or captured >= pd.Timestamp(cutoff(int(week))):
+        week = model.get("week")
+        if (model.get("season") != SEASON or model.get("season_type", "regular") != "regular"
+                or week not in targets):
             continue
-        for name in ("sleeper_projections", "espn_projections", "cbs_projections"):
-            if name in refs and captured > found.get(int(week), {}).get(name, (pd.Timestamp.min.tz_localize("UTC"),))[0]:
-                found.setdefault(int(week), {})[name] = (captured, refs[name])
-    out: dict[int, dict[str, object]] = {}
-    for week, items in found.items():
-        for name, (_, ref) in items.items():
-            raw = json.loads(gzip.decompress((ARCHIVE / ref).read_bytes()))
-            if name == "sleeper_projections":
-                raw = raw.get(f"regular/{SEASON}/{week}")
-                if raw is None:
-                    continue
-            out.setdefault(week, {})[name] = raw
-    return out
+        refs = snap.get("raw_input_refs") or {}
+        if not all(refs.get(name) for name in ARCHIVE_SOURCES):
+            continue
+        for team, kickoff in targets[week].items():
+            key = (week, team)
+            if captured < kickoff and (key not in found or captured > found[key][0]):
+                found[key] = (captured, tuple(refs[name] for name in ARCHIVE_SOURCES),
+                              refs.get("sleeper_players"))
+    return found
+
+
+def week_samples(week, players, kickoffs, captures, archive=None):
+    """Build disjoint archived and refetched samples for a completed week."""
+    archive = ARCHIVE if archive is None else archive
+    groups = {}
+    for w, team in kickoffs:
+        if week == w:
+            capture = captures.get((week, team))
+            groups.setdefault(capture[1:] if capture else None, set()).add(team)
+
+    frames, errors = [], []
+    for selection, teams in groups.items():
+        origin = "refetched" if selection is None else "archived"
+        roster = players
+        try:
+            raw = {}
+            if selection is not None:
+                refs, player_ref = selection
+                raw = {name: json.loads(gzip.decompress((archive / ref).read_bytes()))
+                       for name, ref in zip(ARCHIVE_SOURCES, refs)}
+                raw["sleeper_projections"] = raw["sleeper_projections"][f"regular/{SEASON}/{week}"]
+                if player_ref:
+                    roster = sleeper.players_frame(
+                        json.loads(gzip.decompress((archive / player_ref).read_bytes())))
+            frame = prepare(week_frame(week, roster, raw))
+        except Exception as exc:
+            errors.append({"week": week, "origin": origin, "teams": sorted(teams)})
+            print(f"week {week} {origin} ({', '.join(sorted(teams))}) skipped: {exc}")
+            continue
+        frames.append(frame[frame["Team"].isin(teams)].assign(origin=origin))
+    return frames, errors
 
 
 # ------------------------------------------------------------------ one week
@@ -134,15 +178,15 @@ def cbs_week(week: int) -> pd.DataFrame:
     return pd.DataFrame(_cached(f"cbs_{week}.json", fetch))
 
 
-def week_frame(week: int, players: pd.DataFrame, pregame: dict) -> tuple[pd.DataFrame, dict]:
-    origin = {}
+def week_frame(week: int, players: pd.DataFrame, pregame: dict) -> pd.DataFrame:
     sp = pregame.get("sleeper_projections")
-    origin["Sleeper"] = "pregame archive" if sp is not None else "refetched"
     if sp is None:
         sp = _cached(f"sleeper_proj_{week}.json",
                      lambda: _get(f"{sleeper.BASE_URL}/projections/nfl/regular/{SEASON}/{week}"))
     stats = _cached(f"sleeper_stats_{week}.json",
                     lambda: _get(f"{sleeper.BASE_URL}/stats/nfl/regular/{SEASON}/{week}"))
+    if not any((row or {}).get("pts_half_ppr") is not None for row in stats.values()):
+        raise ValueError("Sleeper has no actual scores for the week")
     s = sleeper.projection_frame(sp).rename(columns={"Sleeper_FP": "Sleeper"})
     a = pd.DataFrame([(pid, (v or {}).get("pts_half_ppr")) for pid, v in stats.items()],
                      columns=["player_id", "Actual"])
@@ -150,21 +194,20 @@ def week_frame(week: int, players: pd.DataFrame, pregame: dict) -> tuple[pd.Data
     d["Key"] = np.where(d["Position"].eq("DEF"), d["player_id"], d["Key"])
 
     e_raw = pregame.get("espn_projections")
-    origin["ESPN"] = "pregame archive" if e_raw is not None else "refetched"
     e = pd.DataFrame(e_raw) if e_raw is not None else espn_week(week)
     e["Key"] = np.where(e["Position"].eq("DEF"), e["Team"], e["ESPN_Name"].map(sleeper.normalize_name))
-    e = e.rename(columns={"ESPN_FP": "ESPN"})[["Key", "Position", "ESPN"]]
-    e = e.drop_duplicates(["Key", "Position"], keep=False)
+    join_keys = ["Key", "Team", "Position"]
+    e = e.rename(columns={"ESPN_FP": "ESPN"})[join_keys + ["ESPN"]]
+    e = e.drop_duplicates(join_keys, keep=False)
 
     c_raw = pregame.get("cbs_projections")
-    origin["CBS"] = "pregame archive" if c_raw is not None else "refetched"
     c = pd.DataFrame(c_raw) if c_raw is not None else cbs_week(week)
-    c = c.rename(columns={"CBS_FP": "CBS_raw"})[["Key", "Position", "CBS_raw"]]
-    c = c.drop_duplicates(["Key", "Position"], keep=False)
+    c = c.rename(columns={"CBS_FP": "CBS_raw"})[join_keys + ["CBS_raw"]]
+    c = c.drop_duplicates(join_keys, keep=False)
 
-    d = d.merge(e, on=["Key", "Position"], how="left").merge(c, on=["Key", "Position"], how="left")
+    d = d.merge(e, on=join_keys, how="left").merge(c, on=join_keys, how="left")
     d["week"] = week
-    return d, origin
+    return d
 
 
 # ------------------------------------------------------------------ scoring
@@ -175,7 +218,7 @@ def prepare(frame: pd.DataFrame) -> pd.DataFrame:
     grp = d.assign(r=ratio).groupby(["week", "Position"])["r"]
     factor = grp.transform("median").where(grp.transform("count") >= 8, 1.0)
     d["CBS"] = d["CBS_raw"] * factor
-    d["Actual"] = d["Actual"].fillna(0.0)
+    d["Actual"] = pd.to_numeric(d["Actual"], errors="coerce").fillna(0.0)
     d = d[d[["Sleeper", "ESPN", "CBS"]].gt(0).all(axis=1)
           & d[["Sleeper", "ESPN", "CBS"]].max(axis=1).ge(MIN_PROJECTION)].copy()
     d["Sleeper+ESPN"] = (d["Sleeper"] + d["ESPN"]) / 2
@@ -184,20 +227,25 @@ def prepare(frame: pd.DataFrame) -> pd.DataFrame:
 
 
 def metrics(d: pd.DataFrame) -> list[dict]:
+    if d.empty:
+        return []
     rows = []
     for src in SOURCES:
         err = d[src] - d["Actual"]
-        rho = [g[src].rank().corr(g["Actual"].rank()) for _, g in d.groupby(["week", "Position"]) if len(g) >= 8]
-        slope = float(np.polyfit(d[src], d["Actual"], 1)[0]) if len(d) > 2 else float("nan")
+        rho = [g[src].rank().corr(g["Actual"].rank()) for _, g in d.groupby(["week", "Position"])
+               if len(g) >= 8 and g[src].nunique() > 1 and g["Actual"].nunique() > 1]
+        slope = float(np.polyfit(d[src], d["Actual"], 1)[0]) if len(d) > 2 and d[src].nunique() > 1 else None
         rows.append({"source": src, "n": int(len(d)), "mae": round(float(err.abs().mean()), 3),
                      "rmse": round(float(np.sqrt((err ** 2).mean())), 3),
                      "bias": round(float(err.mean()), 3),
-                     "rank_rho": round(float(np.nanmean(rho)), 3) if rho else None,
-                     "calibration_slope": round(slope, 3)})
+                     "rank_rho": round(float(np.mean(rho)), 3) if rho else None,
+                     "calibration_slope": round(slope, 3) if slope is not None else None})
     return rows
 
 
 def paired_vs_sleeper(d: pd.DataFrame, seed: int = 7) -> list[dict]:
+    if d.empty:
+        return []
     rng = np.random.default_rng(seed)
     ids = d["player_id"].to_numpy()
     groups = {p: np.flatnonzero(ids == p) for p in np.unique(ids)}
@@ -216,24 +264,50 @@ def paired_vs_sleeper(d: pd.DataFrame, seed: int = 7) -> list[dict]:
 
 
 def markdown(report: dict) -> str:
-    lines = [f"### Projection source quality, {SEASON} weeks {report['weeks'][0]}-{report['weeks'][-1]}",
-             f"{report['sample']['player_weeks']} player-weeks, {report['sample']['players']} players. "
-             "Lower MAE is better; ranking ρ is within position-week.", "",
-             "| Source | MAE | Bias | Rank ρ | Calib. |", "|---|---|---|---|---|"]
-    for r in report["overall"]:
-        lines.append(f"| {r['source']} | {r['mae']:.2f} | {r['bias']:+.2f} | {r['rank_rho']:.3f} | {r['calibration_slope']:.2f} |")
-    lines += ["", "**MAE vs Sleeper** (95% CI, player-cluster bootstrap)", ""]
-    for r in report["paired_vs_sleeper"]:
-        star = " ✅" if r["significant"] and r["mae_minus_sleeper"] < 0 else ""
-        lines.append(f"- {r['source']}: {r['mae_minus_sleeper']:+.3f} [{r['ci95'][0]:+.3f}, {r['ci95'][1]:+.3f}]{star}")
-    split = report.get("time_split")
-    if split:
-        lines += ["", f"**Held-out later weeks {split['test_weeks']}:** " + ", ".join(
-            f"{r['source']} {r['mae']:.2f}" for r in split["test"])]
-    refetched = sorted({f"{s} wk{w}" for w, o in report["origin"].items() for s, v in o.items() if v == "refetched"})
-    if refetched:
-        lines += ["", f"_Refetched (not pregame-verified): {len(refetched)} source-weeks._"]
+    def format_metric(value, spec):
+        return format(value, spec) if value is not None else "—"
+
+    lines = [f"### Projection source quality, {SEASON}"]
+    for label, group in (("Archived before kickoff", report),
+                         ("Refetched, pregame timing unverified", report.get("refetched"))):
+        if group is None:
+            continue
+        n = group["sample"]["player_weeks"]
+        lines += ["", f"**{label}** · {n} player-weeks"]
+        if not n:
+            continue
+        lines += ["", "| Source | MAE | Bias | Rank ρ | Calib. |", "|---|---|---|---|---|"]
+        for row in group["overall"]:
+            rho = format_metric(row["rank_rho"], ".3f")
+            slope = format_metric(row["calibration_slope"], ".2f")
+            lines.append(f"| {row['source']} | {row['mae']:.2f} | {row['bias']:+.2f} | {rho} | {slope} |")
+        if group.get("paired_vs_sleeper"):
+            lines += ["", "MAE vs Sleeper (95% CI, player-cluster bootstrap)", ""]
+            for r in group["paired_vs_sleeper"]:
+                lo, hi = r["ci95"]
+                lines.append(f"- {r['source']}: {r['mae_minus_sleeper']:+.3f} [{lo:+.3f}, {hi:+.3f}]")
+        split = group.get("time_split")
+        if split and split["test"]:
+            lines += ["", f"Later sampled weeks {split['test_weeks']}: " + ", ".join(
+                f"{r['source']} {r['mae']:.2f}" for r in split["test"])]
     return "\n".join(lines) + "\n"
+
+
+def summarize(frame):
+    weeks = sorted(int(week) for week in frame["week"].unique())
+    half = weeks[len(weeks) // 2:]
+    return {
+        "weeks": weeks,
+        "sample": {"player_weeks": len(frame), "players": int(frame["player_id"].nunique()),
+                   "min_projection": MIN_PROJECTION},
+        "overall": metrics(frame),
+        "by_position": {pos: metrics(g) for pos, g in frame.groupby("Position") if len(g) >= 40},
+        "paired_vs_sleeper": paired_vs_sleeper(frame),
+        "time_split": {"test_weeks": half, "test": metrics(frame[frame["week"].isin(half)])}
+        if len(weeks) >= 4 else None,
+        "by_week_mae": {int(w): {s: round(float((g[s] - g["Actual"]).abs().mean()), 3) for s in SOURCES}
+                        for w, g in frame.groupby("week")},
+    }
 
 
 def main() -> int:
@@ -243,36 +317,29 @@ def main() -> int:
         return 0
     raw_players, _ = sleeper.fetch_players(ROOT / "sleeper_cache")
     players = sleeper.players_frame(raw_players)[["player_id", "Sleeper_Name", "Key", "Team", "Position"]]
-    pregame = archived_pregame()
-    frames, origin = [], {}
+    kickoffs = game_kickoffs(ats_research.load_schedule([SEASON]))
+    captures = archived_pregame(kickoffs, weeks)
+    frames, skipped = [], []
     for week in weeks:
-        try:
-            frame, origin[week] = week_frame(week, players, pregame.get(week, {}))
-            frames.append(frame)
-        except Exception as exc:
-            print(f"week {week} skipped: {exc}")
+        samples, errors = week_samples(week, players, kickoffs, captures)
+        frames.extend(samples)
+        skipped.extend(errors)
     if not frames:
         print("No week could be built.")
         return 1
-    d = prepare(pd.concat(frames, ignore_index=True))
-    if d.empty:
+    data = pd.concat(frames, ignore_index=True)
+    if data.empty:
         print("Empty evaluation sample.")
         return 1
-    half = weeks[len(weeks) // 2:]
     report = {
+        "schema": 2,
         "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "season": SEASON, "weeks": weeks,
-        "sample": {"player_weeks": int(len(d)), "players": int(d["player_id"].nunique()),
-                   "min_projection": MIN_PROJECTION},
-        "overall": metrics(d),
-        "by_position": {pos: metrics(g) for pos, g in d.groupby("Position") if len(g) >= 40},
-        "paired_vs_sleeper": paired_vs_sleeper(d),
-        "time_split": {"test_weeks": half, "test": metrics(d[d["week"].isin(half)])} if len(weeks) >= 4 else None,
-        "by_week_mae": {int(w): {s: round(float((g[s] - g["Actual"]).abs().mean()), 3) for s in SOURCES}
-                        for w, g in d.groupby("week")},
-        "origin": {int(w): o for w, o in origin.items()},
+        "season": SEASON,
+        **summarize(data[data["origin"].eq("archived")]),
+        "refetched": summarize(data[data["origin"].eq("refetched")]),
+        "skipped_groups": skipped,
     }
-    OUTPUT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    OUTPUT.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     text = markdown(report)
     print(text)
     summary = os.environ.get("GITHUB_STEP_SUMMARY")

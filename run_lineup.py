@@ -61,6 +61,7 @@ def _player_row(player: pd.Series, slot: str | None = None) -> dict:
         "depth": _clean(player.get("Depth_Rank")),
         "depth_source": _clean(player.get("Depth_Source")),
         "source": _clean(player.get("Projection_Source")),
+        "contributors": _clean(player.get("Projection_Contributors")),
         # The two inputs to the blended mean, so a reader can see a disagreement.
         "sleeper_mean": _clean(player.get("Sleeper_Raw_FP")),
         "espn_mean": _clean(player.get("ESPN_FP")),
@@ -272,10 +273,11 @@ def attach_market(frames: list[pd.DataFrame], fetch=None) -> list[str]:
             ref, notes = fetch()
     except Exception as exc:
         ref, notes = None, [f"market unavailable ({type(exc).__name__}: {exc})"]
+    captured_utc = datetime.now(timezone.utc).isoformat()
     for frame in frames:
         if frame is None or not len(frame):
             continue
-        frame["Market_FP"], frame["Market_Quality"], frame["Market_Props"] = None, None, None
+        frame[["Market_FP", "Market_Quality", "Market_Props", "Market_Captured_UTC"]] = None
         if ref is None or not len(ref):
             continue
         from pipeline.sleeper import normalize_name, normalize_team
@@ -300,6 +302,7 @@ def attach_market(frames: list[pd.DataFrame], fetch=None) -> list[str]:
             sub = keyed.reindex(idx[hit])
             frame.loc[hit, "Market_FP"] = sub["Market_FP"].to_numpy()
             frame.loc[hit, "Market_Quality"] = sub["Market_Quality"].to_numpy()
+            frame.loc[hit, "Market_Captured_UTC"] = captured_utc
             if "Market_Props" in sub:
                 frame.loc[hit, "Market_Props"] = sub["Market_Props"].to_numpy()
     priced = 0 if ref is None else len(ref)
