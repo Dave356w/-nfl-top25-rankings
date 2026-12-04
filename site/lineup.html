@@ -1158,17 +1158,14 @@ footer{
       (num(d.week) ? "Week " + d.week + " " : "") + "lineup from " +
       counts.roster + " rostered player(s), maximizing " +
       objectiveLabel(objective).toLowerCase() + "." +
-      (view.custom
-        ? (edits ? " Re-picked in your browser from your edited roster."
-                 : " Re-picked in your browser with your depth edits.")
-        : "");
+      (view.custom ? " Re-picked in your browser." : "");
 
     setStatus(
       "Published <strong>" + escapeHtml(d.generated_utc) + "</strong> (" +
       escapeHtml(ago(d.generated_utc)) + ") <span class=\"sep\">·</span> " +
       escapeHtml(counts.projected + " of " + counts.roster) + " players projected" +
       (view.custom
-        ? " <span class=\"badge custom\">" + (edits ? "edited roster" : "edited depth") + "</span>"
+        ? ' <span class="badge custom">Browser lineup</span>'
         : ""),
       "ok"
     );
