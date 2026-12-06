@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "revision": "boxscore-composite-v1.7",
- "exported_utc": "2026-12-06T20:56:18+00:00",
- "generated_utc": "2026-12-06T20:54:47.421574+00:00",
+ "exported_utc": "2026-12-06T22:28:40+00:00",
+ "generated_utc": "2026-12-06T22:27:21.742079+00:00",
  "season": 2026,
  "week": 13,
  "recipe": {
@@ -401,9 +401,9 @@
    "market_wp": 0.285736,
    "homefield_wp": 0.534126,
    "spread_line": -7.0,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": 17.0,
+   "home_score": 27.0,
+   "away_score": 10.0
   },
   {
    "game_id": "2026_13_DAL_SEA",
@@ -439,9 +439,9 @@
    "market_wp": 0.29963,
    "homefield_wp": 0.534126,
    "spread_line": -6.5,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": -8.0,
+   "home_score": 12.0,
+   "away_score": 20.0
   },
   {
    "game_id": "2026_13_GB_NO",
@@ -458,9 +458,9 @@
    "market_wp": 0.29963,
    "homefield_wp": 0.534126,
    "spread_line": -6.5,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": -13.0,
+   "home_score": 20.0,
+   "away_score": 33.0
   },
   {
    "game_id": "2026_13_HOU_PIT",
@@ -496,9 +496,9 @@
    "market_wp": 0.595812,
    "homefield_wp": 0.534126,
    "spread_line": 3.0,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": 18.0,
+   "home_score": 27.0,
+   "away_score": 9.0
   },
   {
    "game_id": "2026_13_KC_LA",
@@ -534,9 +534,9 @@
    "market_wp": 0.686178,
    "homefield_wp": 0.534126,
    "spread_line": 6.0,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": 8.0,
+   "home_score": 20.0,
+   "away_score": 12.0
   },
   {
    "game_id": "2026_13_MIA_DEN",
@@ -591,9 +591,9 @@
    "market_wp": 0.285736,
    "homefield_wp": 0.534126,
    "spread_line": -7.0,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": -10.0,
+   "home_score": 23.0,
+   "away_score": 33.0
   },
   {
    "game_id": "2026_13_WAS_TEN",
@@ -610,9 +610,9 @@
    "market_wp": 0.38861,
    "homefield_wp": 0.534126,
    "spread_line": -3.5,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": 7.0,
+   "home_score": 27.0,
+   "away_score": 20.0
   }
  ],
  "season_predictions": [
@@ -4070,9 +4070,9 @@
    "market_wp": 0.285736,
    "homefield_wp": 0.534126,
    "spread_line": -7.0,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": 17.0,
+   "home_score": 27.0,
+   "away_score": 10.0
   },
   {
    "game_id": "2026_13_DAL_SEA",
@@ -4108,9 +4108,9 @@
    "market_wp": 0.29963,
    "homefield_wp": 0.534126,
    "spread_line": -6.5,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": -8.0,
+   "home_score": 12.0,
+   "away_score": 20.0
   },
   {
    "game_id": "2026_13_GB_NO",
@@ -4127,9 +4127,9 @@
    "market_wp": 0.29963,
    "homefield_wp": 0.534126,
    "spread_line": -6.5,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": -13.0,
+   "home_score": 20.0,
+   "away_score": 33.0
   },
   {
    "game_id": "2026_13_HOU_PIT",
@@ -4165,9 +4165,9 @@
    "market_wp": 0.595812,
    "homefield_wp": 0.534126,
    "spread_line": 3.0,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": 18.0,
+   "home_score": 27.0,
+   "away_score": 9.0
   },
   {
    "game_id": "2026_13_KC_LA",
@@ -4203,9 +4203,9 @@
    "market_wp": 0.686178,
    "homefield_wp": 0.534126,
    "spread_line": 6.0,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": 8.0,
+   "home_score": 20.0,
+   "away_score": 12.0
   },
   {
    "game_id": "2026_13_MIA_DEN",
@@ -4260,9 +4260,9 @@
    "market_wp": 0.285736,
    "homefield_wp": 0.534126,
    "spread_line": -7.0,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": -10.0,
+   "home_score": 23.0,
+   "away_score": 33.0
   },
   {
    "game_id": "2026_13_WAS_TEN",
@@ -4279,9 +4279,9 @@
    "market_wp": 0.38861,
    "homefield_wp": 0.534126,
    "spread_line": -3.5,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": 7.0,
+   "home_score": 27.0,
+   "away_score": 20.0
   }
  ],
  "outer_predictions": [
@@ -14893,12 +14893,12 @@
   "newly acquired QBs have no team history; with no rostered QB history the league backup prior is used"
  ],
  "control_long_run": {
-  "wins": 3249,
-  "losses": 3201,
+  "wins": 3251,
+  "losses": 3206,
   "pushes": 201,
-  "cover_rate": 0.5037209302325582,
-  "cover_rate_ci95": 0.012202089107012428,
-  "roi_at_minus_110": -0.03719194652888836,
+  "cover_rate": 0.5034845903670435,
+  "cover_rate_ci95": 0.012195514741736259,
+  "roi_at_minus_110": -0.037630738141402,
   "first_season": 2001,
   "last_season": 2026
  }
