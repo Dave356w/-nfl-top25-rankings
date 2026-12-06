@@ -1267,12 +1267,12 @@ season,week,game_id,gameday,kickoff_utc,away_team,home_team,away_qb_name,home_qb
 2026,12,2026_12_WAS_ARI,2026-11-29,2026-11-29T21:25:00+00:00,WAS,ARI,Jayden Daniels,Josh Johnson,recorded,recorded,-10.0634,-4.5313,-7.863,0.2322,-6.0,0.2731,252.0,-310.0,WAS,27.0,17.0,W
 2026,13,2026_13_BUF_NE,2026-12-06,2026-12-06T21:25:00+00:00,BUF,NE,Josh Allen,Tommy DeVito,sleeper_projection,sleeper_projection,-11.2765,-6.2033,-9.5238,0.1924,-8.5,0.2099,358.0,-462.0,BUF,,,
 2026,13,2026_13_CAR_MIN,2026-12-06,2026-12-06T21:25:00+00:00,CAR,MIN,Bryce Young,Kirk Cousins,sleeper_projection,sleeper_projection,9.0128,5.0811,9.8958,0.7909,6.5,0.7165,-293.0,239.0,MIN,,,
-2026,13,2026_13_CIN_CLE,2026-12-06,2026-12-06T18:00:00+00:00,CIN,CLE,Joe Burrow,Shedeur Sanders,sleeper_projection,sleeper_projection,-7.8462,-6.193,-7.3443,0.2452,-7.0,0.2529,280.0,-349.0,CIN,,,
+2026,13,2026_13_CIN_CLE,2026-12-06,2026-12-06T18:00:00+00:00,CIN,CLE,Joe Burrow,Shedeur Sanders,recorded,recorded,-7.8462,-6.193,-7.3443,0.2452,-7.0,0.2529,280.0,-349.0,CIN,10.0,27.0,L
 2026,13,2026_13_DAL_SEA,2026-12-07,2026-12-08T01:15:00+00:00,DAL,SEA,Dak Prescott,Sam Darnold,sleeper_projection,sleeper_projection,8.3639,3.643,8.6481,0.76,7.0,0.7368,-329.0,265.0,SEA,,,
-2026,13,2026_13_DET_ATL,2026-12-06,2026-12-06T18:00:00+00:00,DET,ATL,Jared Goff,Michael Penix Jr.,sleeper_projection,sleeper_projection,-8.3202,-5.2349,-7.0873,0.252,-6.5,0.2686,258.0,-318.0,DET,,,
-2026,13,2026_13_GB_NO,2026-12-06,2026-12-06T18:00:00+00:00,GB,NO,Jordan Love,Spencer Rattler,sleeper_projection,sleeper_projection,-9.5405,-7.5225,-9.1912,0.1998,-6.5,0.2793,244.0,-300.0,GB,,,
-2026,13,2026_13_HOU_PIT,2026-12-06,2026-12-07T01:20:00+00:00,HOU,PIT,C.J. Stroud,Mason Rudolph,sleeper_projection,sleeper_projection,-2.1924,-1.7244,-1.1627,0.4392,-2.5,0.4553,111.0,-131.0,PIT,,,
-2026,13,2026_13_JAX_CHI,2026-12-06,2026-12-06T18:00:00+00:00,JAX,CHI,Trevor Lawrence,Caleb Williams,sleeper_projection,sleeper_projection,4.4715,-3.4975,2.0283,0.5523,3.0,0.6082,-173.0,145.0,JAX,,,
+2026,13,2026_13_DET_ATL,2026-12-06,2026-12-06T18:00:00+00:00,DET,ATL,Jared Goff,Michael Penix Jr.,recorded,recorded,-8.3202,-5.2349,-7.0873,0.252,-6.5,0.2686,258.0,-318.0,DET,20.0,12.0,W
+2026,13,2026_13_GB_NO,2026-12-06,2026-12-06T18:00:00+00:00,GB,NO,Jordan Love,Spencer Rattler,recorded,recorded,-9.5405,-7.5225,-9.1912,0.1998,-6.5,0.2793,244.0,-300.0,GB,33.0,20.0,W
+2026,13,2026_13_HOU_PIT,2026-12-06,2026-12-07T01:20:00+00:00,HOU,PIT,C.J. Stroud,Mason Rudolph,sleeper_projection,sleeper_projection,-2.1908,-1.7244,-1.1616,0.4393,-2.5,0.4553,111.0,-131.0,PIT,,,
+2026,13,2026_13_JAX_CHI,2026-12-06,2026-12-06T18:00:00+00:00,JAX,CHI,Trevor Lawrence,Caleb Williams,recorded,recorded,4.4715,-3.4975,2.0283,0.5523,3.0,0.6082,-173.0,145.0,JAX,9.0,27.0,L
 2026,13,2026_13_KC_LA,2026-12-03,2026-12-04T01:15:00+00:00,KC,LAR,Patrick Mahomes,Matthew Stafford,recorded,recorded,-4.7218,-0.459,-2.0293,0.4091,1.5,0.5198,-118.0,100.0,KC,17.0,10.0,W
 2026,13,2026_13_LAC_TB,2026-12-06,2026-12-06T18:00:00+00:00,LAC,TB,Justin Herbert,Baker Mayfield,recorded,recorded,9.7004,1.6774,8.3516,0.7522,6.0,0.7106,-284.0,232.0,TB,12.0,20.0,W
 2026,13,2026_13_MIA_DEN,2026-12-06,2026-12-06T21:05:00+00:00,MIA,DEN,Kyle McCord,Bo Nix,sleeper_projection,sleeper_projection,24.5761,7.565,21.2018,0.9498,16.5,0.9142,-1940.0,1020.0,DEN,,,
