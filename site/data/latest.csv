@@ -1,47 +1,49 @@
 Position,Rank,Player,Team,Opponent,Estimated FP,Salary,FP / salary,Role,Role slot,Depth,Kickoff UTC,Projection method,Market FP,Market quality,Market props
-QB,1,Josh Allen,BUF,NE,21.14,40,0.528,starter,QB QB,1,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),22.3,good,Pa 227.5 · PaTD 1.5 · INT 0.5 · Ru 25.5 · TD 61%
+QB,1,Josh Allen,BUF,NE,21.14,40,0.528,starter,QB QB,1,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 QB,2,Brock Purdy,SF,NYG,20.76,40,0.519,starter,QB QB,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-QB,3,Joe Burrow,CIN,CLE,19.67,41,0.48,starter,QB QB,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-QB,4,Sam Darnold,SEA,DAL,19.58,27,0.725,starter,QB QB,1,2026-12-08 01:15,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),19.46,good,Pa 245.5 · PaTD 2 · INT 0.5 · Ru 6 · TD 10%
-QB,5,Jordan Love,GB,NO,19.14,35,0.547,starter,QB QB,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-QB,6,Jared Goff,DET,ATL,19.01,35,0.543,starter,QB QB,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-QB,7,Dak Prescott,DAL,SEA,16.93,38,0.446,starter,QB QB,1,2026-12-08 01:15,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),18.09,good,Pa 255 · PaTD 1.5 · INT 0.5 · Ru 7.5 · TD 19%
-QB,8,Trevor Lawrence,JAX,CHI,16.8,34,0.494,starter,QB QB,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-QB,9,Bo Nix,DEN,MIA,16.71,26,0.643,starter,QB QB,1,2026-12-06 21:05,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-QB,10,Patrick Mahomes,KC,LAR,16.55,36,0.46,starter,QB QB,1,2026-12-04 01:15,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-QB,11,Kirk Cousins,MIN,CAR,16.37,28,0.585,starter,QB QB,1,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),16.64,good,Pa 241.5 · PaTD 1.5 · INT 0.5 · Ru 0.5 · TD 10%
-QB,12,Caleb Williams,CHI,JAX,16.36,36,0.454,starter,QB QB,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-QB,13,Joe Milton,PHI,ARI,16.07,24,0.67,starter,QB QB,1,2026-12-06 21:05,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-QB,14,C.J. Stroud,HOU,PIT,15.98,37,0.432,starter,QB QB,1,2026-12-07 01:20,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),15.1,good,Pa 217.5 · PaTD 1.5 · INT 0.5 · Ru 12.5 · TD 12%
-QB,15,Baker Mayfield,TB,LAC,15.8,27,0.585,starter,QB QB,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-QB,16,J.J. McCarthy,NYG,SF,14.64,23,0.637,starter,QB QB,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-QB,17,Cam Ward,TEN,WAS,14.45,28,0.516,starter,QB QB,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-QB,18,Bryce Young,CAR,MIN,14.06,28,0.502,starter,QB QB,1,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),13.42,good,Pa 227.5 · PaTD 1.5 · INT 0.5 · Ru 2.5 · TD 13%
-QB,19,Matthew Stafford,LAR,KC,13.54,29,0.467,starter,QB QB,1,2026-12-04 01:15,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-QB,20,Spencer Rattler,NO,GB,13.51,20,0.676,starter,QB QB,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-QB,21,Kedon Slovis,ARI,PHI,12.91,20,0.646,starter,QB QB,1,2026-12-06 21:05,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-QB,22,Shedeur Sanders,CLE,CIN,12.74,22,0.579,starter,QB QB,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-QB,23,Tommy DeVito,NE,BUF,12.59,21,0.6,starter,QB QB,1,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),12.79,good,Pa 175.5 · PaTD 0.5 · INT 0.5 · Ru 18.5 · TD 13%
-QB,24,Justin Herbert,LAC,TB,12.51,23,0.544,starter,QB QB,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-QB,25,Mason Rudolph,PIT,HOU,12.32,20,0.616,starter,QB QB,1,2026-12-07 01:20,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),11.07,good,Pa 161.5 · PaTD 0.5 · INT 0.5 · Ru 6 · TD 9%
-QB,26,Kyle McCord,MIA,DEN,8.83,20,0.442,starter,QB QB,1,2026-12-06 21:05,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
+QB,3,Jayden Daniels,WAS,TEN,20.29,34,0.597,starter,QB QB,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
+QB,4,Joe Burrow,CIN,CLE,19.67,41,0.48,starter,QB QB,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
+QB,5,Sam Darnold,SEA,DAL,19.58,27,0.725,starter,QB QB,1,2026-12-08 01:15,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),19.46,good,Pa 245.5 · PaTD 2 · INT 0.5 · Ru 6 · TD 10%
+QB,6,Jordan Love,GB,NO,19.14,35,0.547,starter,QB QB,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
+QB,7,Jared Goff,DET,ATL,19.01,35,0.543,starter,QB QB,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
+QB,8,Dak Prescott,DAL,SEA,16.93,38,0.446,starter,QB QB,1,2026-12-08 01:15,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),18.08,good,Pa 255 · PaTD 1.5 · INT 0.5 · Ru 7.5 · TD 19%
+QB,9,Trevor Lawrence,JAX,CHI,16.8,34,0.494,starter,QB QB,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
+QB,10,Bo Nix,DEN,MIA,16.71,26,0.643,starter,QB QB,1,2026-12-06 21:05,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
+QB,11,Patrick Mahomes,KC,LAR,16.55,36,0.46,starter,QB QB,1,2026-12-04 01:15,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
+QB,12,Kirk Cousins,MIN,CAR,16.37,28,0.585,starter,QB QB,1,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
+QB,13,Caleb Williams,CHI,JAX,16.36,36,0.454,starter,QB QB,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
+QB,14,Joe Milton,PHI,ARI,16.07,24,0.67,starter,QB QB,1,2026-12-06 21:05,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
+QB,15,C.J. Stroud,HOU,PIT,15.98,37,0.432,starter,QB QB,1,2026-12-07 01:20,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),15.1,good,Pa 217.5 · PaTD 1.5 · INT 0.5 · Ru 12.5 · TD 12%
+QB,16,Baker Mayfield,TB,LAC,15.8,27,0.585,starter,QB QB,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
+QB,17,Michael Penix Jr.,ATL,DET,15.04,21,0.716,starter,QB QB,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
+QB,18,J.J. McCarthy,NYG,SF,14.64,23,0.637,starter,QB QB,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
+QB,19,Cam Ward,TEN,WAS,14.45,28,0.516,starter,QB QB,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
+QB,20,Bryce Young,CAR,MIN,14.06,28,0.502,starter,QB QB,1,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
+QB,21,Matthew Stafford,LAR,KC,13.54,29,0.467,starter,QB QB,1,2026-12-04 01:15,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
+QB,22,Spencer Rattler,NO,GB,13.51,20,0.676,starter,QB QB,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
+QB,23,Kedon Slovis,ARI,PHI,12.91,20,0.646,starter,QB QB,1,2026-12-06 21:05,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
+QB,24,Shedeur Sanders,CLE,CIN,12.74,22,0.579,starter,QB QB,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
+QB,25,Tommy DeVito,NE,BUF,12.59,21,0.6,starter,QB QB,1,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
+QB,26,Justin Herbert,LAC,TB,12.51,23,0.544,starter,QB QB,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
+QB,27,Mason Rudolph,PIT,HOU,12.32,20,0.616,starter,QB QB,1,2026-12-07 01:20,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),10.98,good,Pa 161.5 · PaTD 0.5 · INT 0.5 · Ru 5.5 · TD 9%
+QB,28,Kyle McCord,MIA,DEN,8.83,20,0.442,starter,QB QB,1,2026-12-06 21:05,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 RB,1,Jahmyr Gibbs,DET,ATL,25.42,45,0.565,starter,RB RB,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 RB,2,Bijan Robinson,ATL,DET,19.73,39,0.506,starter,RB RB,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 RB,3,Christian McCaffrey,SF,NYG,19.09,42,0.455,starter,RB RB,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 RB,4,Bucky Irving,TB,LAC,18.96,36,0.527,starter,RB RB,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-RB,5,James Cook III,BUF,NE,17.37,40,0.434,starter,RB RB,1,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),16.3,good,Ru 89.5 · Rec 1.5 · RecYd 7.5 · TD 59%
+RB,5,James Cook III,BUF,NE,17.37,40,0.434,starter,RB RB,1,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 RB,6,Kenneth Walker III,KC,LAR,16.15,39,0.414,starter,RB RB,1,2026-12-04 01:15,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 RB,7,Jonah Coleman,DEN,MIA,15.84,30,0.528,starter,RB RB,1,2026-12-06 21:05,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-RB,8,Chuba Hubbard,CAR,MIN,15.34,36,0.426,starter,RB RB,1,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),14.9,good,Ru 68.5 · Rec 2.5 · RecYd 16.5 · TD 53%
-RB,9,Zach Charbonnet,SEA,DAL,14.82,20,0.741,starter,RB RB,1,2026-12-08 01:15,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),17.64,good,Ru 79.5 · Rec 1.5 · RecYd 12.5 · TD 61%
+RB,8,Chuba Hubbard,CAR,MIN,15.34,36,0.426,starter,RB RB,1,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
+RB,9,Zach Charbonnet,SEA,DAL,14.82,20,0.741,starter,RB RB,1,2026-12-08 01:15,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),17.63,good,Ru 79.5 · Rec 1.5 · RecYd 12.5 · TD 61%
 RB,10,Tony Pollard,TEN,WAS,14.32,30,0.477,starter,RB RB,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 RB,11,Blake Corum,LAR,KC,13.53,28,0.483,starter,RB RB,1,2026-12-04 01:15,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 RB,12,D'Andre Swift,CHI,JAX,13.41,34,0.394,starter,RB RB,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 RB,13,Javonte Williams,DAL,SEA,13.32,37,0.36,starter,RB RB,1,2026-12-08 01:15,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),13.48,good,Ru 57.5 · Rec 2.5 · RecYd 10.5 · TD 54%
-RB,14,Rhamondre Stevenson,NE,BUF,13.18,29,0.454,starter,RB RB,1,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),13.92,good,Ru 53.5 · Rec 3.5 · RecYd 21.5 · TD 51%
+RB,14,Rhamondre Stevenson,NE,BUF,13.18,29,0.454,starter,RB RB,1,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 RB,15,Omarion Hampton,LAC,TB,12.96,20,0.648,starter,RB RB,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 RB,16,Josh Jacobs,GB,NO,12.74,25,0.51,starter,RB RB,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-RB,17,Jaylen Warren,PIT,HOU,12.18,26,0.468,starter,RB RB,1,2026-12-07 01:20,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),13.38,good,Ru 61 · Rec 2.5 · RecYd 16 · TD 38%
+RB,17,Jaylen Warren,PIT,HOU,12.18,26,0.468,starter,RB RB,1,2026-12-07 01:20,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),13.37,good,Ru 61 · Rec 2.5 · RecYd 16 · TD 38%
 RB,18,Chris Rodriguez Jr.,JAX,CHI,11.46,20,0.573,starter,RB RB,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 RB,19,Chase Brown,CIN,CLE,11.43,24,0.476,starter,RB RB,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 RB,20,Kyren Williams,LAR,KC,11.42,32,0.357,rotation,RB RB,2,2026-12-04 01:15,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
@@ -49,37 +51,37 @@ RB,21,Tyler Allgeier,ARI,PHI,11.32,16,0.708,starter,RB RB,1,2026-12-06 21:05,Sle
 RB,22,Saquon Barkley,PHI,ARI,11.02,22,0.501,starter,RB RB,1,2026-12-06 21:05,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 RB,23,Jacory Croskey-Merritt,WAS,TEN,10.55,19,0.555,starter,RB RB,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 RB,24,Quinshon Judkins,CLE,CIN,10.29,18,0.572,starter,RB RB,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-RB,25,Aaron Jones Sr.,MIN,CAR,10.16,22,0.462,starter,RB RB,1,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),9.16,good,Ru 40.5 · Rec 1.5 · RecYd 7.5 · TD 42%
-RB,26,Jordan Mason,MIN,CAR,10.16,17,0.598,rotation,RB RB,2,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),9.34,good,Ru 54.5 · Rec 0.5 · RecYd 2.5 · TD 37%
+RB,25,Aaron Jones Sr.,MIN,CAR,10.16,22,0.462,starter,RB RB,1,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
+RB,26,Jordan Mason,MIN,CAR,10.16,17,0.598,rotation,RB RB,2,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 RB,27,Travis Etienne Jr.,NO,GB,10.09,18,0.561,starter,RB RB,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 RB,28,Ollie Gordon II,MIA,DEN,9.85,21,0.469,starter,RB RB,1,2026-12-06 21:05,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 RB,29,Devin Singletary,NYG,SF,9.23,13,0.71,starter,RB RB,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-RB,30,David Montgomery,HOU,PIT,7.97,18,0.443,starter,RB RB,1,2026-12-07 01:20,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),10.47,good,Ru 40.5 · Rec 1.5 · RecYd 9 · TD 36%
+RB,30,David Montgomery,HOU,PIT,7.97,18,0.443,starter,RB RB,1,2026-12-07 01:20,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),10.5,good,Ru 40.5 · Rec 1.5 · RecYd 9 · TD 36%
 RB,31,RJ Harvey,DEN,MIA,7.78,21,0.37,rotation,RB RB,2,2026-12-06 21:05,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 RB,32,Samaje Perine,CIN,CLE,7.63,13,0.587,rotation,RB RB,2,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 RB,33,Emmett Johnson,KC,LAR,7.59,30,0.253,rotation,RB RB,2,2026-12-04 01:15,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 RB,34,Kyle Monangai,CHI,JAX,7.56,19,0.398,rotation,RB RB,2,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-RB,35,Rico Dowdle,PIT,HOU,7.45,16,0.466,rotation,RB RB,2,2026-12-07 01:20,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),8.52,good,Ru 37 · Rec 1.5 · RecYd 8.5 · TD 30%
+RB,35,Rico Dowdle,PIT,HOU,7.45,16,0.466,rotation,RB RB,2,2026-12-07 01:20,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),8.51,good,Ru 37 · Rec 1.5 · RecYd 8.5 · TD 30%
 RB,36,Dylan Sampson,CLE,CIN,7.19,12,0.599,rotation,RB RB,2,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 RB,37,Ameer Abdullah,JAX,CHI,7.12,10,0.712,rotation,RB RB,2,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 RB,38,Emanuel Wilson,SEA,DAL,6.91,13,0.532,rotation,RB RB,2,2026-12-08 01:15,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),5.02,good,Ru 19.5 · Rec 0.5 · RecYd 0.5 · TD 29%
-RB,39,Woody Marks,HOU,PIT,6.58,16,0.411,rotation,RB RB,2,2026-12-07 01:20,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),8.79,good,Ru 25.5 · Rec 2 · RecYd 11 · TD 27%
+RB,39,Woody Marks,HOU,PIT,6.58,16,0.411,rotation,RB RB,2,2026-12-07 01:20,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),8.73,good,Ru 25.5 · Rec 2 · RecYd 11 · TD 27%
 RB,40,Austin Ekeler,WAS,TEN,6.24,12,0.52,rotation,RB RB,2,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 RB,41,Kaelon Black,SF,NYG,5.96,12,0.497,rotation,RB RB,2,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 RB,42,Keaton Mitchell,LAC,TB,5.47,10,0.547,rotation,RB RB,2,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 RB,43,Will Shipley,PHI,ARI,5.27,14,0.376,rotation,RB RB,2,2026-12-06 21:05,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 RB,44,Sean Tucker,TB,LAC,4.96,10,0.496,rotation,RB RB,2,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-RB,45,Ty Johnson,BUF,NE,4.94,12,0.412,rotation,RB RB,2,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,partial,Rec 2.5 · RecYd 18.5 · TD 16%
+RB,45,Ty Johnson,BUF,NE,4.94,12,0.412,rotation,RB RB,2,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 RB,46,Rachaad White,WAS,TEN,4.49,14,0.321,backup,RB RB,3,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 RB,47,Audric Estime,NO,GB,4.47,11,0.406,backup,RB RB,3,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-RB,48,Corey Kiner,NE,BUF,4.4,11,0.4,rotation,RB RB,2,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,partial,Ru 14.5 · TD 17%
+RB,48,Corey Kiner,NE,BUF,4.4,11,0.4,rotation,RB RB,2,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 RB,49,Sione Vaki,DET,ATL,4.16,10,0.416,rotation,RB RB,2,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-RB,50,Jonathon Brooks,CAR,MIN,4.04,13,0.311,rotation,RB RB,2,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,partial,Ru 6.5 · TD 12%
+RB,50,Jonathon Brooks,CAR,MIN,4.04,13,0.311,rotation,RB RB,2,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 WR,1,Jaxon Smith-Njigba,SEA,DAL,22.36,44,0.508,starter,WR LWR,1,2026-12-08 01:15,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),21.4,good,Rec 7.5 · RecYd 113 · TD 57%
 WR,2,Amon-Ra St. Brown,DET,ATL,15.98,38,0.421,starter,WR SWR,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 WR,3,Ja'Marr Chase,CIN,CLE,15.35,41,0.374,starter,WR LWR,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 WR,4,CeeDee Lamb,DAL,SEA,15.26,39,0.391,starter,WR LWR,1,2026-12-08 01:15,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),16.35,good,Rec 7.5 · RecYd 83.5 · TD 43%
-WR,5,Justin Jefferson,MIN,CAR,14.22,28,0.508,starter,WR LWR,1,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),16.36,good,Rec 6.5 · RecYd 82.5 · TD 49%
+WR,5,Justin Jefferson,MIN,CAR,14.22,28,0.508,starter,WR LWR,1,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 WR,6,Matthew Golden,GB,NO,14.16,28,0.506,starter,WR RWR,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 WR,7,DeVonta Smith,PHI,ARI,13.66,29,0.471,starter,WR LWR,1,2026-12-06 21:05,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 WR,8,Drake London,ATL,DET,13.25,29,0.457,starter,WR LWR,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
@@ -88,39 +90,39 @@ WR,10,Mike Evans,SF,NYG,13.07,26,0.503,starter,WR LWR,1,2026-12-06 18:00,Sleeper
 WR,11,Chris Olave,NO,GB,11.91,30,0.397,starter,WR LWR,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 WR,12,Malik Nabers,NYG,SF,11.85,27,0.439,starter,WR LWR,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 WR,13,George Pickens,DAL,SEA,11.54,31,0.372,starter,WR RWR,2,2026-12-08 01:15,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),12.46,good,Rec 5.5 · RecYd 62.5 · TD 37%
-WR,14,Nico Collins,HOU,PIT,11.34,32,0.354,starter,WR LWR,1,2026-12-07 01:20,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),11.22,good,Rec 4.5 · RecYd 58 · TD 31%
+WR,14,Nico Collins,HOU,PIT,11.34,32,0.354,starter,WR LWR,1,2026-12-07 01:20,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),11.21,good,Rec 4.5 · RecYd 58 · TD 31%
 WR,15,Luther Burden III,CHI,JAX,11.11,25,0.444,starter,WR RWR,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 WR,16,Jameson Williams,DET,ATL,11.04,27,0.409,starter,WR RWR,2,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-WR,17,DJ Moore,BUF,NE,10.98,24,0.458,starter,WR LWR,1,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),10.28,good,Rec 3.5 · RecYd 57.5 · TD 30%
+WR,17,DJ Moore,BUF,NE,10.98,24,0.458,starter,WR LWR,1,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 WR,18,Stefon Diggs,WAS,TEN,10.87,26,0.418,starter,WR SWR,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 WR,19,Carnell Tate,TEN,WAS,10.55,23,0.459,starter,WR RWR,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-WR,20,Tetairoa McMillan,CAR,MIN,10.3,27,0.381,starter,WR LWR,1,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),10.56,good,Rec 4.5 · RecYd 59.5 · TD 26%
+WR,20,Tetairoa McMillan,CAR,MIN,10.3,27,0.381,starter,WR LWR,1,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 WR,21,Rome Odunze,CHI,JAX,9.91,23,0.431,starter,WR LWR,2,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 WR,22,Ladd McConkey,LAC,TB,9.84,20,0.492,starter,WR SWR,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 WR,23,Jakobi Meyers,JAX,CHI,9.83,17,0.578,starter,WR RWR,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 WR,24,Rashee Rice,KC,LAR,9.45,21,0.45,starter,WR SWR,1,2026-12-04 01:15,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 WR,25,Emeka Egbuka,TB,LAC,8.95,21,0.426,starter,WR LWR,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-WR,26,Jalen Coker,CAR,MIN,8.79,16,0.549,starter,WR SWR,2,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),8.68,good,Rec 3.5 · RecYd 49.5 · TD 22%
+WR,26,Jalen Coker,CAR,MIN,8.79,16,0.549,starter,WR SWR,2,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 WR,27,Jaylen Waddle,DEN,MIA,8.64,18,0.48,starter,WR RWR,1,2026-12-06 21:05,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-WR,28,Khalil Shakir,BUF,NE,8.57,17,0.504,starter,WR SWR,2,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),7.85,good,Rec 3.5 · RecYd 39.5 · TD 26%
+WR,28,Khalil Shakir,BUF,NE,8.57,17,0.504,starter,WR SWR,2,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 WR,29,Josh Cameron,JAX,CHI,8.41,12,0.701,starter,WR SWR,2,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-WR,30,Jordan Addison,MIN,CAR,7.94,15,0.529,starter,WR RWR,2,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),8.83,good,Rec 3.5 · RecYd 45.5 · TD 31%
+WR,30,Jordan Addison,MIN,CAR,7.94,15,0.529,starter,WR RWR,2,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 WR,31,KC Concepcion Jr.,CLE,CIN,7.82,19,0.412,starter,WR SWR,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 WR,32,Denzel Boston,CLE,CIN,7.58,18,0.421,starter,WR LWR,2,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 WR,33,Konata Mumpfield,LAR,KC,7.55,15,0.503,starter,WR SWR,1,2026-12-04 01:15,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-WR,34,DK Metcalf,PIT,HOU,7.52,18,0.418,starter,WR LWR,1,2026-12-07 01:20,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),7.33,good,Rec 2.5 · RecYd 31 · TD 24%
+WR,34,DK Metcalf,PIT,HOU,7.52,18,0.418,starter,WR LWR,1,2026-12-07 01:20,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),7.32,good,Rec 2.5 · RecYd 31 · TD 24%
 WR,35,Keenan Allen,SF,NYG,7.32,15,0.488,starter,WR RWR,2,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 WR,36,Malachi Fields,NYG,SF,7.3,16,0.456,starter,WR RWR,2,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 WR,37,Jordyn Tyson,NO,GB,7.24,14,0.517,starter,WR RWR,2,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 WR,38,Caleb Douglas,MIA,DEN,7.08,15,0.472,starter,WR RWR,1,2026-12-06 21:05,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-WR,39,Cooper Kupp,SEA,DAL,7.03,16,0.439,starter,WR SWR,2,2026-12-08 01:15,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),8.63,good,Rec 2.5 · RecYd 25 · TD 30%
+WR,39,Cooper Kupp,SEA,DAL,7.03,16,0.439,starter,WR SWR,2,2026-12-08 01:15,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),8.62,good,Rec 2.5 · RecYd 25 · TD 30%
 WR,40,Josh Downs,KC,LAR,6.83,17,0.402,starter,WR LWR,2,2026-12-04 01:15,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-WR,41,Mack Hollins,NE,BUF,6.76,16,0.422,rotation,WR RWR,3,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),5.43,good,Rec 2.5 · RecYd 25.5 · TD 19%
-WR,42,Tank Dell,HOU,PIT,6.72,14,0.48,starter,WR RWR,2,2026-12-07 01:20,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),6.83,good,Rec 2.5 · RecYd 30 · TD 22%
+WR,41,Mack Hollins,NE,BUF,6.76,16,0.422,rotation,WR RWR,3,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
+WR,42,Tank Dell,HOU,PIT,6.72,14,0.48,starter,WR RWR,2,2026-12-07 01:20,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),6.82,good,Rec 2.5 · RecYd 30 · TD 22%
 WR,43,Devaughn Vele,NO,GB,6.71,17,0.395,starter,WR SWR,3,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 WR,44,Tre' Harris,LAC,TB,6.71,13,0.516,starter,WR RWR,2,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 WR,45,Elic Ayomanor,TEN,WAS,6.54,11,0.595,starter,WR LWR,2,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-WR,46,Romeo Doubs,NE,BUF,6.48,18,0.36,starter,WR RWR,1,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),3.81,good,Rec 1.5 · RecYd 18.5 · TD 13%
+WR,46,Romeo Doubs,NE,BUF,6.48,18,0.36,starter,WR RWR,1,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 WR,47,Treylon Burks,WAS,TEN,6.46,11,0.587,starter,WR RWR,2,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 WR,48,Pat Bryant,DEN,MIA,6.44,15,0.429,starter,WR SWR,2,2026-12-06 21:05,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 WR,49,Makai Lemon,PHI,ARI,6.37,16,0.398,starter,WR SWR,2,2026-12-06 21:05,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
@@ -130,40 +132,40 @@ TE,2,George Kittle,SF,NYG,12.0,24,0.5,starter,TE TE,1,2026-12-06 18:00,Sleeper +
 TE,3,Isaiah Likely,NYG,SF,9.76,21,0.465,starter,TE TE,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 TE,4,Sam LaPorta,DET,ATL,9.45,19,0.497,starter,TE TE,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 TE,5,Travis Kelce,KC,LAR,9.33,19,0.491,starter,TE TE,1,2026-12-04 01:15,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-TE,6,T.J. Hockenson,MIN,CAR,9.27,18,0.515,starter,TE TE,1,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),9.8,good,Rec 4.5 · RecYd 47.5 · TD 33%
+TE,6,T.J. Hockenson,MIN,CAR,9.27,18,0.515,starter,TE TE,1,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 TE,7,Tucker Kraft,GB,NO,8.75,14,0.625,starter,TE TE,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 TE,8,Harold Fannin Jr.,CLE,CIN,8.43,20,0.422,starter,TE TE,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-TE,9,Dalton Kincaid,BUF,NE,7.48,16,0.468,starter,TE TE,1,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),7.31,good,Rec 3.5 · RecYd 36.5 · TD 25%
+TE,9,Dalton Kincaid,BUF,NE,7.48,16,0.468,starter,TE TE,1,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 TE,10,Chig Okonkwo,WAS,TEN,7.44,15,0.496,starter,TE TE,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 TE,11,Kyle Pitts Sr.,ATL,DET,7.31,14,0.522,starter,TE TE,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 TE,12,AJ Barner,SEA,DAL,7.26,12,0.605,starter,TE TE,1,2026-12-08 01:15,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),7.4,good,Rec 2.5 · RecYd 25 · TD 31%
 TE,13,Mike Gesicki,CIN,CLE,6.46,13,0.497,starter,TE TE,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-TE,14,Hunter Henry,NE,BUF,5.98,15,0.399,starter,TE TE,1,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),5.73,good,Rec 2.5 · RecYd 27.5 · TD 20%
-TE,15,Darren Waller,CAR,MIN,5.76,13,0.443,starter,TE TE,1,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),4.65,good,Rec 2.5 · RecYd 22.5 · TD 16%
+TE,14,Hunter Henry,NE,BUF,5.98,15,0.399,starter,TE TE,1,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
+TE,15,Darren Waller,CAR,MIN,5.76,13,0.443,starter,TE TE,1,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 TE,16,Juwan Johnson,NO,GB,5.7,12,0.475,starter,TE TE,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 TE,17,Cade Otton,TB,LAC,5.67,10,0.567,starter,TE TE,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 TE,18,Pat Freiermuth,PIT,HOU,5.44,13,0.418,starter,TE TE,1,2026-12-07 01:20,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),5.04,good,Rec 1.5 · RecYd 15 · TD 22%
-TE,19,Dalton Schultz,HOU,PIT,5.4,13,0.415,starter,TE TE,1,2026-12-07 01:20,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),6.27,good,Rec 2.5 · RecYd 24 · TD 20%
+TE,19,Dalton Schultz,HOU,PIT,5.4,13,0.415,starter,TE TE,1,2026-12-07 01:20,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),6.26,good,Rec 2.5 · RecYd 24 · TD 20%
 TE,20,Tyler Higbee,LAR,KC,5.21,11,0.474,starter,TE TE,1,2026-12-04 01:15,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 TE,21,Nate Boerkircher,JAX,CHI,5.2,10,0.52,starter,TE TE,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 TE,22,Greg Dulcich,MIA,DEN,4.86,11,0.442,starter,TE TE,1,2026-12-06 21:05,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 TE,23,Evan Engram,DEN,MIA,4.82,11,0.438,starter,TE TE,1,2026-12-06 21:05,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 TE,24,Sam Roush,CHI,JAX,4.76,11,0.433,starter,TE TE,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-TE,25,Eli Raridon,NE,BUF,4.61,10,0.461,rotation,TE TE,2,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),4.15,good,Rec 2.5 · RecYd 19.5 · TD 14%
+TE,25,Eli Raridon,NE,BUF,4.61,10,0.461,rotation,TE TE,2,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 TE,26,Colby Parkinson,LAR,KC,4.6,10,0.46,rotation,TE TE,2,2026-12-04 01:15,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 TE,27,Gunnar Helm,TEN,WAS,4.58,10,0.458,starter,TE TE,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-TE,28,Darnell Washington,PIT,HOU,4.37,11,0.397,rotation,TE TE,2,2026-12-07 01:20,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),4.99,good,Rec 1.5 · RecYd 12 · TD 20%
+TE,28,Darnell Washington,PIT,HOU,4.37,11,0.397,rotation,TE TE,2,2026-12-07 01:20,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),4.99,good,Rec 1.5 · RecYd 12 · TD 19%
 TE,29,Elijah Higgins,ARI,PHI,3.89,10,0.389,rotation,TE TE,2,2026-12-06 21:05,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 TE,30,Oronde Gadsden,LAC,TB,3.55,10,0.355,starter,TE TE,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-TE,31,Tommy Tremble,CAR,MIN,3.54,10,0.354,rotation,TE TE,2,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),3.92,good,Rec 1.5 · RecYd 16.5 · TD 15%
+TE,31,Tommy Tremble,CAR,MIN,3.54,10,0.354,rotation,TE TE,2,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 TE,32,David Njoku,LAC,TB,3.41,10,0.341,rotation,TE TE,2,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 TE,33,Zach Ertz,PHI,ARI,3.37,10,0.337,rotation,TE TE,2,2026-12-06 21:05,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 TE,34,Noah Fant,NO,GB,3.14,10,0.314,rotation,TE TE,2,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 TE,35,Charlie Kolar,LAC,TB,3.1,10,0.31,backup,TE TE,3,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 TE,36,Brevyn Spann-Ford,DAL,SEA,2.91,10,0.291,starter,TE TE,1,2026-12-08 01:15,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),4.88,good,Rec 1.5 · RecYd 13.5 · TD 21%
-TE,37,Dawson Knox,BUF,NE,2.81,10,0.281,rotation,TE TE,2,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),2.91,good,Rec 1.5 · RecYd 10.5 · TD 16%
+TE,37,Dawson Knox,BUF,NE,2.81,10,0.281,rotation,TE TE,2,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 TE,38,Noah Gray,KC,LAR,2.77,10,0.277,rotation,TE TE,2,2026-12-04 01:15,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-TE,39,Mitchell Evans,CAR,MIN,2.75,10,0.275,backup,TE TE,3,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),2.74,good,Rec 1.5 · RecYd 10.5 · TD 12%
+TE,39,Mitchell Evans,CAR,MIN,2.75,10,0.275,backup,TE TE,3,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 TE,40,Jack Endries,CIN,CLE,2.7,10,0.27,backup,TE TE,3,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 TE,41,Drew Sample,CIN,CLE,2.67,10,0.267,rotation,TE TE,2,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 TE,42,Stephen Carlson,CHI,JAX,2.41,11,0.219,rotation,TE TE,2,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
