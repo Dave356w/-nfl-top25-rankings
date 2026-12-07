@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "snapshot_id": "2026-12-07T02:51:53Z",
-  "generated_utc": "2026-12-07T02:51:53.434603+00:00",
+  "snapshot_id": "2026-12-07T04:42:43Z",
+  "generated_utc": "2026-12-07T04:42:43.820620+00:00",
   "season": 2026,
   "week": 13,
   "disclaimer": "Experimental model research. No demonstrated edge: the box-score composite predicts winners less accurately than the point spread, and its record against the spread is within coin-flip noise of the 52.4% needed to break even. Not betting advice.",
@@ -764,8 +764,8 @@
       "snapshot_id": "2026-12-06T22:54:00Z",
       "locked": true,
       "model_side_sign": -1,
-      "result": null,
-      "home_margin": null
+      "result": "L",
+      "home_margin": 3.0
     },
     {
       "game_id": "2026_13_DAL_SEA",
@@ -779,39 +779,39 @@
       "model_wp": 0.5916,
       "model_wp_no_home": 0.5563,
       "homefield_wp": 0.534126,
-      "market_wp": 0.7143,
+      "market_wp": 0.7004,
       "ready": true,
       "raw_margin": 1.75,
       "band": "under 3",
-      "line": 7.0,
+      "line": 6.5,
       "total_line": 51.5,
       "line_source": "nflverse schedules (spread_line)",
-      "line_captured_utc": "2026-12-07T02:51:53.434603+00:00",
+      "line_captured_utc": "2026-12-07T04:42:43.820620+00:00",
       "mapped_margin": 3.0,
       "model_side": "DAL",
-      "edge": -4.0,
+      "edge": -3.5,
       "composite_generated_utc": "2026-12-06T22:27:21.742079+00:00",
-      "snapshot_id": "2026-12-07T02:51:53Z",
+      "snapshot_id": "2026-12-07T04:42:43Z",
       "locked": false,
       "model_side_sign": -1
     }
   ],
   "forward_record": {
     "wins": 7,
-    "losses": 16,
+    "losses": 17,
     "pushes": 0,
-    "cover_rate": 0.30434782608695654,
-    "cover_rate_ci95": 0.18804999606261671,
-    "roi_at_minus_110": -0.4189723320158103
+    "cover_rate": 0.2916666666666667,
+    "cover_rate_ci95": 0.18184974210513388,
+    "roi_at_minus_110": -0.4431818181818182
   },
   "headline": {
     "wins": 518,
-    "losses": 462,
+    "losses": 463,
     "pushes": 26,
-    "cover_rate": 0.5285714285714286,
-    "cover_rate_ci95": 0.031253799768988094,
-    "roi_at_minus_110": 0.008855955178022798,
-    "live_games": 23,
+    "cover_rate": 0.528032619775739,
+    "cover_rate_ci95": 0.031239777761863825,
+    "roi_at_minus_110": 0.007854112124221385,
+    "live_games": 24,
     "replay_games": 983,
     "first_season": 2023,
     "last_season": 2026
@@ -822,11 +822,11 @@
       "source": "forward",
       "record": {
         "wins": 3,
-        "losses": 9,
+        "losses": 10,
         "pushes": 0,
-        "cover_rate": 0.25,
-        "cover_rate_ci95": 0.245,
-        "roi_at_minus_110": -0.5227272727272728
+        "cover_rate": 0.23076923076923078,
+        "cover_rate_ci95": 0.22903490301738305,
+        "roi_at_minus_110": -0.5594405594405595
       },
       "games": [
         {
@@ -912,9 +912,9 @@
           "line": -2.5,
           "mapped_margin": -3.0,
           "model_side": "HOU",
-          "home_score": null,
-          "away_score": null,
-          "result": null,
+          "home_score": 13,
+          "away_score": 10,
+          "result": "L",
           "model_wp": 0.4609,
           "model_wp_no_home": 0.4252,
           "source": "forward"
@@ -3882,11 +3882,11 @@
   ],
   "season_record": {
     "wins": 92,
-    "losses": 92,
+    "losses": 93,
     "pushes": 7,
-    "cover_rate": 0.5,
-    "cover_rate_ci95": 0.07224655851589959,
-    "roi_at_minus_110": -0.04378867206092335
+    "cover_rate": 0.4972972972972973,
+    "cover_rate_ci95": 0.07204998034927969,
+    "roi_at_minus_110": -0.04876893939393937
   },
   "backtest": {
     "projection_map": {
