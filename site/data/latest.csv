@@ -37,7 +37,7 @@ RB,7,Jonah Coleman,DEN,MIA,15.84,30,0.528,starter,RB RB,1,2026-12-06 21:05,Sleep
 RB,8,Chuba Hubbard,CAR,MIN,15.34,36,0.426,starter,RB RB,1,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 RB,9,Zach Charbonnet,SEA,DAL,14.82,20,0.741,starter,RB RB,1,2026-12-08 01:15,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),17.62,good,Ru 79.5 · Rec 1.5 · RecYd 12.5 · TD 61%
 RB,10,Tony Pollard,TEN,WAS,14.32,30,0.477,starter,RB RB,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-RB,11,Javonte Williams,DAL,SEA,13.53,37,0.366,starter,RB RB,1,2026-12-08 01:15,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),13.59,good,Ru 57.5 · Rec 2.5 · RecYd 10.5 · TD 55%
+RB,11,Javonte Williams,DAL,SEA,13.53,37,0.366,starter,RB RB,1,2026-12-08 01:15,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),13.6,good,Ru 57.5 · Rec 2.5 · RecYd 10.5 · TD 55%
 RB,12,Blake Corum,LAR,KC,13.53,28,0.483,starter,RB RB,1,2026-12-04 01:15,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 RB,13,D'Andre Swift,CHI,JAX,13.41,34,0.394,starter,RB RB,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 RB,14,Rhamondre Stevenson,NE,BUF,13.18,29,0.454,starter,RB RB,1,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
@@ -77,7 +77,7 @@ RB,47,Audric Estime,NO,GB,4.47,11,0.406,backup,RB RB,3,2026-12-06 18:00,Sleeper 
 RB,48,Corey Kiner,NE,BUF,4.4,11,0.4,rotation,RB RB,2,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 RB,49,Sione Vaki,DET,ATL,4.16,10,0.416,rotation,RB RB,2,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 RB,50,Jonathon Brooks,CAR,MIN,4.04,13,0.311,rotation,RB RB,2,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-WR,1,Jaxon Smith-Njigba,SEA,DAL,22.3,44,0.507,starter,WR LWR,1,2026-12-08 01:15,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),21.54,good,Rec 7.5 · RecYd 113 · TD 58%
+WR,1,Jaxon Smith-Njigba,SEA,DAL,22.3,44,0.507,starter,WR LWR,1,2026-12-08 01:15,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),21.59,good,Rec 7.5 · RecYd 113 · TD 58%
 WR,2,Amon-Ra St. Brown,DET,ATL,15.98,38,0.421,starter,WR SWR,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 WR,3,Ja'Marr Chase,CIN,CLE,15.35,41,0.374,starter,WR LWR,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 WR,4,CeeDee Lamb,DAL,SEA,15.25,39,0.391,starter,WR LWR,1,2026-12-08 01:15,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),16.36,good,Rec 7.5 · RecYd 83.5 · TD 43%
@@ -89,7 +89,7 @@ WR,9,Christian Watson,GB,NO,13.1,31,0.423,starter,WR LWR,2,2026-12-06 18:00,Slee
 WR,10,Mike Evans,SF,NYG,13.07,26,0.503,starter,WR LWR,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 WR,11,Chris Olave,NO,GB,11.91,30,0.397,starter,WR LWR,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 WR,12,Malik Nabers,NYG,SF,11.85,27,0.439,starter,WR LWR,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-WR,13,George Pickens,DAL,SEA,11.72,31,0.378,starter,WR RWR,2,2026-12-08 01:15,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),12.48,good,Rec 5.5 · RecYd 62.5 · TD 37%
+WR,13,George Pickens,DAL,SEA,11.72,31,0.378,starter,WR RWR,2,2026-12-08 01:15,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),12.45,good,Rec 5.5 · RecYd 62.5 · TD 37%
 WR,14,Nico Collins,HOU,PIT,11.34,32,0.354,starter,WR LWR,1,2026-12-07 01:20,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 WR,15,Luther Burden III,CHI,JAX,11.11,25,0.444,starter,WR RWR,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 WR,16,Jameson Williams,DET,ATL,11.04,27,0.409,starter,WR RWR,2,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
@@ -138,7 +138,7 @@ TE,8,Harold Fannin Jr.,CLE,CIN,8.43,20,0.422,starter,TE TE,1,2026-12-06 18:00,Sl
 TE,9,Dalton Kincaid,BUF,NE,7.48,16,0.468,starter,TE TE,1,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 TE,10,Chig Okonkwo,WAS,TEN,7.44,15,0.496,starter,TE TE,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 TE,11,Kyle Pitts Sr.,ATL,DET,7.31,14,0.522,starter,TE TE,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-TE,12,AJ Barner,SEA,DAL,7.25,12,0.604,starter,TE TE,1,2026-12-08 01:15,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),7.46,good,Rec 2.5 · RecYd 25 · TD 31%
+TE,12,AJ Barner,SEA,DAL,7.25,12,0.604,starter,TE TE,1,2026-12-08 01:15,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),7.41,good,Rec 2.5 · RecYd 25 · TD 31%
 TE,13,Mike Gesicki,CIN,CLE,6.46,13,0.497,starter,TE TE,1,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 TE,14,Hunter Henry,NE,BUF,5.98,15,0.399,starter,TE TE,1,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 TE,15,Darren Waller,CAR,MIN,5.76,13,0.443,starter,TE TE,1,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
@@ -162,7 +162,7 @@ TE,32,David Njoku,LAC,TB,3.41,10,0.341,rotation,TE TE,2,2026-12-06 18:00,Sleeper
 TE,33,Zach Ertz,PHI,ARI,3.37,10,0.337,rotation,TE TE,2,2026-12-06 21:05,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 TE,34,Noah Fant,NO,GB,3.14,10,0.314,rotation,TE TE,2,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 TE,35,Charlie Kolar,LAC,TB,3.1,10,0.31,backup,TE TE,3,2026-12-06 18:00,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
-TE,36,Brevyn Spann-Ford,DAL,SEA,2.91,10,0.291,starter,TE TE,1,2026-12-08 01:15,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),4.83,good,Rec 1.5 · RecYd 13 · TD 21%
+TE,36,Brevyn Spann-Ford,DAL,SEA,2.91,10,0.291,starter,TE TE,1,2026-12-08 01:15,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),4.82,good,Rec 1.5 · RecYd 13 · TD 21%
 TE,37,Dawson Knox,BUF,NE,2.81,10,0.281,rotation,TE TE,2,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 TE,38,Noah Gray,KC,LAR,2.77,10,0.277,rotation,TE TE,2,2026-12-04 01:15,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,
 TE,39,Mitchell Evans,CAR,MIN,2.75,10,0.275,backup,TE TE,3,2026-12-06 21:25,Sleeper + ESPN + CBS half-PPR mean (2026 week 13),,,

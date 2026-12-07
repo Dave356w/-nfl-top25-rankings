@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "status": "ok",
-  "generated_utc": "2026-12-07T01:50:07Z",
-  "snapshot_id": "2026-12-07T01:50:07Z",
+  "generated_utc": "2026-12-07T02:51:53Z",
+  "snapshot_id": "2026-12-07T02:51:53Z",
   "run_date": "2026-12-07",
   "season": 2026,
   "week": 13,
@@ -11,7 +11,7 @@
     "ESPN: matched 412 of 420 projected players; blend weight 0.50.",
     "  ESPN only: 4 -- Mack Hollins (NE) S=nan E=6.12, Jameis Winston (NYG) S=nan E=1.51, Ryan Izzo () S=nan E=1.4, Ke'Shawn Williams (ARI) S=nan E=0.95",
     "  sources disagree: 9 -- Chicago Bears (CHI) S=6.9 E=3.51, Juwan Johnson (NO) S=6.36 E=3.77, Dyami Brown (WAS) S=2.09 E=6.2, Kevin Coleman Jr. (MIA) S=2.62 E=5.54, Tennessee Titans (TEN) S=5.38 E=2.76, Xavier Smith (LAR) S=5.33 E=2.44, Jordan Watkins (SF) S=2.23 E=5.16, Kyle Williams (NE) S=5.06 E=2.31, Roman Wilson (PIT) S=1.22 E=5.06",
-    "Three-source mean: 420 projected players (343 on all three, 61 on two, 16 on one). CBS review: 9 flagged player(s), 9 found on CBS; CBS scaled to Sleeper DEF x0.64, K x1.00, QB x0.90, RB x1.04, TE x1.00, WR x0.97.",
+    "Three-source mean: 420 projected players (344 on all three, 60 on two, 16 on one). CBS review: 9 flagged player(s), 9 found on CBS; CBS scaled to Sleeper DEF x0.64, K x1.00, QB x0.90, RB x1.04, TE x1.00, WR x0.97.",
     "  Juwan Johnson (NO TE): S=6.36 E=3.77 C=6.98 -> 5.7 [CBS sides with Sleeper]",
     "  Chicago Bears (CHI DEF): S=6.9 E=3.51 C=5.7 -> 5.37 [CBS sides with Sleeper]",
     "  Tennessee Titans (TEN DEF): S=5.38 E=2.76 C=4.42 -> 4.19 [CBS sides with Sleeper]",
@@ -21,7 +21,7 @@
     "  Xavier Smith (LAR WR): S=5.33 E=2.44 C=2.96 -> 3.58 [CBS sides with ESPN]",
     "  Kevin Coleman Jr. (MIA WR): S=2.62 E=5.54 C=2.47 -> 3.54 [CBS sides with Sleeper]",
     "  Kyle Williams (NE WR): S=5.06 E=2.31 C=2.23 -> 3.2 [CBS sides with ESPN]",
-    "Market (display only): 25 player(s) priced; bovada: 52 player-market records; underdog: 83 player-market records"
+    "Market (display only): 25 player(s) priced; bovada: 53 player-market records; underdog: 84 player-market records"
   ],
   "objective": "FP",
   "auto_exclude_out": true,
@@ -266,7 +266,7 @@
       "sleeper_mean": 6.68,
       "espn_mean": 7.98,
       "cbs_mean": 7.08,
-      "market_mean": 7.46,
+      "market_mean": 7.41,
       "market_quality": "good",
       "market_props": "Rec 2.5 \u00b7 RecYd 25 \u00b7 TD 31%",
       "injury": null,
@@ -596,12 +596,12 @@
     "week": 13
   },
   "log": [
-    "Yahoo slate: 14 game(s), 560 priced player(s); publishing rankings, lineup and Showdown (snapshot 2026-12-07T01:50:07Z)",
+    "Yahoo slate: 14 game(s), 560 priced player(s); publishing rankings, lineup and Showdown (snapshot 2026-12-07T02:51:53Z)",
     "  Sleeper: 2026 regular week 13 projections; player dump fetched 2026-12-07T01:50:07.934004+00:00.",
     "  ESPN: matched 412 of 420 projected players; blend weight 0.50.",
     "    ESPN only: 4 -- Mack Hollins (NE) S=nan E=6.12, Jameis Winston (NYG) S=nan E=1.51, Ryan Izzo () S=nan E=1.4, Ke'Shawn Williams (ARI) S=nan E=0.95",
     "    sources disagree: 9 -- Chicago Bears (CHI) S=6.9 E=3.51, Juwan Johnson (NO) S=6.36 E=3.77, Dyami Brown (WAS) S=2.09 E=6.2, Kevin Coleman Jr. (MIA) S=2.62 E=5.54, Tennessee Titans (TEN) S=5.38 E=2.76, Xavier Smith (LAR) S=5.33 E=2.44, Jordan Watkins (SF) S=2.23 E=5.16, Kyle Williams (NE) S=5.06 E=2.31, Roman Wilson (PIT) S=1.22 E=5.06",
-    "  Three-source mean: 420 projected players (343 on all three, 61 on two, 16 on one). CBS review: 9 flagged player(s), 9 found on CBS; CBS scaled to Sleeper DEF x0.64, K x1.00, QB x0.90, RB x1.04, TE x1.00, WR x0.97.",
+    "  Three-source mean: 420 projected players (344 on all three, 60 on two, 16 on one). CBS review: 9 flagged player(s), 9 found on CBS; CBS scaled to Sleeper DEF x0.64, K x1.00, QB x0.90, RB x1.04, TE x1.00, WR x0.97.",
     "    Juwan Johnson (NO TE): S=6.36 E=3.77 C=6.98 -> 5.7 [CBS sides with Sleeper]",
     "    Chicago Bears (CHI DEF): S=6.9 E=3.51 C=5.7 -> 5.37 [CBS sides with Sleeper]",
     "    Tennessee Titans (TEN DEF): S=5.38 E=2.76 C=4.42 -> 4.19 [CBS sides with Sleeper]",
@@ -838,12 +838,12 @@
     "Ranking run time: 0.0s",
     "Market (display only): 11 ranked player(s) priced by Bovada/Underdog props.",
     "Roster: 16 player(s) from /home/runner/work/-nfl-top25-rankings/-nfl-top25-rankings/lineup_roster.json.",
-    "Projection snapshot: 2026-12-07T01:50:07Z (shared with position rankings).",
+    "Projection snapshot: 2026-12-07T02:51:53Z (shared with position rankings).",
     "Season 2026 week 13; Sleeper players fetched 2026-12-07T01:50:07.934004+00:00.",
     "ESPN: matched 412 of 420 projected players; blend weight 0.50.",
     "  ESPN only: 4 -- Mack Hollins (NE) S=nan E=6.12, Jameis Winston (NYG) S=nan E=1.51, Ryan Izzo () S=nan E=1.4, Ke'Shawn Williams (ARI) S=nan E=0.95",
     "  sources disagree: 9 -- Chicago Bears (CHI) S=6.9 E=3.51, Juwan Johnson (NO) S=6.36 E=3.77, Dyami Brown (WAS) S=2.09 E=6.2, Kevin Coleman Jr. (MIA) S=2.62 E=5.54, Tennessee Titans (TEN) S=5.38 E=2.76, Xavier Smith (LAR) S=5.33 E=2.44, Jordan Watkins (SF) S=2.23 E=5.16, Kyle Williams (NE) S=5.06 E=2.31, Roman Wilson (PIT) S=1.22 E=5.06",
-    "Three-source mean: 420 projected players (343 on all three, 61 on two, 16 on one). CBS review: 9 flagged player(s), 9 found on CBS; CBS scaled to Sleeper DEF x0.64, K x1.00, QB x0.90, RB x1.04, TE x1.00, WR x0.97.",
+    "Three-source mean: 420 projected players (344 on all three, 60 on two, 16 on one). CBS review: 9 flagged player(s), 9 found on CBS; CBS scaled to Sleeper DEF x0.64, K x1.00, QB x0.90, RB x1.04, TE x1.00, WR x0.97.",
     "  Juwan Johnson (NO TE): S=6.36 E=3.77 C=6.98 -> 5.7 [CBS sides with Sleeper]",
     "  Chicago Bears (CHI DEF): S=6.9 E=3.51 C=5.7 -> 5.37 [CBS sides with Sleeper]",
     "  Tennessee Titans (TEN DEF): S=5.38 E=2.76 C=4.42 -> 4.19 [CBS sides with Sleeper]",
@@ -856,6 +856,6 @@
     "Benched before optimizing: Tee Higgins.",
     "Locked after kickoff: bijan robinson, cairo santos, cj stroud, denver broncos, emmett johnson, james cook, jameson williams, jaylen waddle, jaylen warren, keenan allen, malachi fields, mike gesicki, tee higgins.",
     "Add pool: 417 player(s) resolved for the page's roster editor.",
-    "Market (display only): 25 player(s) priced; bovada: 52 player-market records; underdog: 83 player-market records"
+    "Market (display only): 25 player(s) priced; bovada: 53 player-market records; underdog: 84 player-market records"
   ]
 }
