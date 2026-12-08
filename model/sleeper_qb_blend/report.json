@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_utc": "2026-12-07T04:43:05+00:00",
+ "built_utc": "2026-12-08T02:59:22+00:00",
  "season": 2026,
  "week": 13,
  "disclaimer": "Experimental model research. No demonstrated edge: against the closing line the blend covers about 50.6% (2023-2026), below the 52.4% needed to break even, and its win probabilities were worse than the market's in 2024 and 2025. Not betting advice.",
@@ -33,13 +33,13 @@
   ],
   "training_games": 1266,
   "margin": {
-   "const": 1.2295175054691418,
-   "sleeper": 0.6336225503018778,
-   "qb": 0.5816687368738467
+   "const": 1.2295175054691359,
+   "sleeper": 0.6336225503018871,
+   "qb": 0.5816687368738418
   },
   "calibration": {
-   "a": -0.07866418582420116,
-   "b_per_10_points": 1.4238451491207285
+   "a": -0.07866418582420104,
+   "b_per_10_points": 1.4238451491207271
   }
  },
  "backtest": {
@@ -348,7 +348,7 @@
   "break_even": 0.5238095238095238
  },
  "live": {
-  "games": 14,
+  "games": 15,
   "graded": 14,
   "ats_vs_captured_line": {
    "wins": 9,
@@ -375,8 +375,10 @@
    "market_brier": 0.2467
   },
   "since": "2026-11-30",
-  "pending": 1,
-  "frozen_this_run": []
+  "pending": 0,
+  "frozen_this_run": [
+   "2026_13_DAL_SEA"
+  ]
  },
  "board": [
   {
@@ -391,14 +393,14 @@
    "home_qb_name": "Sam Darnold",
    "away_qb_source": "sleeper_projection",
    "home_qb_source": "sleeper_projection",
-   "sleeper": 8.1701,
+   "sleeper": 8.0281,
    "qb": 3.643,
-   "blend_margin": 8.5254,
-   "p_home": 0.7568,
-   "line": 6.5,
-   "market_p_home": 0.7254,
-   "home_moneyline": -308.0,
-   "away_moneyline": 250.0,
+   "blend_margin": 8.4353,
+   "p_home": 0.7544,
+   "line": 5.5,
+   "market_p_home": 0.6851,
+   "home_moneyline": -249.0,
+   "away_moneyline": 205.0,
    "ats_pick": "SEA",
    "away_score": null,
    "home_score": null,
