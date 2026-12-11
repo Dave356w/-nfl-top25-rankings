@@ -187,6 +187,8 @@ def evaluate(snapshots, actuals, excluded=None):
     return dict(schema=1,market={
         'forward_test': {'start_utc': forward_start.isoformat(), 'estimate_type': 'direct',
                          'overall': market_metrics(forward),
+                         'ranking': market_ranking(forward),
+                         'decision': forward_decision(forward),
                          'by_week_start': {week: market_metrics(by_week[week])
                                            for week in sorted(by_week)}},
         'selection': 'latest paired pregame forecasts per player and game, within estimate type',
@@ -216,3 +218,91 @@ def market_metrics(pairs):
         for name, error in (('projection', projection - actual), ('market', market - actual),
                             ('blend_50_50', (projection + market) / 2 - actual))
     }}
+
+
+# Written down before the forward test has data, so the result cannot move it.
+FORWARD_RULE = {
+    'min_games': 30,
+    'adopt_blend_if': 'per-game Spearman gain over the published projection has a 95% '
+                      'game-bootstrap interval above 0, and the MAE change interval lies '
+                      'below +0.05 FP',
+    'keep_projection_if': 'the Spearman gain interval lies below 0, or the MAE change '
+                          'interval lies above 0',
+    'otherwise': 'no detectable difference: keep the published projection',
+}
+
+
+def _spearman(x, y):
+    x, y = pd.Series(x).rank(), pd.Series(y).rank()
+    if x.std() == 0 or y.std() == 0:
+        return float('nan')
+    return float(np.corrcoef(x, y)[0, 1])
+
+
+def _by_game(pairs, min_players=5):
+    games = {}
+    for row, value in pairs:
+        games.setdefault(str(row['game_id']), []).append(
+            (float(row['expected_fp']), float(row['market_fp']), float(value)))
+    return {g: np.array(v) for g, v in games.items() if len(v) >= min_players}
+
+
+def market_ranking(pairs, min_players=5):
+    """Does the blend order players better within a game? Paired by game.
+
+    Showdown pays for picking the right players in one game, so the score is
+    each game's Spearman correlation with the actual points, and the error on
+    that game's top fifth by the published projection (the same players for
+    both forecasts, so the comparison does not select on the outcome).
+    """
+    games = _by_game(pairs, min_players)
+    if not games:
+        return {'games': 0}
+    rows = []
+    for values in games.values():
+        projection, market, actual = values.T
+        blend = (projection + market) / 2
+        top = projection >= np.quantile(projection, .8)
+        rows.append((_spearman(projection, actual), _spearman(blend, actual),
+                     np.abs(projection - actual)[top].mean(), np.abs(blend - actual)[top].mean()))
+    rows = np.array(rows, dtype=float)
+    rows = rows[np.isfinite(rows).all(axis=1)]
+    return {'games': int(len(rows)),
+            'spearman': {'projection': float(rows[:, 0].mean()), 'blend_50_50': float(rows[:, 1].mean())},
+            'top_fifth_mae': {'projection': float(rows[:, 2].mean()), 'blend_50_50': float(rows[:, 3].mean())}}
+
+
+def _game_interval(games, statistic, resamples=2000, seed=356):
+    keys = sorted(games)
+    if len(keys) < 2:
+        return None
+    random = np.random.default_rng(seed)
+    values = [statistic([games[keys[i]] for i in random.integers(0, len(keys), len(keys))])
+              for _ in range(resamples)]
+    values = np.array([v for v in values if np.isfinite(v)])
+    return [float(np.quantile(values, .025)), float(np.quantile(values, .975))]
+
+
+def forward_decision(pairs):
+    """Apply FORWARD_RULE to the forward pairs; game-clustered intervals."""
+    games = _by_game(pairs)
+    out = {'rule': FORWARD_RULE, 'games': len(games)}
+    if len(games) < FORWARD_RULE['min_games']:
+        return {**out, 'decision': 'insufficient_games'}
+
+    def spearman_gain(sample):
+        gains = [_spearman((v[:, 0] + v[:, 1]) / 2, v[:, 2]) - _spearman(v[:, 0], v[:, 2]) for v in sample]
+        return float(np.nanmean(gains))
+
+    def mae_change(sample):
+        v = np.vstack(sample)
+        return float(np.abs((v[:, 0] + v[:, 1]) / 2 - v[:, 2]).mean() - np.abs(v[:, 0] - v[:, 2]).mean())
+
+    gain, mae = _game_interval(games, spearman_gain), _game_interval(games, mae_change)
+    if gain[0] > 0 and mae[1] < .05:
+        decision = 'adopt_blend'
+    elif gain[1] < 0 or mae[0] > 0:
+        decision = 'keep_projection'
+    else:
+        decision = 'no_difference'
+    return {**out, 'spearman_gain_ci': gain, 'mae_change_ci': mae, 'decision': decision}
