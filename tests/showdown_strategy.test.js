@@ -404,3 +404,30 @@ test('the worker wraps solve in load / solve / result messages, greedy without a
   assert.equal(messages.at(-1).type, 'error');
   assert.match(messages.at(-1).message, /no salary cap/);
 });
+
+test('H2H: wins, ties and losses are reported apart; equity counts a tie as half', () => {
+  const result = solve({contest: 'h2h', entries: 6});
+  for (const e of result.entries) {
+    assert.ok(Math.abs(e.win_prob + e.tie_prob + e.loss_prob - 1) < 1e-9);
+    assert.ok(Math.abs(e.win_chance - (e.win_prob + e.tie_prob / 2)) < 1e-9);
+  }
+  const mean = (f) => result.entries.reduce((s, e) => s + f(e), 0) / result.filled;
+  assert.ok(Math.abs(result.outright_win_rate - mean((e) => e.win_prob)) < 1e-12);
+  assert.ok(Math.abs(result.tie_rate - mean((e) => e.tie_prob)) < 1e-12);
+  assert.ok(Math.abs(result.loss_rate - mean((e) => e.loss_prob)) < 1e-12);
+});
+
+test('H2H: an opponent that always scores the same as you is a 100% tie, not a 50% win', () => {
+  // Every player always scores zero, so every lineup ties every opponent.
+  const players = ['QB', 'RB', 'WR', 'TE', 'DEF'].map((pos, i) => ({
+    name: `Z${i}`, pos, team: i % 2 ? 'B' : 'A', fp: 0, salary: 10, cv: .5, zero: 1,
+  }));
+  w.setModel({...game, players, latent: Array(10).fill(0)});
+  const result = w.solve({contest: 'h2h', entries: 1, salaryCap: 120, detail: 'full'});
+  const [entry] = result.entries;
+  assert.equal(entry.tie_prob, 1);
+  assert.equal(entry.win_prob, 0);
+  assert.equal(entry.loss_prob, 0);
+  assert.equal(entry.win_chance, .5);                // the split prize
+  assert.equal(result.tie_rate, 1);
+});

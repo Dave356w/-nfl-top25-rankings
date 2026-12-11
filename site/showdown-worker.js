@@ -8,7 +8,7 @@
 "use strict";
 
 const LINEUP_SIZE = 5;
-const WORKER_PROTOCOL = 7;
+const WORKER_PROTOCOL = 8;
 
 let model = null;
 let scenarios = null; // Float32Array, player-major
@@ -1367,7 +1367,9 @@ function topPairs(rosters, k) {
  * still to come (see lookaheadPick). Fewer entries than requested come back
  * when the limits run out.
  *
- * Expected wins is the sum of each entry's win probability. Every entry is
+ * Expected wins is the sum of each entry's equity (a win plus half a tie, as a
+ * tied head-to-head splits the prize); wins, ties and losses are also reported
+ * separately. Every entry is
  * scored in the same game, so entries that share players rise and fall
  * together; the zero-wins and winning-record figures carry that.
  *
@@ -1433,8 +1435,11 @@ function h2hMultiEntry(scored, options, opponentRosters) {
   };
   if (!entries.length || !opponents.length) return result;
 
-  // chance[e][s]: entry e beats one drawn opponent in scenario s, ties half.
+  // chance[e][s]: entry e's prize equity against one drawn opponent in
+  // scenario s. A tie splits the prize, so it counts half. Wins and ties are
+  // also kept apart: equity alone cannot tell 50% wins from 100% ties.
   const chance = entries.map(() => new Float64Array(simCount));
+  const winSum = new Float64Array(entries.length), tieSum = new Float64Array(entries.length);
   const values = new Float64Array(opponents.length);
   for (let s = 0; s < simCount; s++) {
     for (let o = 0; o < opponents.length; o++) values[o] = scoreAt(opponents[o], s);
@@ -1442,7 +1447,10 @@ function h2hMultiEntry(scored, options, opponentRosters) {
     entries.forEach((entry, e) => {
       const x = scoreAt(entry, s);
       const below = lowerBound(values, x), notAbove = upperBound(values, x);
-      chance[e][s] = (below + 0.5 * (notAbove - below)) / values.length;
+      const win = below / values.length, tie = (notAbove - below) / values.length;
+      winSum[e] += win;
+      tieSum[e] += tie;
+      chance[e][s] = win + 0.5 * tie;
     });
   }
   // Wins distribution: Poisson-binomial within a scenario, mixed over scenarios.
@@ -1463,10 +1471,21 @@ function h2hMultiEntry(scored, options, opponentRosters) {
     if (2 * k > n) winning += wins[k];
   }
   const perEntry = chance.map((row) => row.reduce((sum, value) => sum + value, 0) / simCount);
-  entries.forEach((entry, e) => { entry.win_chance = perEntry[e]; });
+  let winTotal = 0, tieTotal = 0;
+  entries.forEach((entry, e) => {
+    entry.win_chance = perEntry[e];                  // equity: wins + half of ties
+    entry.win_prob = winSum[e] / simCount;
+    entry.tie_prob = tieSum[e] / simCount;
+    entry.loss_prob = Math.max(0, 1 - entry.win_prob - entry.tie_prob);
+    winTotal += entry.win_prob;
+    tieTotal += entry.tie_prob;
+  });
   Object.assign(result, {
     expected_wins: mean,
     win_rate: mean / n,
+    outright_win_rate: winTotal / n,
+    tie_rate: tieTotal / n,
+    loss_rate: Math.max(0, 1 - (winTotal + tieTotal) / n),
     zero_wins: wins[0],
     winning_record: winning,
   });

@@ -105,3 +105,37 @@ class ProjectionArchiveTests(unittest.TestCase):
         ids={json.loads(gzip.decompress(p.read_bytes()))['snapshot_id']
              for p in (path.parent/'snapshots').glob('*.json.gz')}
         self.assertLessEqual(set(excluded),ids)  # no typo'd IDs silently excluding nothing
+
+
+class ForwardMarketDecisionTests(unittest.TestCase):
+    """The forward 50/50 test decides by a rule fixed before the data."""
+
+    @staticmethod
+    def pairs(games, market_noise, seed=1):
+        import numpy as np
+        random = np.random.default_rng(seed)
+        out = []
+        for g in range(games):
+            truth = random.uniform(0, 20, 10)
+            actual = truth + random.normal(0, 2, 10)
+            projection = truth + random.normal(0, 6, 10)       # a noisy projection
+            market = truth + random.normal(0, market_noise, 10)
+            out += [({'game_id': f'g{g}', 'expected_fp': p, 'market_fp': m}, a)
+                    for p, m, a in zip(projection, market, actual)]
+        return out
+
+    def test_too_few_games_decides_nothing(self):
+        result = archive.forward_decision(self.pairs(29, 1))
+        self.assertEqual(result['decision'], 'insufficient_games')
+        self.assertEqual(result['rule']['min_games'], 30)
+
+    def test_a_sharper_market_is_adopted_and_a_worse_one_is_not(self):
+        self.assertEqual(archive.forward_decision(self.pairs(40, 1))['decision'], 'adopt_blend')
+        self.assertEqual(archive.forward_decision(self.pairs(40, 30))['decision'], 'keep_projection')
+
+    def test_ranking_is_paired_by_game_on_the_same_top_fifth(self):
+        result = archive.market_ranking(self.pairs(12, 1))
+        self.assertEqual(result['games'], 12)
+        self.assertGreater(result['spearman']['blend_50_50'], result['spearman']['projection'])
+        self.assertLess(result['top_fifth_mae']['blend_50_50'], result['top_fifth_mae']['projection'])
+        self.assertEqual(archive.market_ranking([])['games'], 0)
