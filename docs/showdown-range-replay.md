@@ -108,6 +108,40 @@ The forward test of the fixed 50/50 blend of the published mean and the direct m
 
 At roughly 10–20 games for the rest of the season, the decision will most likely come in the offseason.
 
+## Zero-rate replay: would fitted depth rates improve the optimizer?
+
+`tools/replay_zero_rates.js` (results in `model/research/showdown_zero_rate_replay.json`). The data is split in time at the median kickoff of the portfolio games (October 18, 2026, 5:20 p.m. Pacific):
+
+- **Fit:** each (position, depth) group's actual zero rate, as entered, from the 90 earlier games (2,405 player-games). Depth 5 and beyond share one group, and team defenses are left alone. Each player's new rate is the group rate, shrunk toward his archived rate by n / (n + 40).
+- **Hold fixed:** the projection (a mean) and the spread of non-zero scores. A higher zero rate therefore means bigger non-zero scores, and the total CV is recomputed.
+- **Test:** each of the 19 later games with a published portfolio is solved twice by the page's tournament solver (full detail, default exposure, same entry count), with the archived rates and with the fitted ones.
+
+The ship rule was set before the run: the fitted rates' best actual entry is not worse than the current one (95% CI lower bound above −1 FP), **and** the zero gap closes on the test games.
+
+### Calibration on the later games (1,748 player-games, 72 games)
+
+| | Simulated zero | Zero gap (actual − simulated), 95% CI | Brier score |
+|---|---:|---:|---:|
+| Actual | 30.2% | | |
+| Archived rates | | +9.9 pts (+7.9 to +11.9) | 0.167 |
+| Fitted rates | | +3.0 pts (+1.4 to +4.4) | 0.140 |
+
+The Brier change is −0.020 to −0.036 (95% CI), so the fitted rates are clearly better calibrated out of sample. They still run low for RB3 (42.9% fitted vs 54.5% actual) and TE4 (62.6% vs 88.9%), because shrinkage pulls them toward the older, lower archived rates.
+
+### Lineups on the later games (19 games, 20 entries each)
+
+| Per game | Fitted | Current | Difference, 95% CI | Games ahead / behind |
+|---|---:|---:|---:|---:|
+| Best actual entry | 89.97 | 89.99 | −0.02 (−1.02 to +0.86) | 7 / 4 |
+| Mean of the best three | 84.90 | 85.49 | −0.59 (−1.32 to +0.13) | 8 / 9 |
+| Mean entry | 69.64 | 70.00 | −0.36 (−0.86 to +0.15) | 9 / 10 |
+
+Half the entries are identical between the two portfolios, and the share of entries holding a depth-3+ skill player barely moves (19.1% → 19.2%). The optimizer's picks are mostly set by projections and salaries. Correcting the zero rates reshapes each player's range more than it changes who gets picked.
+
+On the same games, the current lab solver beat the naive top-N by **+4.1 FP** on best actual entry (+1.4 to +7.2) and +2.5 on the mean of the best three (+0.5 to +4.3).
+
+**Verdict: the rule says don't ship.** The best-entry interval's lower bound, −1.02, misses −1 by 0.02. That is a noise-limited "no difference", not evidence of harm, but the rule was fixed in advance and it doesn't pass. The calibration gain is real, and it would make the displayed P25–P90 ranges and player zero chances more accurate. It isn't a lever on lineup quality at this sample size.
+
 ## Reproduction
 
 From the repository root:
@@ -115,6 +149,7 @@ From the repository root:
 ```
 python tools/build_participation.py --output model/participation_2026.csv
 node tools/grade_showdown_ranges.js > ranges.json
+node tools/replay_zero_rates.js > zero_rate_replay.json   # about 20 minutes
 ```
 
 The first command downloads nflverse snap counts, weekly rosters, weekly stats and the DynastyProcess ID table (pass `--snaps`, `--rosters`, `--stats`, `--ids` to use local copies). Without the participation file the grader falls back to stat rows only.

@@ -30,3 +30,10 @@ class ShowdownPageTests(unittest.TestCase):
             capture_output=True, text=True, timeout=60,
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_zero_rate_replay_helpers(self):
+        result = subprocess.run(
+            [NODE, "--test", str(Path(__file__).with_name("showdown_zero_replay.test.js"))],
+            capture_output=True, text=True, timeout=60,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)

@@ -205,7 +205,9 @@ function outcomeFor(key, actuals, participation, games, game) {
 
 /* ---------- replay ---------- */
 
-function run() {
+// The latest eligible pre-kickoff model per game, and the latest one with a
+// published portfolio. Capture, snapshot and generation times precede kickoff.
+function frozenRecords() {
   const excluded = JSON.parse(fs.readFileSync(ARCHIVE + "/excluded_snapshots.json")).excluded;
   const {actuals, games} = loadActuals();
   const participation = loadParticipation();
@@ -226,7 +228,29 @@ function run() {
       if (model.reference?.portfolio?.length && time > (published.get(game)?.time ?? -Infinity)) published.set(game, record);
     }
   }
+  return {actuals, games, participation, latest, published, files};
+}
 
+// Each model player's realised outcome (null when unknown), joined by exact
+// archived identity.
+function modelOutcomes(record, game, {actuals, participation, games}) {
+  const {model, predictions} = record;
+  return model.players.map((p) => {
+    const matches = predictions.filter((r) => r.player === p.name && r.team === p.team &&
+      r.position === p.pos && r.salary === p.salary);
+    if (matches.length > 1) throw Error("Ambiguous archived identity: " + p.name);
+    const row = matches[0];
+    const outcome = row && row.source !== "manual override" &&
+      outcomeFor(game + "/" + row.player_key, actuals, participation, games, game);
+    if (!outcome) return null;
+    if (outcome.time !== null && !(outcome.time > Date.parse(model.kickoff_utc))) throw Error("Invalid settlement: " + game);
+    return outcome;
+  });
+}
+
+function run() {
+  const frozen = frozenRecords();
+  const {games, participation, latest, published, files} = frozen;
   const random = rng(SEED);
   const players = [], lineups = [], baseline = [];
   const omissions = {players: 0, lineups: 0, baseline_games: 0};
@@ -238,18 +262,12 @@ function run() {
       worker.setModel(model);
       worker.simulate(count, model.settings.random_seed);
       const draws = model.players.map((_, i) => worker.playerDraws(i));
-      const outcomes = model.players.map((p, index) => {
-        const matches = predictions.filter((r) => r.player === p.name && r.team === p.team &&
-          r.position === p.pos && r.salary === p.salary);
-        if (matches.length > 1) throw Error("Ambiguous archived identity: " + p.name);
-        const row = matches[0];
-        const outcome = row && row.source !== "manual override" &&
-          outcomeFor(game + "/" + row.player_key, actuals, participation, games, game);
+      const outcomes = modelOutcomes(record, game, frozen).map((outcome, index) => {
+        const p = model.players[index];
         if (!outcome) {
           if (record === playerRecord) omissions.players++;
           return null;
         }
-        if (outcome.time !== null && !(outcome.time > Date.parse(model.kickoff_utc))) throw Error("Invalid settlement: " + game);
         if (record === playerRecord) {
           players.push({game, file, name: p.name, position: p.pos, depth: p.depth, kind: outcome.kind,
             cohort: THREE_SOURCE.test(p.source || "") ? "three_source" : "earlier",
@@ -370,6 +388,7 @@ function run() {
   };
 }
 
-module.exports = {rng, pit, crps, shuffled, clusterInterval, summary, outcomeFor, naivePortfolio};
+module.exports = {rng, pit, crps, shuffled, clusterInterval, summary, outcomeFor, naivePortfolio,
+  frozenRecords, modelOutcomes, THREE_SOURCE};
 
 if (require.main === module) console.log(JSON.stringify(run(), null, 2));
