@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "snapshot_id": "2026-12-10T09:56:53Z",
-  "generated_utc": "2026-12-10T09:56:53.408337+00:00",
+  "snapshot_id": "2026-12-11T07:10:13Z",
+  "generated_utc": "2026-12-11T07:10:13.887531+00:00",
   "season": 2026,
   "week": 14,
   "disclaimer": "Experimental model research. No demonstrated edge: the box-score composite predicts winners less accurately than the point spread, and its record against the spread is within coin-flip noise of the 52.4% needed to break even. Not betting advice.",
@@ -25,7 +25,7 @@
       {
         "feature": "site",
         "label": "Home field",
-        "coefficient per scaled unit": 0.164352,
+        "coefficient per scaled unit": 0.164357,
         "training scale": 1.0,
         "training missing fraction": 0.0
       },
@@ -39,159 +39,159 @@
       {
         "feature": "d__for__rates_core__net_pass_yards_per_pass_play",
         "label": "Offense: net yards per dropback",
-        "coefficient per scaled unit": 0.172681,
+        "coefficient per scaled unit": 0.172684,
         "training scale": 0.723971,
         "training missing fraction": 0.0
       },
       {
         "feature": "d__for__rates_core__rush_yards_per_attempt",
         "label": "Offense: yards per rush",
-        "coefficient per scaled unit": 0.019811,
+        "coefficient per scaled unit": 0.019823,
         "training scale": 0.401185,
         "training missing fraction": 0.0
       },
       {
         "feature": "d__for__rates_core__first_down_rate",
         "label": "Offense: first downs per 100 plays",
-        "coefficient per scaled unit": 0.249628,
+        "coefficient per scaled unit": 0.249638,
         "training scale": 2.41046,
         "training missing fraction": 0.0
       },
       {
         "feature": "d__for__rates_core__fumbles_lost_per_game",
         "label": "Offense: fumbles lost per game",
-        "coefficient per scaled unit": -0.019731,
+        "coefficient per scaled unit": -0.019713,
         "training scale": 0.172493,
         "training missing fraction": 0.0
       },
       {
         "feature": "d__for__rates_core__interception_pct",
         "label": "Offense: interception %",
-        "coefficient per scaled unit": -0.007746,
+        "coefficient per scaled unit": -0.007737,
         "training scale": 0.703976,
         "training missing fraction": 0.0
       },
       {
         "feature": "d__for__rates_core__sacks_taken_pct",
         "label": "Offense: sack %",
-        "coefficient per scaled unit": -0.098335,
+        "coefficient per scaled unit": -0.098348,
         "training scale": 1.788409,
         "training missing fraction": 0.0
       },
       {
         "feature": "d__for__rates_core__penalty_yards_per_game",
         "label": "Offense: penalty yards per game",
-        "coefficient per scaled unit": 0.025929,
+        "coefficient per scaled unit": 0.025913,
         "training scale": 6.974277,
         "training missing fraction": 0.0
       },
       {
         "feature": "d__allowed__rates_core__plays_per_game",
         "label": "Defense: opponents\u2019 plays per game",
-        "coefficient per scaled unit": -0.037701,
+        "coefficient per scaled unit": -0.0377,
         "training scale": 2.294312,
         "training missing fraction": 0.0
       },
       {
         "feature": "d__allowed__rates_core__net_pass_yards_per_pass_play",
         "label": "Defense: opponents\u2019 net yards per dropback",
-        "coefficient per scaled unit": -0.155749,
+        "coefficient per scaled unit": -0.155747,
         "training scale": 0.543866,
         "training missing fraction": 0.0
       },
       {
         "feature": "d__allowed__rates_core__rush_yards_per_attempt",
         "label": "Defense: opponents\u2019 yards per rush",
-        "coefficient per scaled unit": -0.087367,
+        "coefficient per scaled unit": -0.087376,
         "training scale": 0.36248,
         "training missing fraction": 0.0
       },
       {
         "feature": "d__allowed__rates_core__first_down_rate",
         "label": "Defense: opponents\u2019 first downs per 100 plays",
-        "coefficient per scaled unit": -0.013345,
+        "coefficient per scaled unit": -0.013343,
         "training scale": 1.901674,
         "training missing fraction": 0.0
       },
       {
         "feature": "d__allowed__rates_core__fumbles_lost_per_game",
         "label": "Defense: opponents\u2019 fumbles lost per game",
-        "coefficient per scaled unit": 0.081757,
+        "coefficient per scaled unit": 0.081759,
         "training scale": 0.17138,
         "training missing fraction": 0.0
       },
       {
         "feature": "d__allowed__rates_core__interception_pct",
         "label": "Defense: opponents\u2019 interception %",
-        "coefficient per scaled unit": 0.124361,
+        "coefficient per scaled unit": 0.124352,
         "training scale": 0.730995,
         "training missing fraction": 0.0
       },
       {
         "feature": "d__allowed__rates_core__sacks_taken_pct",
         "label": "Defense: opponents\u2019 sack %",
-        "coefficient per scaled unit": 0.031445,
+        "coefficient per scaled unit": 0.031448,
         "training scale": 1.325195,
         "training missing fraction": 0.0
       },
       {
         "feature": "d__allowed__rates_core__penalty_yards_per_game",
         "label": "Defense: opponents\u2019 penalty yards per game",
-        "coefficient per scaled unit": -0.11937,
+        "coefficient per scaled unit": -0.119385,
         "training scale": 6.510834,
         "training missing fraction": 0.0
       },
       {
         "feature": "d__avail__qb_delta",
         "label": "Availability: QB: projected starter vs recent QB mix (net yards per dropback)",
-        "coefficient per scaled unit": 0.102253,
+        "coefficient per scaled unit": 0.102254,
         "training scale": 0.342963,
         "training missing fraction": 0.0
       },
       {
         "feature": "d__avail__OL_out_cs",
         "label": "Availability: offensive line snaps unavailable (this-season window)",
-        "coefficient per scaled unit": -0.052066,
+        "coefficient per scaled unit": -0.052084,
         "training scale": 0.1434,
         "training missing fraction": 0.0
       },
       {
         "feature": "d__avail__WRTE_out_cs",
         "label": "Availability: receiver and tight end snaps unavailable (this-season window)",
-        "coefficient per scaled unit": -0.040372,
-        "training scale": 0.141842,
+        "coefficient per scaled unit": -0.040124,
+        "training scale": 0.14184,
         "training missing fraction": 0.0
       },
       {
         "feature": "d__avail__RB_out_cs",
         "label": "Availability: running back snaps unavailable (this-season window)",
-        "coefficient per scaled unit": -0.020688,
-        "training scale": 0.232071,
+        "coefficient per scaled unit": -0.020639,
+        "training scale": 0.231989,
         "training missing fraction": 0.0
       },
       {
         "feature": "d__avail__DL_out_cs",
         "label": "Availability: defensive line snaps unavailable (this-season window)",
-        "coefficient per scaled unit": -0.038243,
-        "training scale": 0.142817,
+        "coefficient per scaled unit": -0.038293,
+        "training scale": 0.14274,
         "training missing fraction": 0.0
       },
       {
         "feature": "d__avail__LB_out_cs",
         "label": "Availability: linebacker snaps unavailable (this-season window)",
-        "coefficient per scaled unit": -0.035527,
+        "coefficient per scaled unit": -0.035521,
         "training scale": 0.192637,
         "training missing fraction": 0.0
       },
       {
         "feature": "d__avail__DB_out_cs",
         "label": "Availability: secondary snaps unavailable (this-season window)",
-        "coefficient per scaled unit": -0.057296,
+        "coefficient per scaled unit": -0.057305,
         "training scale": 0.147856,
         "training missing fraction": 0.0
       }
     ],
-    "composite_generated_utc": "2026-12-10T03:37:41.346583+00:00",
+    "composite_generated_utc": "2026-12-11T06:09:25.427334+00:00",
     "market_sigma": 12.37,
     "margin": "12.37 x probit(home win probability without the composite's home-field term)",
     "home_field": "removed from the margin on 2026-11-28; the composite's own probability keeps it",
@@ -402,8 +402,10 @@
       "edge": 1.5,
       "composite_generated_utc": "2026-12-10T03:37:41.346583+00:00",
       "snapshot_id": "2026-12-10T09:56:53Z",
-      "locked": false,
-      "model_side_sign": 1
+      "locked": true,
+      "model_side_sign": 1,
+      "result": "W",
+      "home_margin": -1.0
     },
     {
       "game_id": "2026_14_TB_BAL",
@@ -424,12 +426,12 @@
       "line": 2.5,
       "total_line": 43.5,
       "line_source": "nflverse schedules (spread_line)",
-      "line_captured_utc": "2026-12-10T09:56:53.408337+00:00",
+      "line_captured_utc": "2026-12-11T07:10:13.887531+00:00",
       "mapped_margin": 3.0,
       "model_side": "BAL",
       "edge": 0.5,
-      "composite_generated_utc": "2026-12-10T03:37:41.346583+00:00",
-      "snapshot_id": "2026-12-10T09:56:53Z",
+      "composite_generated_utc": "2026-12-11T06:09:25.427334+00:00",
+      "snapshot_id": "2026-12-11T07:10:13Z",
       "locked": false,
       "model_side_sign": 1
     },
@@ -452,12 +454,12 @@
       "line": 5.5,
       "total_line": 45.5,
       "line_source": "nflverse schedules (spread_line)",
-      "line_captured_utc": "2026-12-10T09:56:53.408337+00:00",
+      "line_captured_utc": "2026-12-11T07:10:13.887531+00:00",
       "mapped_margin": 5.0,
       "model_side": "NO",
       "edge": -0.5,
-      "composite_generated_utc": "2026-12-10T03:37:41.346583+00:00",
-      "snapshot_id": "2026-12-10T09:56:53Z",
+      "composite_generated_utc": "2026-12-11T06:09:25.427334+00:00",
+      "snapshot_id": "2026-12-11T07:10:13Z",
       "locked": false,
       "model_side_sign": -1
     },
@@ -471,21 +473,21 @@
       "home": "CIN",
       "away": "KC",
       "model_wp": 0.4426,
-      "model_wp_no_home": 0.4026,
+      "model_wp_no_home": 0.4025,
       "homefield_wp": 0.537674,
       "market_wp": 0.4199,
       "ready": true,
       "raw_margin": -3.05,
       "band": "3 to 7",
       "line": -2.5,
-      "total_line": 46.5,
+      "total_line": 47.5,
       "line_source": "nflverse schedules (spread_line)",
-      "line_captured_utc": "2026-12-10T09:56:53.408337+00:00",
+      "line_captured_utc": "2026-12-11T07:10:13.887531+00:00",
       "mapped_margin": -5.0,
       "model_side": "KC",
       "edge": -2.5,
-      "composite_generated_utc": "2026-12-10T03:37:41.346583+00:00",
-      "snapshot_id": "2026-12-10T09:56:53Z",
+      "composite_generated_utc": "2026-12-11T06:09:25.427334+00:00",
+      "snapshot_id": "2026-12-11T07:10:13Z",
       "locked": false,
       "model_side_sign": -1
     },
@@ -508,12 +510,12 @@
       "line": 3.0,
       "total_line": 35.5,
       "line_source": "nflverse schedules (spread_line)",
-      "line_captured_utc": "2026-12-10T09:56:53.408337+00:00",
+      "line_captured_utc": "2026-12-11T07:10:13.887531+00:00",
       "mapped_margin": -3.0,
       "model_side": "ATL",
       "edge": -6.0,
-      "composite_generated_utc": "2026-12-10T03:37:41.346583+00:00",
-      "snapshot_id": "2026-12-10T09:56:53Z",
+      "composite_generated_utc": "2026-12-11T06:09:25.427334+00:00",
+      "snapshot_id": "2026-12-11T07:10:13Z",
       "locked": false,
       "model_side_sign": -1
     },
@@ -526,22 +528,22 @@
       "kickoff_utc": "2026-12-13T18:00:00+00:00",
       "home": "DET",
       "away": "TEN",
-      "model_wp": 0.8344,
-      "model_wp_no_home": 0.8104,
+      "model_wp": 0.8343,
+      "model_wp_no_home": 0.8103,
       "homefield_wp": 0.537674,
       "market_wp": 0.7788,
       "ready": true,
-      "raw_margin": 10.88,
+      "raw_margin": 10.87,
       "band": "10 or more",
       "line": 9.5,
-      "total_line": 54.5,
+      "total_line": 53.5,
       "line_source": "nflverse schedules (spread_line)",
-      "line_captured_utc": "2026-12-10T09:56:53.408337+00:00",
+      "line_captured_utc": "2026-12-11T07:10:13.887531+00:00",
       "mapped_margin": 13.0,
       "model_side": "DET",
       "edge": 3.5,
-      "composite_generated_utc": "2026-12-10T03:37:41.346583+00:00",
-      "snapshot_id": "2026-12-10T09:56:53Z",
+      "composite_generated_utc": "2026-12-11T06:09:25.427334+00:00",
+      "snapshot_id": "2026-12-11T07:10:13Z",
       "locked": false,
       "model_side_sign": 1
     },
@@ -554,7 +556,7 @@
       "kickoff_utc": "2026-12-13T18:00:00+00:00",
       "home": "MIA",
       "away": "CHI",
-      "model_wp": 0.2503,
+      "model_wp": 0.2504,
       "model_wp_no_home": 0.2208,
       "homefield_wp": 0.537674,
       "market_wp": 0.1051,
@@ -564,12 +566,12 @@
       "line": -15.5,
       "total_line": 40.5,
       "line_source": "nflverse schedules (spread_line)",
-      "line_captured_utc": "2026-12-10T09:56:53.408337+00:00",
+      "line_captured_utc": "2026-12-11T07:10:13.887531+00:00",
       "mapped_margin": -7.0,
       "model_side": "MIA",
       "edge": 8.5,
-      "composite_generated_utc": "2026-12-10T03:37:41.346583+00:00",
-      "snapshot_id": "2026-12-10T09:56:53Z",
+      "composite_generated_utc": "2026-12-11T06:09:25.427334+00:00",
+      "snapshot_id": "2026-12-11T07:10:13Z",
       "locked": false,
       "model_side_sign": 1
     },
@@ -587,17 +589,17 @@
       "homefield_wp": 0.537674,
       "market_wp": 0.4042,
       "ready": true,
-      "raw_margin": -1.13,
+      "raw_margin": -1.12,
       "band": "under 3",
       "line": -3.0,
       "total_line": 42.5,
       "line_source": "nflverse schedules (spread_line)",
-      "line_captured_utc": "2026-12-10T09:56:53.408337+00:00",
+      "line_captured_utc": "2026-12-11T07:10:13.887531+00:00",
       "mapped_margin": -3.0,
       "model_side": "DEN",
       "edge": 0.0,
-      "composite_generated_utc": "2026-12-10T03:37:41.346583+00:00",
-      "snapshot_id": "2026-12-10T09:56:53Z",
+      "composite_generated_utc": "2026-12-11T06:09:25.427334+00:00",
+      "snapshot_id": "2026-12-11T07:10:13Z",
       "locked": false,
       "model_side_sign": -1
     },
@@ -613,19 +615,19 @@
       "model_wp": 0.5257,
       "model_wp_no_home": 0.4846,
       "homefield_wp": 0.537674,
-      "market_wp": 0.5801,
+      "market_wp": 0.5958,
       "ready": true,
       "raw_margin": -0.48,
       "band": "under 3",
-      "line": 2.5,
-      "total_line": 41.5,
+      "line": 3.0,
+      "total_line": 42.5,
       "line_source": "nflverse schedules (spread_line)",
-      "line_captured_utc": "2026-12-10T09:56:53.408337+00:00",
+      "line_captured_utc": "2026-12-11T07:10:13.887531+00:00",
       "mapped_margin": -3.0,
       "model_side": "IND",
-      "edge": -5.5,
-      "composite_generated_utc": "2026-12-10T03:37:41.346583+00:00",
-      "snapshot_id": "2026-12-10T09:56:53Z",
+      "edge": -6.0,
+      "composite_generated_utc": "2026-12-11T06:09:25.427334+00:00",
+      "snapshot_id": "2026-12-11T07:10:13Z",
       "locked": false,
       "model_side_sign": -1
     },
@@ -648,12 +650,12 @@
       "line": -3.0,
       "total_line": 44.5,
       "line_source": "nflverse schedules (spread_line)",
-      "line_captured_utc": "2026-12-10T09:56:53.408337+00:00",
+      "line_captured_utc": "2026-12-11T07:10:13.887531+00:00",
       "mapped_margin": -3.0,
       "model_side": "HOU",
       "edge": 0.0,
-      "composite_generated_utc": "2026-12-10T03:37:41.346583+00:00",
-      "snapshot_id": "2026-12-10T09:56:53Z",
+      "composite_generated_utc": "2026-12-11T06:09:25.427334+00:00",
+      "snapshot_id": "2026-12-11T07:10:13Z",
       "locked": false,
       "model_side_sign": -1
     },
@@ -666,22 +668,22 @@
       "kickoff_utc": "2026-12-13T21:05:00+00:00",
       "home": "LV",
       "away": "LAC",
-      "model_wp": 0.5059,
-      "model_wp_no_home": 0.4649,
+      "model_wp": 0.5045,
+      "model_wp_no_home": 0.4634,
       "homefield_wp": 0.537674,
-      "market_wp": 0.5801,
+      "market_wp": 0.5958,
       "ready": true,
-      "raw_margin": -1.09,
+      "raw_margin": -1.14,
       "band": "under 3",
-      "line": 2.5,
+      "line": 3.0,
       "total_line": 43.5,
       "line_source": "nflverse schedules (spread_line)",
-      "line_captured_utc": "2026-12-10T09:56:53.408337+00:00",
+      "line_captured_utc": "2026-12-11T07:10:13.887531+00:00",
       "mapped_margin": -3.0,
       "model_side": "LAC",
-      "edge": -5.5,
-      "composite_generated_utc": "2026-12-10T03:37:41.346583+00:00",
-      "snapshot_id": "2026-12-10T09:56:53Z",
+      "edge": -6.0,
+      "composite_generated_utc": "2026-12-11T06:09:25.427334+00:00",
+      "snapshot_id": "2026-12-11T07:10:13Z",
       "locked": false,
       "model_side_sign": -1
     },
@@ -697,19 +699,19 @@
       "model_wp": 0.6786,
       "model_wp_no_home": 0.6417,
       "homefield_wp": 0.537674,
-      "market_wp": 0.7278,
+      "market_wp": 0.754,
       "ready": true,
       "raw_margin": 4.49,
       "band": "3 to 7",
-      "line": 7.5,
-      "total_line": 40.5,
+      "line": 8.5,
+      "total_line": 39.5,
       "line_source": "nflverse schedules (spread_line)",
-      "line_captured_utc": "2026-12-10T09:56:53.408337+00:00",
+      "line_captured_utc": "2026-12-11T07:10:13.887531+00:00",
       "mapped_margin": 5.0,
       "model_side": "NYG",
-      "edge": -2.5,
-      "composite_generated_utc": "2026-12-10T03:37:41.346583+00:00",
-      "snapshot_id": "2026-12-10T09:56:53Z",
+      "edge": -3.5,
+      "composite_generated_utc": "2026-12-11T06:09:25.427334+00:00",
+      "snapshot_id": "2026-12-11T07:10:13Z",
       "locked": false,
       "model_side_sign": -1
     },
@@ -722,7 +724,7 @@
       "kickoff_utc": "2026-12-13T21:25:00+00:00",
       "home": "SF",
       "away": "LAR",
-      "model_wp": 0.6649,
+      "model_wp": 0.6648,
       "model_wp_no_home": 0.6273,
       "homefield_wp": 0.537674,
       "market_wp": 0.6717,
@@ -732,12 +734,12 @@
       "line": 5.5,
       "total_line": 46.5,
       "line_source": "nflverse schedules (spread_line)",
-      "line_captured_utc": "2026-12-10T09:56:53.408337+00:00",
+      "line_captured_utc": "2026-12-11T07:10:13.887531+00:00",
       "mapped_margin": 5.0,
       "model_side": "LAR",
       "edge": -0.5,
-      "composite_generated_utc": "2026-12-10T03:37:41.346583+00:00",
-      "snapshot_id": "2026-12-10T09:56:53Z",
+      "composite_generated_utc": "2026-12-11T06:09:25.427334+00:00",
+      "snapshot_id": "2026-12-11T07:10:13Z",
       "locked": false,
       "model_side_sign": -1
     },
@@ -758,14 +760,14 @@
       "raw_margin": -1.99,
       "band": "under 3",
       "line": -2.5,
-      "total_line": 49.5,
+      "total_line": 50.5,
       "line_source": "nflverse schedules (spread_line)",
-      "line_captured_utc": "2026-12-10T09:56:53.408337+00:00",
+      "line_captured_utc": "2026-12-11T07:10:13.887531+00:00",
       "mapped_margin": -3.0,
       "model_side": "BUF",
       "edge": -0.5,
-      "composite_generated_utc": "2026-12-10T03:37:41.346583+00:00",
-      "snapshot_id": "2026-12-10T09:56:53Z",
+      "composite_generated_utc": "2026-12-11T06:09:25.427334+00:00",
+      "snapshot_id": "2026-12-11T07:10:13Z",
       "locked": false,
       "model_side_sign": -1
     },
@@ -788,37 +790,66 @@
       "line": 6.5,
       "total_line": 38.5,
       "line_source": "nflverse schedules (spread_line)",
-      "line_captured_utc": "2026-12-10T09:56:53.408337+00:00",
+      "line_captured_utc": "2026-12-11T07:10:13.887531+00:00",
       "mapped_margin": 3.0,
       "model_side": "PIT",
       "edge": -3.5,
-      "composite_generated_utc": "2026-12-10T03:37:41.346583+00:00",
-      "snapshot_id": "2026-12-10T09:56:53Z",
+      "composite_generated_utc": "2026-12-11T06:09:25.427334+00:00",
+      "snapshot_id": "2026-12-11T07:10:13Z",
       "locked": false,
       "model_side_sign": -1
     }
   ],
   "forward_record": {
-    "wins": 7,
+    "wins": 8,
     "losses": 18,
     "pushes": 0,
-    "cover_rate": 0.28,
-    "cover_rate_ci95": 0.17600756347384622,
-    "roi_at_minus_110": -0.46545454545454545
+    "cover_rate": 0.3076923076923077,
+    "cover_rate_ci95": 0.1774096730173111,
+    "roi_at_minus_110": -0.41258741258741255
   },
   "headline": {
-    "wins": 518,
+    "wins": 519,
     "losses": 464,
     "pushes": 26,
-    "cover_rate": 0.5274949083503055,
-    "cover_rate_ci95": 0.031225737884323177,
-    "roi_at_minus_110": 0.00685425685425688,
-    "live_games": 25,
+    "cover_rate": 0.5279755849440488,
+    "cover_rate_ci95": 0.031208181552928583,
+    "roi_at_minus_110": 0.007748445805928457,
+    "live_games": 26,
     "replay_games": 983,
     "first_season": 2023,
     "last_season": 2026
   },
   "season_results": [
+    {
+      "week": 14,
+      "source": "forward",
+      "record": {
+        "wins": 1,
+        "losses": 0,
+        "pushes": 0,
+        "cover_rate": 1.0,
+        "cover_rate_ci95": 0.0,
+        "roi_at_minus_110": 0.9090909090909091
+      },
+      "games": [
+        {
+          "week": 14,
+          "home": "NE",
+          "away": "MIN",
+          "raw_margin": -0.89,
+          "line": -4.5,
+          "mapped_margin": -3.0,
+          "model_side": "NE",
+          "home_score": 9,
+          "away_score": 10,
+          "result": "W",
+          "model_wp": 0.5124,
+          "model_wp_no_home": 0.4713,
+          "source": "forward"
+        }
+      ]
+    },
     {
       "week": 13,
       "source": "forward",
@@ -1111,8 +1142,8 @@
           "home_score": 35.0,
           "away_score": 39.0,
           "result": "L",
-          "model_wp": 0.567848,
-          "model_wp_no_home": 0.530042,
+          "model_wp": 0.567872,
+          "model_wp_no_home": 0.530067,
           "source": "replay"
         },
         {
@@ -1126,8 +1157,8 @@
           "home_score": 27.0,
           "away_score": 5.0,
           "result": "W",
-          "model_wp": 0.491851,
-          "model_wp_no_home": 0.453792,
+          "model_wp": 0.491869,
+          "model_wp_no_home": 0.45381,
           "source": "replay"
         },
         {
@@ -1141,23 +1172,23 @@
           "home_score": 26.0,
           "away_score": 13.0,
           "result": "W",
-          "model_wp": 0.65348,
-          "model_wp_no_home": 0.618127,
+          "model_wp": 0.653544,
+          "model_wp_no_home": 0.618194,
           "source": "replay"
         },
         {
           "week": 12,
           "home": "BUF",
           "away": "KC",
-          "raw_margin": 1.57,
+          "raw_margin": 1.56,
           "line": 3.0,
           "mapped_margin": 3.0,
           "model_side": "BUF",
           "home_score": 13.0,
           "away_score": 10.0,
           "result": "P",
-          "model_wp": 0.587879,
-          "model_wp_no_home": 0.550439,
+          "model_wp": 0.587685,
+          "model_wp_no_home": 0.55024,
           "source": "replay"
         },
         {
@@ -1246,8 +1277,8 @@
           "home_score": 38.0,
           "away_score": 39.0,
           "result": "W",
-          "model_wp": 0.779874,
-          "model_wp_no_home": 0.752533,
+          "model_wp": 0.779837,
+          "model_wp_no_home": 0.752493,
           "source": "replay"
         },
         {
@@ -1313,15 +1344,15 @@
           "week": 11,
           "home": "KC",
           "away": "ARI",
-          "raw_margin": 8.99,
+          "raw_margin": 9.0,
           "line": 15.5,
           "mapped_margin": 7.0,
           "model_side": "ARI",
           "home_score": 34.0,
           "away_score": 7.0,
           "result": "L",
-          "model_wp": 0.788807,
-          "model_wp_no_home": 0.766331,
+          "model_wp": 0.78908,
+          "model_wp_no_home": 0.766625,
           "source": "replay"
         },
         {
@@ -1335,8 +1366,8 @@
           "home_score": 35.0,
           "away_score": 33.0,
           "result": "L",
-          "model_wp": 0.628235,
-          "model_wp_no_home": 0.597393,
+          "model_wp": 0.628202,
+          "model_wp_no_home": 0.597359,
           "source": "replay"
         },
         {
@@ -1350,8 +1381,8 @@
           "home_score": 22.0,
           "away_score": 20.0,
           "result": "W",
-          "model_wp": 0.331495,
-          "model_wp_no_home": 0.303334,
+          "model_wp": 0.331531,
+          "model_wp_no_home": 0.303368,
           "source": "replay"
         },
         {
@@ -1365,8 +1396,8 @@
           "home_score": 26.0,
           "away_score": 3.0,
           "result": "L",
-          "model_wp": 0.792465,
-          "model_wp_no_home": 0.770265,
+          "model_wp": 0.792419,
+          "model_wp_no_home": 0.770215,
           "source": "replay"
         },
         {
@@ -1380,8 +1411,8 @@
           "home_score": 23.0,
           "away_score": 18.0,
           "result": "W",
-          "model_wp": 0.340688,
-          "model_wp_no_home": 0.312111,
+          "model_wp": 0.340676,
+          "model_wp_no_home": 0.312099,
           "source": "replay"
         },
         {
@@ -1395,8 +1426,8 @@
           "home_score": 38.0,
           "away_score": 24.0,
           "result": "L",
-          "model_wp": 0.728871,
-          "model_wp_no_home": 0.702423,
+          "model_wp": 0.728775,
+          "model_wp_no_home": 0.702322,
           "source": "replay"
         },
         {
@@ -1410,8 +1441,8 @@
           "home_score": 26.0,
           "away_score": 9.0,
           "result": "L",
-          "model_wp": 0.787669,
-          "model_wp_no_home": 0.765108,
+          "model_wp": 0.787714,
+          "model_wp_no_home": 0.765156,
           "source": "replay"
         },
         {
@@ -1425,8 +1456,8 @@
           "home_score": 35.0,
           "away_score": 10.0,
           "result": "W",
-          "model_wp": 0.759931,
-          "model_wp_no_home": 0.759931,
+          "model_wp": 0.759914,
+          "model_wp_no_home": 0.759914,
           "source": "replay"
         },
         {
@@ -1440,8 +1471,8 @@
           "home_score": 21.0,
           "away_score": 13.0,
           "result": "W",
-          "model_wp": 0.759709,
-          "model_wp_no_home": 0.735176,
+          "model_wp": 0.759754,
+          "model_wp_no_home": 0.735224,
           "source": "replay"
         },
         {
@@ -1455,8 +1486,8 @@
           "home_score": 24.0,
           "away_score": 27.0,
           "result": "W",
-          "model_wp": 0.475732,
-          "model_wp_no_home": 0.443447,
+          "model_wp": 0.475653,
+          "model_wp_no_home": 0.443368,
           "source": "replay"
         },
         {
@@ -1485,8 +1516,8 @@
           "home_score": 31.0,
           "away_score": 21.0,
           "result": "L",
-          "model_wp": 0.586811,
-          "model_wp_no_home": 0.554967,
+          "model_wp": 0.586817,
+          "model_wp_no_home": 0.554973,
           "source": "replay"
         },
         {
@@ -1500,8 +1531,8 @@
           "home_score": 51.0,
           "away_score": 30.0,
           "result": "L",
-          "model_wp": 0.630586,
-          "model_wp_no_home": 0.599814,
+          "model_wp": 0.630594,
+          "model_wp_no_home": 0.599822,
           "source": "replay"
         }
       ]
@@ -1529,8 +1560,8 @@
           "home_score": 12.0,
           "away_score": 31.0,
           "result": "L",
-          "model_wp": 0.275489,
-          "model_wp_no_home": 0.247448,
+          "model_wp": 0.275536,
+          "model_wp_no_home": 0.247492,
           "source": "replay"
         },
         {
@@ -1544,8 +1575,8 @@
           "home_score": 17.0,
           "away_score": 20.0,
           "result": "W",
-          "model_wp": 0.468622,
-          "model_wp_no_home": 0.432663,
+          "model_wp": 0.468646,
+          "model_wp_no_home": 0.432686,
           "source": "replay"
         },
         {
@@ -1559,8 +1590,8 @@
           "home_score": 27.0,
           "away_score": 24.0,
           "result": "L",
-          "model_wp": 0.383423,
-          "model_wp_no_home": 0.349698,
+          "model_wp": 0.383343,
+          "model_wp_no_home": 0.349622,
           "source": "replay"
         },
         {
@@ -1574,8 +1605,8 @@
           "home_score": 23.0,
           "away_score": 40.0,
           "result": "W",
-          "model_wp": 0.193572,
-          "model_wp_no_home": 0.171891,
+          "model_wp": 0.193619,
+          "model_wp_no_home": 0.171934,
           "source": "replay"
         },
         {
@@ -1589,8 +1620,8 @@
           "home_score": 13.0,
           "away_score": 35.0,
           "result": "W",
-          "model_wp": 0.420584,
-          "model_wp_no_home": 0.385635,
+          "model_wp": 0.420611,
+          "model_wp_no_home": 0.385662,
           "source": "replay"
         },
         {
@@ -1604,8 +1635,8 @@
           "home_score": 6.0,
           "away_score": 34.0,
           "result": "L",
-          "model_wp": 0.27651,
-          "model_wp_no_home": 0.248401,
+          "model_wp": 0.276524,
+          "model_wp_no_home": 0.248415,
           "source": "replay"
         },
         {
@@ -1619,8 +1650,8 @@
           "home_score": 20.0,
           "away_score": 23.0,
           "result": "W",
-          "model_wp": 0.54336,
-          "model_wp_no_home": 0.507139,
+          "model_wp": 0.543344,
+          "model_wp_no_home": 0.507123,
           "source": "replay"
         },
         {
@@ -1634,23 +1665,23 @@
           "home_score": 24.0,
           "away_score": 22.0,
           "result": "W",
-          "model_wp": 0.40566,
-          "model_wp_no_home": 0.371157,
+          "model_wp": 0.40564,
+          "model_wp_no_home": 0.371138,
           "source": "replay"
         },
         {
           "week": 10,
           "home": "GB",
           "away": "MIN",
-          "raw_margin": 7.13,
+          "raw_margin": 7.12,
           "line": 2.5,
           "mapped_margin": 7.0,
           "model_side": "GB",
           "home_score": 10.0,
           "away_score": 30.0,
           "result": "L",
-          "model_wp": 0.746256,
-          "model_wp_no_home": 0.71777,
+          "model_wp": 0.746135,
+          "model_wp_no_home": 0.717641,
           "source": "replay"
         },
         {
@@ -1664,8 +1695,8 @@
           "home_score": 35.0,
           "away_score": 10.0,
           "result": "L",
-          "model_wp": 0.486443,
-          "model_wp_no_home": 0.486443,
+          "model_wp": 0.486436,
+          "model_wp_no_home": 0.486436,
           "source": "replay"
         },
         {
@@ -1679,8 +1710,8 @@
           "home_score": 38.0,
           "away_score": 18.0,
           "result": "L",
-          "model_wp": 0.625598,
-          "model_wp_no_home": 0.590989,
+          "model_wp": 0.625609,
+          "model_wp_no_home": 0.591001,
           "source": "replay"
         },
         {
@@ -1694,8 +1725,8 @@
           "home_score": 13.0,
           "away_score": 21.0,
           "result": "L",
-          "model_wp": 0.435239,
-          "model_wp_no_home": 0.399913,
+          "model_wp": 0.435198,
+          "model_wp_no_home": 0.399874,
           "source": "replay"
         },
         {
@@ -1710,7 +1741,7 @@
           "away_score": 46.0,
           "result": "W",
           "model_wp": 0.288391,
-          "model_wp_no_home": 0.259507,
+          "model_wp_no_home": 0.259508,
           "source": "replay"
         },
         {
@@ -1724,8 +1755,8 @@
           "home_score": 21.0,
           "away_score": 24.0,
           "result": "L",
-          "model_wp": 0.559944,
-          "model_wp_no_home": 0.523886,
+          "model_wp": 0.559836,
+          "model_wp_no_home": 0.523776,
           "source": "replay"
         }
       ]
@@ -1746,15 +1777,15 @@
           "week": 9,
           "home": "SEA",
           "away": "ARI",
-          "raw_margin": 4.14,
+          "raw_margin": 4.15,
           "line": 8.5,
           "mapped_margin": 5.0,
           "model_side": "ARI",
           "home_score": 17.0,
           "away_score": 3.0,
           "result": "L",
-          "model_wp": 0.666654,
-          "model_wp_no_home": 0.631174,
+          "model_wp": 0.666721,
+          "model_wp_no_home": 0.631246,
           "source": "replay"
         },
         {
@@ -1768,8 +1799,8 @@
           "home_score": 6.0,
           "away_score": 23.0,
           "result": "W",
-          "model_wp": 0.372045,
-          "model_wp_no_home": 0.33642,
+          "model_wp": 0.372087,
+          "model_wp_no_home": 0.336462,
           "source": "replay"
         },
         {
@@ -1783,8 +1814,8 @@
           "home_score": 17.0,
           "away_score": 34.0,
           "result": "W",
-          "model_wp": 0.397446,
-          "model_wp_no_home": 0.397446,
+          "model_wp": 0.397435,
+          "model_wp_no_home": 0.397435,
           "source": "replay"
         },
         {
@@ -1798,8 +1829,8 @@
           "home_score": 23.0,
           "away_score": 22.0,
           "result": "W",
-          "model_wp": 0.593074,
-          "model_wp_no_home": 0.55499,
+          "model_wp": 0.593047,
+          "model_wp_no_home": 0.554964,
           "source": "replay"
         },
         {
@@ -1813,8 +1844,8 @@
           "home_score": 23.0,
           "away_score": 27.0,
           "result": "L",
-          "model_wp": 0.395819,
-          "model_wp_no_home": 0.35922,
+          "model_wp": 0.395766,
+          "model_wp_no_home": 0.359171,
           "source": "replay"
         },
         {
@@ -1828,23 +1859,23 @@
           "home_score": 21.0,
           "away_score": 26.0,
           "result": "W",
-          "model_wp": 0.528664,
-          "model_wp_no_home": 0.489739,
+          "model_wp": 0.528596,
+          "model_wp_no_home": 0.489672,
           "source": "replay"
         },
         {
           "week": 9,
           "home": "MIA",
           "away": "DET",
-          "raw_margin": -3.75,
+          "raw_margin": -3.76,
           "line": -6.5,
           "mapped_margin": -5.0,
           "model_side": "MIA",
           "home_score": 9.0,
           "away_score": 19.0,
           "result": "L",
-          "model_wp": 0.418101,
-          "model_wp_no_home": 0.38074,
+          "model_wp": 0.41807,
+          "model_wp_no_home": 0.380711,
           "source": "replay"
         },
         {
@@ -1858,8 +1889,8 @@
           "home_score": 27.0,
           "away_score": 45.0,
           "result": "L",
-          "model_wp": 0.594916,
-          "model_wp_no_home": 0.556875,
+          "model_wp": 0.59499,
+          "model_wp_no_home": 0.556953,
           "source": "replay"
         },
         {
@@ -1873,8 +1904,8 @@
           "home_score": 22.0,
           "away_score": 44.0,
           "result": "L",
-          "model_wp": 0.399123,
-          "model_wp_no_home": 0.362402,
+          "model_wp": 0.399133,
+          "model_wp_no_home": 0.362413,
           "source": "replay"
         },
         {
@@ -1888,8 +1919,8 @@
           "home_score": 10.0,
           "away_score": 33.0,
           "result": "L",
-          "model_wp": 0.278307,
-          "model_wp_no_home": 0.248112,
+          "model_wp": 0.278304,
+          "model_wp_no_home": 0.24811,
           "source": "replay"
         },
         {
@@ -1903,53 +1934,53 @@
           "home_score": 13.0,
           "away_score": 20.0,
           "result": "W",
-          "model_wp": 0.367126,
-          "model_wp_no_home": 0.331724,
+          "model_wp": 0.367161,
+          "model_wp_no_home": 0.331758,
           "source": "replay"
         },
         {
           "week": 9,
           "home": "SF",
           "away": "LV",
-          "raw_margin": 5.32,
+          "raw_margin": 5.33,
           "line": 8.5,
           "mapped_margin": 5.0,
           "model_side": "LV",
           "home_score": 38.0,
           "away_score": 17.0,
           "result": "L",
-          "model_wp": 0.7002,
-          "model_wp_no_home": 0.666504,
+          "model_wp": 0.70028,
+          "model_wp_no_home": 0.66659,
           "source": "replay"
         },
         {
           "week": 9,
           "home": "PHI",
           "away": "NYG",
-          "raw_margin": -5.86,
+          "raw_margin": -5.87,
           "line": -3.0,
           "mapped_margin": -5.0,
           "model_side": "NYG",
           "home_score": 11.0,
           "away_score": 19.0,
           "result": "W",
-          "model_wp": 0.352535,
-          "model_wp_no_home": 0.317833,
+          "model_wp": 0.352284,
+          "model_wp_no_home": 0.317595,
           "source": "replay"
         },
         {
           "week": 9,
           "home": "KC",
           "away": "NYJ",
-          "raw_margin": 3.94,
+          "raw_margin": 3.93,
           "line": 9.5,
           "mapped_margin": 5.0,
           "model_side": "NYJ",
           "home_score": 35.0,
           "away_score": 12.0,
           "result": "L",
-          "model_wp": 0.66065,
-          "model_wp_no_home": 0.62489,
+          "model_wp": 0.660558,
+          "model_wp_no_home": 0.624795,
           "source": "replay"
         },
         {
@@ -1963,8 +1994,8 @@
           "home_score": 27.0,
           "away_score": 24.0,
           "result": "W",
-          "model_wp": 0.58628,
-          "model_wp_no_home": 0.548044,
+          "model_wp": 0.586329,
+          "model_wp_no_home": 0.548096,
           "source": "replay"
         }
       ]
@@ -1992,8 +2023,8 @@
           "home_score": 30.0,
           "away_score": 33.0,
           "result": "W",
-          "model_wp": 0.64076,
-          "model_wp_no_home": 0.606633,
+          "model_wp": 0.640761,
+          "model_wp_no_home": 0.606634,
           "source": "replay"
         },
         {
@@ -2007,8 +2038,8 @@
           "home_score": 16.0,
           "away_score": 0.0,
           "result": "L",
-          "model_wp": 0.507962,
-          "model_wp_no_home": 0.471622,
+          "model_wp": 0.507996,
+          "model_wp_no_home": 0.471657,
           "source": "replay"
         },
         {
@@ -2022,23 +2053,23 @@
           "home_score": 36.0,
           "away_score": 10.0,
           "result": "W",
-          "model_wp": 0.58109,
-          "model_wp_no_home": 0.545316,
+          "model_wp": 0.581118,
+          "model_wp_no_home": 0.545347,
           "source": "replay"
         },
         {
           "week": 8,
           "home": "GB",
           "away": "CAR",
-          "raw_margin": 0.64,
+          "raw_margin": 0.65,
           "line": 3.5,
           "mapped_margin": 3.0,
           "model_side": "CAR",
           "home_score": 27.0,
           "away_score": 19.0,
           "result": "L",
-          "model_wp": 0.556913,
-          "model_wp_no_home": 0.520778,
+          "model_wp": 0.55697,
+          "model_wp_no_home": 0.520836,
           "source": "replay"
         },
         {
@@ -2052,8 +2083,8 @@
           "home_score": 17.0,
           "away_score": 34.0,
           "result": "L",
-          "model_wp": 0.644635,
-          "model_wp_no_home": 0.610652,
+          "model_wp": 0.644667,
+          "model_wp_no_home": 0.610686,
           "source": "replay"
         },
         {
@@ -2067,8 +2098,8 @@
           "home_score": 27.0,
           "away_score": 6.0,
           "result": "L",
-          "model_wp": 0.594659,
-          "model_wp_no_home": 0.559165,
+          "model_wp": 0.594721,
+          "model_wp_no_home": 0.55923,
           "source": "replay"
         },
         {
@@ -2082,8 +2113,8 @@
           "home_score": 42.0,
           "away_score": 7.0,
           "result": "L",
-          "model_wp": 0.721843,
-          "model_wp_no_home": 0.691713,
+          "model_wp": 0.721832,
+          "model_wp_no_home": 0.691702,
           "source": "replay"
         },
         {
@@ -2097,38 +2128,38 @@
           "home_score": 28.0,
           "away_score": 24.0,
           "result": "L",
-          "model_wp": 0.416929,
-          "model_wp_no_home": 0.382045,
+          "model_wp": 0.416932,
+          "model_wp_no_home": 0.382049,
           "source": "replay"
         },
         {
           "week": 8,
           "home": "LA",
           "away": "LAC",
-          "raw_margin": 7.06,
+          "raw_margin": 7.07,
           "line": 6.5,
           "mapped_margin": 7.0,
           "model_side": "LA",
           "home_score": 24.0,
           "away_score": 9.0,
           "result": "W",
-          "model_wp": 0.744673,
-          "model_wp_no_home": 0.716043,
+          "model_wp": 0.74478,
+          "model_wp_no_home": 0.716158,
           "source": "replay"
         },
         {
           "week": 8,
           "home": "NYJ",
           "away": "LV",
-          "raw_margin": -2.59,
+          "raw_margin": -2.58,
           "line": 1.5,
           "mapped_margin": -3.0,
           "model_side": "LV",
           "home_score": 33.0,
           "away_score": 38.0,
           "result": "W",
-          "model_wp": 0.452892,
-          "model_wp_no_home": 0.417151,
+          "model_wp": 0.452983,
+          "model_wp_no_home": 0.417243,
           "source": "replay"
         },
         {
@@ -2142,23 +2173,23 @@
           "home_score": 19.0,
           "away_score": 15.0,
           "result": "W",
-          "model_wp": 0.574784,
-          "model_wp_no_home": 0.538899,
+          "model_wp": 0.574786,
+          "model_wp_no_home": 0.538903,
           "source": "replay"
         },
         {
           "week": 8,
           "home": "MIA",
           "away": "NE",
-          "raw_margin": -5.66,
+          "raw_margin": -5.67,
           "line": -7.0,
           "mapped_margin": -5.0,
           "model_side": "MIA",
           "home_score": 19.0,
           "away_score": 24.0,
           "result": "W",
-          "model_wp": 0.356159,
-          "model_wp_no_home": 0.323538,
+          "model_wp": 0.356096,
+          "model_wp_no_home": 0.323479,
           "source": "replay"
         },
         {
@@ -2172,23 +2203,23 @@
           "home_score": 27.0,
           "away_score": 10.0,
           "result": "L",
-          "model_wp": 0.632348,
-          "model_wp_no_home": 0.597923,
+          "model_wp": 0.632422,
+          "model_wp_no_home": 0.598001,
           "source": "replay"
         },
         {
           "week": 8,
           "home": "CIN",
           "away": "TEN",
-          "raw_margin": 9.25,
+          "raw_margin": 9.24,
           "line": 13.5,
           "mapped_margin": 7.0,
           "model_side": "TEN",
           "home_score": 43.0,
           "away_score": 36.0,
           "result": "W",
-          "model_wp": 0.79718,
-          "model_wp_no_home": 0.77264,
+          "model_wp": 0.797121,
+          "model_wp_no_home": 0.772577,
           "source": "replay"
         }
       ]
@@ -2216,23 +2247,23 @@
           "home_score": 13.0,
           "away_score": 35.0,
           "result": "W",
-          "model_wp": 0.424138,
-          "model_wp_no_home": 0.386716,
+          "model_wp": 0.424149,
+          "model_wp_no_home": 0.38673,
           "source": "replay"
         },
         {
           "week": 7,
           "home": "TEN",
           "away": "CLE",
-          "raw_margin": -1.04,
+          "raw_margin": -1.05,
           "line": -1.5,
           "mapped_margin": -3.0,
           "model_side": "CLE",
           "home_score": 24.0,
           "away_score": 27.0,
           "result": "W",
-          "model_wp": 0.505122,
-          "model_wp_no_home": 0.466341,
+          "model_wp": 0.505095,
+          "model_wp_no_home": 0.466317,
           "source": "replay"
         },
         {
@@ -2246,23 +2277,23 @@
           "home_score": 21.0,
           "away_score": 38.0,
           "result": "W",
-          "model_wp": 0.335811,
-          "model_wp_no_home": 0.302094,
+          "model_wp": 0.335875,
+          "model_wp_no_home": 0.302157,
           "source": "replay"
         },
         {
           "week": 7,
           "home": "ARI",
           "away": "DEN",
-          "raw_margin": -2.9,
+          "raw_margin": -2.89,
           "line": -4.5,
           "mapped_margin": -3.0,
           "model_side": "ARI",
           "home_score": 16.0,
           "away_score": 30.0,
           "result": "L",
-          "model_wp": 0.445389,
-          "model_wp_no_home": 0.407418,
+          "model_wp": 0.445546,
+          "model_wp_no_home": 0.407576,
           "source": "replay"
         },
         {
@@ -2276,8 +2307,8 @@
           "home_score": 20.0,
           "away_score": 17.0,
           "result": "W",
-          "model_wp": 0.598987,
-          "model_wp_no_home": 0.561171,
+          "model_wp": 0.598898,
+          "model_wp_no_home": 0.561084,
           "source": "replay"
         },
         {
@@ -2291,8 +2322,8 @@
           "home_score": 16.0,
           "away_score": 10.0,
           "result": "W",
-          "model_wp": 0.685519,
-          "model_wp_no_home": 0.65111,
+          "model_wp": 0.685454,
+          "model_wp_no_home": 0.651046,
           "source": "replay"
         },
         {
@@ -2306,23 +2337,23 @@
           "home_score": 20.0,
           "away_score": 3.0,
           "result": "W",
-          "model_wp": 0.56436,
-          "model_wp_no_home": 0.525863,
+          "model_wp": 0.564291,
+          "model_wp_no_home": 0.525797,
           "source": "replay"
         },
         {
           "week": 7,
           "home": "LV",
           "away": "LA",
-          "raw_margin": -4.18,
+          "raw_margin": -4.17,
           "line": -3.5,
           "mapped_margin": -5.0,
           "model_side": "LA",
           "home_score": 21.0,
           "away_score": 35.0,
           "result": "W",
-          "model_wp": 0.404644,
-          "model_wp_no_home": 0.367843,
+          "model_wp": 0.404707,
+          "model_wp_no_home": 0.367907,
           "source": "replay"
         },
         {
@@ -2336,38 +2367,38 @@
           "home_score": 25.0,
           "away_score": 28.0,
           "result": "W",
-          "model_wp": 0.552501,
-          "model_wp_no_home": 0.513859,
+          "model_wp": 0.552506,
+          "model_wp_no_home": 0.513868,
           "source": "replay"
         },
         {
           "week": 7,
           "home": "CHI",
           "away": "NE",
-          "raw_margin": -1.77,
+          "raw_margin": -1.76,
           "line": 3.0,
           "mapped_margin": -3.0,
           "model_side": "NE",
           "home_score": 30.0,
           "away_score": 24.0,
           "result": "L",
-          "model_wp": 0.481816,
-          "model_wp_no_home": 0.443221,
+          "model_wp": 0.481949,
+          "model_wp_no_home": 0.443356,
           "source": "replay"
         },
         {
           "week": 7,
           "home": "HOU",
           "away": "NYG",
-          "raw_margin": 5.09,
+          "raw_margin": 5.05,
           "line": 10.0,
           "mapped_margin": 5.0,
           "model_side": "NYG",
           "home_score": 21.0,
           "away_score": 27.0,
           "result": "W",
-          "model_wp": 0.693472,
-          "model_wp_no_home": 0.659501,
+          "model_wp": 0.692515,
+          "model_wp_no_home": 0.658494,
           "source": "replay"
         },
         {
@@ -2381,8 +2412,8 @@
           "home_score": 10.0,
           "away_score": 16.0,
           "result": "W",
-          "model_wp": 0.467815,
-          "model_wp_no_home": 0.467815,
+          "model_wp": 0.467747,
+          "model_wp_no_home": 0.467747,
           "source": "replay"
         },
         {
@@ -2396,8 +2427,8 @@
           "home_score": 29.0,
           "away_score": 20.0,
           "result": "L",
-          "model_wp": 0.376119,
-          "model_wp_no_home": 0.340429,
+          "model_wp": 0.376043,
+          "model_wp_no_home": 0.34036,
           "source": "replay"
         },
         {
@@ -2411,8 +2442,8 @@
           "home_score": 13.0,
           "away_score": 43.0,
           "result": "L",
-          "model_wp": 0.603871,
-          "model_wp_no_home": 0.566183,
+          "model_wp": 0.603832,
+          "model_wp_no_home": 0.566146,
           "source": "replay"
         }
       ]
@@ -2440,8 +2471,8 @@
           "home_score": 16.0,
           "away_score": 18.0,
           "result": "W",
-          "model_wp": 0.807896,
-          "model_wp_no_home": 0.781098,
+          "model_wp": 0.807919,
+          "model_wp_no_home": 0.781122,
           "source": "replay"
         },
         {
@@ -2455,23 +2486,23 @@
           "home_score": 13.0,
           "away_score": 10.0,
           "result": "L",
-          "model_wp": 0.400764,
-          "model_wp_no_home": 0.362022,
+          "model_wp": 0.400694,
+          "model_wp_no_home": 0.361953,
           "source": "replay"
         },
         {
           "week": 6,
           "home": "LV",
           "away": "BUF",
-          "raw_margin": -5.88,
+          "raw_margin": -5.87,
           "line": -5.5,
           "mapped_margin": -5.0,
           "model_side": "LV",
           "home_score": 30.0,
           "away_score": 33.0,
           "result": "W",
-          "model_wp": 0.353946,
-          "model_wp_no_home": 0.317333,
+          "model_wp": 0.354279,
+          "model_wp_no_home": 0.317647,
           "source": "replay"
         },
         {
@@ -2485,8 +2516,8 @@
           "home_score": 14.0,
           "away_score": 25.0,
           "result": "W",
-          "model_wp": 0.371913,
-          "model_wp_no_home": 0.334404,
+          "model_wp": 0.371885,
+          "model_wp_no_home": 0.334375,
           "source": "replay"
         },
         {
@@ -2500,8 +2531,8 @@
           "home_score": 23.0,
           "away_score": 31.0,
           "result": "L",
-          "model_wp": 0.630902,
-          "model_wp_no_home": 0.591886,
+          "model_wp": 0.630904,
+          "model_wp_no_home": 0.591887,
           "source": "replay"
         },
         {
@@ -2515,8 +2546,8 @@
           "home_score": 23.0,
           "away_score": 13.0,
           "result": "W",
-          "model_wp": 0.648677,
-          "model_wp_no_home": 0.61038,
+          "model_wp": 0.648699,
+          "model_wp_no_home": 0.610402,
           "source": "replay"
         },
         {
@@ -2530,8 +2561,8 @@
           "home_score": 31.0,
           "away_score": 34.0,
           "result": "L",
-          "model_wp": 0.581783,
-          "model_wp_no_home": 0.581783,
+          "model_wp": 0.581795,
+          "model_wp_no_home": 0.581795,
           "source": "replay"
         },
         {
@@ -2545,23 +2576,23 @@
           "home_score": 22.0,
           "away_score": 6.0,
           "result": "L",
-          "model_wp": 0.724742,
-          "model_wp_no_home": 0.690784,
+          "model_wp": 0.724738,
+          "model_wp_no_home": 0.690778,
           "source": "replay"
         },
         {
           "week": 6,
           "home": "NYG",
           "away": "NO",
-          "raw_margin": -1.15,
+          "raw_margin": -1.06,
           "line": -1.5,
           "mapped_margin": -3.0,
           "model_side": "NO",
           "home_score": 27.0,
           "away_score": 34.0,
           "result": "W",
-          "model_wp": 0.50391,
-          "model_wp_no_home": 0.4629,
+          "model_wp": 0.506858,
+          "model_wp_no_home": 0.46583,
           "source": "replay"
         },
         {
@@ -2575,8 +2606,8 @@
           "home_score": 26.0,
           "away_score": 19.0,
           "result": "W",
-          "model_wp": 0.775599,
-          "model_wp_no_home": 0.745715,
+          "model_wp": 0.775624,
+          "model_wp_no_home": 0.74574,
           "source": "replay"
         },
         {
@@ -2590,23 +2621,23 @@
           "home_score": 19.0,
           "away_score": 26.0,
           "result": "W",
-          "model_wp": 0.526904,
-          "model_wp_no_home": 0.485854,
+          "model_wp": 0.526824,
+          "model_wp_no_home": 0.485773,
           "source": "replay"
         },
         {
           "week": 6,
           "home": "DEN",
           "away": "SEA",
-          "raw_margin": -6.43,
+          "raw_margin": -6.42,
           "line": -2.5,
           "mapped_margin": -5.0,
           "model_side": "SEA",
           "home_score": 17.0,
           "away_score": 14.0,
           "result": "L",
-          "model_wp": 0.337439,
-          "model_wp_no_home": 0.301736,
+          "model_wp": 0.337471,
+          "model_wp_no_home": 0.301764,
           "source": "replay"
         },
         {
@@ -2620,8 +2651,8 @@
           "home_score": 20.0,
           "away_score": 26.0,
           "result": "W",
-          "model_wp": 0.638786,
-          "model_wp_no_home": 0.600076,
+          "model_wp": 0.638823,
+          "model_wp_no_home": 0.600112,
           "source": "replay"
         },
         {
@@ -2635,8 +2666,8 @@
           "home_score": 23.0,
           "away_score": 17.0,
           "result": "W",
-          "model_wp": 0.764242,
-          "model_wp_no_home": 0.733365,
+          "model_wp": 0.76431,
+          "model_wp_no_home": 0.733438,
           "source": "replay"
         }
       ]
@@ -2664,8 +2695,8 @@
           "home_score": 23.0,
           "away_score": 30.0,
           "result": "L",
-          "model_wp": 0.724744,
-          "model_wp_no_home": 0.686868,
+          "model_wp": 0.724747,
+          "model_wp_no_home": 0.686871,
           "source": "replay"
         },
         {
@@ -2679,8 +2710,8 @@
           "home_score": 34.0,
           "away_score": 37.0,
           "result": "W",
-          "model_wp": 0.625696,
-          "model_wp_no_home": 0.58205,
+          "model_wp": 0.625693,
+          "model_wp_no_home": 0.582047,
           "source": "replay"
         },
         {
@@ -2694,8 +2725,8 @@
           "home_score": 31.0,
           "away_score": 7.0,
           "result": "L",
-          "model_wp": 0.413164,
-          "model_wp_no_home": 0.3697,
+          "model_wp": 0.413163,
+          "model_wp_no_home": 0.369699,
           "source": "replay"
         },
         {
@@ -2709,8 +2740,8 @@
           "home_score": 24.0,
           "away_score": 31.0,
           "result": "P",
-          "model_wp": 0.39792,
-          "model_wp_no_home": 0.35509,
+          "model_wp": 0.397929,
+          "model_wp_no_home": 0.355097,
           "source": "replay"
         },
         {
@@ -2724,8 +2755,8 @@
           "home_score": 17.0,
           "away_score": 12.0,
           "result": "L",
-          "model_wp": 0.452457,
-          "model_wp_no_home": 0.407732,
+          "model_wp": 0.452453,
+          "model_wp_no_home": 0.407728,
           "source": "replay"
         },
         {
@@ -2739,8 +2770,8 @@
           "home_score": 17.0,
           "away_score": 23.0,
           "result": "L",
-          "model_wp": 0.493113,
-          "model_wp_no_home": 0.447654,
+          "model_wp": 0.493082,
+          "model_wp_no_home": 0.447624,
           "source": "replay"
         },
         {
@@ -2754,8 +2785,8 @@
           "home_score": 21.0,
           "away_score": 45.0,
           "result": "L",
-          "model_wp": 0.453313,
-          "model_wp_no_home": 0.408567,
+          "model_wp": 0.453315,
+          "model_wp_no_home": 0.408568,
           "source": "replay"
         },
         {
@@ -2769,8 +2800,8 @@
           "home_score": 3.0,
           "away_score": 26.0,
           "result": "W",
-          "model_wp": 0.31451,
-          "model_wp_no_home": 0.276534,
+          "model_wp": 0.314506,
+          "model_wp_no_home": 0.27653,
           "source": "replay"
         },
         {
@@ -2784,53 +2815,53 @@
           "home_score": 34.0,
           "away_score": 22.0,
           "result": "W",
-          "model_wp": 0.637347,
-          "model_wp_no_home": 0.594179,
+          "model_wp": 0.637344,
+          "model_wp_no_home": 0.594175,
           "source": "replay"
         },
         {
           "week": 5,
           "home": "NE",
           "away": "LV",
-          "raw_margin": 0.34,
+          "raw_margin": 0.3,
           "line": 3.5,
           "mapped_margin": 3.0,
           "model_side": "LV",
           "home_score": 45.0,
           "away_score": 17.0,
           "result": "L",
-          "model_wp": 0.556336,
-          "model_wp_no_home": 0.510924,
+          "model_wp": 0.555011,
+          "model_wp_no_home": 0.509583,
           "source": "replay"
         },
         {
           "week": 5,
           "home": "NO",
           "away": "MIN",
-          "raw_margin": 0.12,
+          "raw_margin": 0.13,
           "line": -2.5,
           "mapped_margin": 3.0,
           "model_side": "NO",
           "home_score": 13.0,
           "away_score": 23.0,
           "result": "L",
-          "model_wp": 0.549506,
-          "model_wp_no_home": 0.504018,
+          "model_wp": 0.549524,
+          "model_wp_no_home": 0.504036,
           "source": "replay"
         },
         {
           "week": 5,
           "home": "WAS",
           "away": "NYG",
-          "raw_margin": -1.38,
+          "raw_margin": -1.47,
           "line": 3.5,
           "mapped_margin": -3.0,
           "model_side": "NYG",
           "home_score": 27.0,
           "away_score": 27.0,
           "result": "W",
-          "model_wp": 0.501113,
-          "model_wp_no_home": 0.45558,
+          "model_wp": 0.498149,
+          "model_wp_no_home": 0.452641,
           "source": "replay"
         },
         {
@@ -2844,23 +2875,23 @@
           "home_score": 19.0,
           "away_score": 17.0,
           "result": "W",
-          "model_wp": 0.708111,
-          "model_wp_no_home": 0.708111,
+          "model_wp": 0.708125,
+          "model_wp_no_home": 0.708125,
           "source": "replay"
         },
         {
           "week": 5,
           "home": "SEA",
           "away": "SF",
-          "raw_margin": 2.88,
+          "raw_margin": 2.89,
           "line": 3.0,
           "mapped_margin": 3.0,
           "model_side": "SEA",
           "home_score": 29.0,
           "away_score": 32.0,
           "result": "L",
-          "model_wp": 0.63545,
-          "model_wp_no_home": 0.5922,
+          "model_wp": 0.635465,
+          "model_wp_no_home": 0.592216,
           "source": "replay"
         },
         {
@@ -2874,8 +2905,8 @@
           "home_score": 16.0,
           "away_score": 24.0,
           "result": "W",
-          "model_wp": 0.635649,
-          "model_wp_no_home": 0.592407,
+          "model_wp": 0.63565,
+          "model_wp_no_home": 0.592409,
           "source": "replay"
         }
       ]
@@ -2903,8 +2934,8 @@
           "home_score": 36.0,
           "away_score": 24.0,
           "result": "L",
-          "model_wp": 0.516526,
-          "model_wp_no_home": 0.470423,
+          "model_wp": 0.516527,
+          "model_wp_no_home": 0.470424,
           "source": "replay"
         },
         {
@@ -2918,8 +2949,8 @@
           "home_score": 24.0,
           "away_score": 45.0,
           "result": "W",
-          "model_wp": 0.447166,
-          "model_wp_no_home": 0.402105,
+          "model_wp": 0.447164,
+          "model_wp_no_home": 0.402103,
           "source": "replay"
         },
         {
@@ -2933,8 +2964,8 @@
           "home_score": 30.0,
           "away_score": 34.0,
           "result": "L",
-          "model_wp": 0.611176,
-          "model_wp_no_home": 0.566524,
+          "model_wp": 0.611175,
+          "model_wp_no_home": 0.566522,
           "source": "replay"
         },
         {
@@ -2948,23 +2979,23 @@
           "home_score": 24.0,
           "away_score": 14.0,
           "result": "W",
-          "model_wp": 0.682616,
-          "model_wp_no_home": 0.641353,
+          "model_wp": 0.6826,
+          "model_wp_no_home": 0.641337,
           "source": "replay"
         },
         {
           "week": 4,
           "home": "CAR",
           "away": "DET",
-          "raw_margin": -1.56,
+          "raw_margin": -1.57,
           "line": -4.5,
           "mapped_margin": -3.0,
           "model_side": "CAR",
           "home_score": 32.0,
           "away_score": 26.0,
           "result": "W",
-          "model_wp": 0.495644,
-          "model_wp_no_home": 0.449671,
+          "model_wp": 0.495632,
+          "model_wp_no_home": 0.449659,
           "source": "replay"
         },
         {
@@ -2978,8 +3009,8 @@
           "home_score": 14.0,
           "away_score": 17.0,
           "result": "P",
-          "model_wp": 0.42615,
-          "model_wp_no_home": 0.381744,
+          "model_wp": 0.426148,
+          "model_wp_no_home": 0.381742,
           "source": "replay"
         },
         {
@@ -2993,8 +3024,8 @@
           "home_score": 13.0,
           "away_score": 30.0,
           "result": "L",
-          "model_wp": 0.474471,
-          "model_wp_no_home": 0.474471,
+          "model_wp": 0.474482,
+          "model_wp_no_home": 0.474482,
           "source": "replay"
         },
         {
@@ -3008,8 +3039,8 @@
           "home_score": 17.0,
           "away_score": 22.0,
           "result": "W",
-          "model_wp": 0.428095,
-          "model_wp_no_home": 0.383621,
+          "model_wp": 0.428081,
+          "model_wp_no_home": 0.383608,
           "source": "replay"
         },
         {
@@ -3023,7 +3054,7 @@
           "home_score": 27.0,
           "away_score": 30.0,
           "result": "W",
-          "model_wp": 0.462702,
+          "model_wp": 0.462701,
           "model_wp_no_home": 0.417256,
           "source": "replay"
         },
@@ -3038,8 +3069,8 @@
           "home_score": 20.0,
           "away_score": 24.0,
           "result": "W",
-          "model_wp": 0.35541,
-          "model_wp_no_home": 0.314338,
+          "model_wp": 0.35539,
+          "model_wp_no_home": 0.314318,
           "source": "replay"
         },
         {
@@ -3053,8 +3084,8 @@
           "home_score": 30.0,
           "away_score": 23.0,
           "result": "P",
-          "model_wp": 0.774347,
-          "model_wp_no_home": 0.740477,
+          "model_wp": 0.774363,
+          "model_wp_no_home": 0.740494,
           "source": "replay"
         },
         {
@@ -3068,8 +3099,8 @@
           "home_score": 15.0,
           "away_score": 10.0,
           "result": "W",
-          "model_wp": 0.576657,
-          "model_wp_no_home": 0.531082,
+          "model_wp": 0.576654,
+          "model_wp_no_home": 0.531078,
           "source": "replay"
         },
         {
@@ -3083,8 +3114,8 @@
           "home_score": 26.0,
           "away_score": 29.0,
           "result": "W",
-          "model_wp": 0.677786,
-          "model_wp_no_home": 0.636231,
+          "model_wp": 0.677788,
+          "model_wp_no_home": 0.636232,
           "source": "replay"
         },
         {
@@ -3098,8 +3129,8 @@
           "home_score": 23.0,
           "away_score": 12.0,
           "result": "W",
-          "model_wp": 0.706978,
-          "model_wp_no_home": 0.667339,
+          "model_wp": 0.706996,
+          "model_wp_no_home": 0.667359,
           "source": "replay"
         },
         {
@@ -3113,8 +3144,8 @@
           "home_score": 27.0,
           "away_score": 24.0,
           "result": "L",
-          "model_wp": 0.440963,
-          "model_wp_no_home": 0.396079,
+          "model_wp": 0.440958,
+          "model_wp_no_home": 0.396074,
           "source": "replay"
         },
         {
@@ -3128,8 +3159,8 @@
           "home_score": 24.0,
           "away_score": 18.0,
           "result": "W",
-          "model_wp": 0.764041,
-          "model_wp_no_home": 0.729164,
+          "model_wp": 0.764036,
+          "model_wp_no_home": 0.729159,
           "source": "replay"
         }
       ]
@@ -3157,8 +3188,8 @@
           "home_score": 36.0,
           "away_score": 30.0,
           "result": "W",
-          "model_wp": 0.704959,
-          "model_wp_no_home": 0.669191,
+          "model_wp": 0.704939,
+          "model_wp_no_home": 0.66917,
           "source": "replay"
         },
         {
@@ -3172,8 +3203,8 @@
           "home_score": 14.0,
           "away_score": 35.0,
           "result": "W",
-          "model_wp": 0.565813,
-          "model_wp_no_home": 0.524553,
+          "model_wp": 0.565808,
+          "model_wp_no_home": 0.524547,
           "source": "replay"
         },
         {
@@ -3187,8 +3218,8 @@
           "home_score": 31.0,
           "away_score": 34.0,
           "result": "P",
-          "model_wp": 0.365913,
-          "model_wp_no_home": 0.365913,
+          "model_wp": 0.365919,
+          "model_wp_no_home": 0.365919,
           "source": "replay"
         },
         {
@@ -3202,8 +3233,8 @@
           "home_score": 21.0,
           "away_score": 18.0,
           "result": "L",
-          "model_wp": 0.387039,
-          "model_wp_no_home": 0.348356,
+          "model_wp": 0.387051,
+          "model_wp_no_home": 0.348367,
           "source": "replay"
         },
         {
@@ -3217,8 +3248,8 @@
           "home_score": 30.0,
           "away_score": 27.0,
           "result": "L",
-          "model_wp": 0.44363,
-          "model_wp_no_home": 0.40301,
+          "model_wp": 0.443647,
+          "model_wp_no_home": 0.403026,
           "source": "replay"
         },
         {
@@ -3232,8 +3263,8 @@
           "home_score": 19.0,
           "away_score": 17.0,
           "result": "L",
-          "model_wp": 0.454529,
-          "model_wp_no_home": 0.413652,
+          "model_wp": 0.454521,
+          "model_wp_no_home": 0.413645,
           "source": "replay"
         },
         {
@@ -3247,8 +3278,8 @@
           "home_score": 10.0,
           "away_score": 24.0,
           "result": "L",
-          "model_wp": 0.369791,
-          "model_wp_no_home": 0.331899,
+          "model_wp": 0.369769,
+          "model_wp_no_home": 0.331877,
           "source": "replay"
         },
         {
@@ -3262,8 +3293,8 @@
           "home_score": 30.0,
           "away_score": 26.0,
           "result": "L",
-          "model_wp": 0.424647,
-          "model_wp_no_home": 0.384564,
+          "model_wp": 0.424662,
+          "model_wp_no_home": 0.384578,
           "source": "replay"
         },
         {
@@ -3277,8 +3308,8 @@
           "home_score": 24.0,
           "away_score": 16.0,
           "result": "W",
-          "model_wp": 0.748907,
-          "model_wp_no_home": 0.716323,
+          "model_wp": 0.748914,
+          "model_wp_no_home": 0.71633,
           "source": "replay"
         },
         {
@@ -3292,8 +3323,8 @@
           "home_score": 27.0,
           "away_score": 35.0,
           "result": "W",
-          "model_wp": 0.606015,
-          "model_wp_no_home": 0.565643,
+          "model_wp": 0.606014,
+          "model_wp_no_home": 0.565641,
           "source": "replay"
         },
         {
@@ -3307,8 +3338,8 @@
           "home_score": 16.0,
           "away_score": 23.0,
           "result": "L",
-          "model_wp": 0.553179,
-          "model_wp_no_home": 0.511754,
+          "model_wp": 0.553178,
+          "model_wp_no_home": 0.511753,
           "source": "replay"
         },
         {
@@ -3322,8 +3353,8 @@
           "home_score": 35.0,
           "away_score": 6.0,
           "result": "W",
-          "model_wp": 0.579048,
-          "model_wp_no_home": 0.538019,
+          "model_wp": 0.579059,
+          "model_wp_no_home": 0.53803,
           "source": "replay"
         },
         {
@@ -3337,23 +3368,23 @@
           "home_score": 31.0,
           "away_score": 24.0,
           "result": "P",
-          "model_wp": 0.663262,
-          "model_wp_no_home": 0.625128,
+          "model_wp": 0.663281,
+          "model_wp_no_home": 0.625147,
           "source": "replay"
         },
         {
           "week": 3,
           "home": "CHI",
           "away": "PHI",
-          "raw_margin": -2.63,
+          "raw_margin": -2.62,
           "line": -3.5,
           "mapped_margin": -3.0,
           "model_side": "CHI",
           "home_score": 27.0,
           "away_score": 7.0,
           "result": "W",
-          "model_wp": 0.45689,
-          "model_wp_no_home": 0.415963,
+          "model_wp": 0.456906,
+          "model_wp_no_home": 0.415979,
           "source": "replay"
         },
         {
@@ -3367,8 +3398,8 @@
           "home_score": 33.0,
           "away_score": 31.0,
           "result": "W",
-          "model_wp": 0.294233,
-          "model_wp_no_home": 0.260878,
+          "model_wp": 0.294228,
+          "model_wp_no_home": 0.260874,
           "source": "replay"
         },
         {
@@ -3382,7 +3413,7 @@
           "home_score": 12.0,
           "away_score": 7.0,
           "result": "W",
-          "model_wp": 0.64264,
+          "model_wp": 0.642641,
           "model_wp_no_home": 0.603566,
           "source": "replay"
         }
@@ -3509,15 +3540,15 @@
           "week": 2,
           "home": "LAC",
           "away": "LV",
-          "raw_margin": 1.7,
+          "raw_margin": 1.69,
           "line": 6.5,
           "mapped_margin": 3.0,
           "model_side": "LV",
           "home_score": 14.0,
           "away_score": 26.0,
           "result": "W",
-          "model_wp": 0.597999,
-          "model_wp_no_home": 0.554508,
+          "model_wp": 0.597941,
+          "model_wp_no_home": 0.554449,
           "source": "replay"
         },
         {
@@ -3898,12 +3929,12 @@
     }
   ],
   "season_record": {
-    "wins": 92,
+    "wins": 93,
     "losses": 94,
     "pushes": 7,
-    "cover_rate": 0.4946236559139785,
-    "cover_rate_ci95": 0.07185293217133633,
-    "roi_at_minus_110": -0.053697597739048496
+    "cover_rate": 0.49732620320855614,
+    "cover_rate_ci95": 0.07166367286815756,
+    "roi_at_minus_110": -0.048734770384254916
   },
   "backtest": {
     "projection_map": {
@@ -3934,20 +3965,20 @@
         },
         "2026": {
           "wins": 93,
-          "losses": 93,
+          "losses": 94,
           "pushes": 7,
-          "cover_rate": 0.5,
-          "cover_rate_ci95": 0.07185708636046312,
-          "roi_at_minus_110": -0.04380593499764483
+          "cover_rate": 0.49732620320855614,
+          "cover_rate_ci95": 0.07166367286815756,
+          "roi_at_minus_110": -0.048734770384254916
         }
       },
       "all": {
         "wins": 519,
-        "losses": 463,
+        "losses": 464,
         "pushes": 26,
-        "cover_rate": 0.5285132382892057,
-        "cover_rate_ci95": 0.03122216497075395,
-        "roi_at_minus_110": 0.008748196248196243
+        "cover_rate": 0.5279755849440488,
+        "cover_rate_ci95": 0.031208181552928583,
+        "roi_at_minus_110": 0.007748445805928457
       },
       "first_season": 2023,
       "label": "Composite margin (no home field) through the fixed map, closing lines"
@@ -3979,21 +4010,21 @@
           "roi_at_minus_110": -0.010063737001006398
         },
         "2026": {
-          "wins": 84,
+          "wins": 85,
           "losses": 102,
           "pushes": 7,
-          "cover_rate": 0.45161290322580644,
-          "cover_rate_ci95": 0.07151981525358625,
-          "roi_at_minus_110": -0.13283089967027792
+          "cover_rate": 0.45454545454545453,
+          "cover_rate_ci95": 0.0713679480597084,
+          "roi_at_minus_110": -0.12746016869728213
         }
       },
       "all": {
-        "wins": 487,
+        "wins": 488,
         "losses": 495,
         "pushes": 26,
-        "cover_rate": 0.4959266802443992,
-        "cover_rate_ci95": 0.03127201888916465,
-        "roi_at_minus_110": -0.05185786435786434
+        "cover_rate": 0.49643947100712105,
+        "cover_rate_ci95": 0.0312563531467221,
+        "roi_at_minus_110": -0.05090548698080909
       },
       "first_season": 2023,
       "label": "Composite margin (no home field) vs the line, no map"
@@ -4026,30 +4057,30 @@
         },
         "2026": {
           "wins": 90,
-          "losses": 96,
+          "losses": 97,
           "pushes": 7,
-          "cover_rate": 0.4838709677419355,
-          "cover_rate_ci95": 0.07181969000801593,
-          "roi_at_minus_110": -0.07348092322185588
+          "cover_rate": 0.48128342245989303,
+          "cover_rate_ci95": 0.07161447020333338,
+          "roi_at_minus_110": -0.07825679475164014
         }
       },
       "all": {
         "wins": 525,
-        "losses": 457,
+        "losses": 458,
         "pushes": 26,
-        "cover_rate": 0.5346232179226069,
-        "cover_rate_ci95": 0.03119798833940966,
-        "roi_at_minus_110": 0.02011183261183259
+        "cover_rate": 0.5340793489318413,
+        "cover_rate_ci95": 0.031184456929761316,
+        "roi_at_minus_110": 0.019100819893684094
       },
       "first_season": 2023,
       "label": "Closing spread through the same map (no model)",
       "long_run": {
         "wins": 3252,
-        "losses": 3211,
+        "losses": 3212,
         "pushes": 201,
-        "cover_rate": 0.5031719015936872,
-        "cover_rate_ci95": 0.012189903250982676,
-        "roi_at_minus_110": -0.038210738840990924,
+        "cover_rate": 0.5030940594059405,
+        "cover_rate_ci95": 0.012188972198344472,
+        "roi_at_minus_110": -0.038355043306281096,
         "first_season": 2001,
         "last_season": 2026
       }
