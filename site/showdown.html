@@ -274,7 +274,7 @@ details.panel summary{cursor:pointer; padding:14px 16px; font-weight:600}
           <button class="btn small" id="none" type="button">Clear</button>
           <label class="pool-filter">
             <input id="market-only" type="checkbox" disabled>
-            Market projections only
+            Only players with market estimates
           </label>
         </div>
         <div class="notice" id="depth-notice" hidden>
@@ -315,10 +315,11 @@ details.panel summary{cursor:pointer; padding:14px 16px; font-weight:600}
         points that meets the rules above, from the best 5,000 legal lineups. If
         the solver cannot load, entries are taken in order of projected points
         instead, skipping any that would break the rules or leave too few players
-        for the entries still to come. Win chances are against an opponent playing one of
-        the 100 highest-projected lineups, in thousands of simulated games.
-        Expected wins is the sum of those chances; entries share one game, so they
-        tend to win and lose together.</p>
+        for the entries still to come. Each entry shows its win, tie and loss
+        chances against an opponent playing one of the 100 highest-projected
+        lineups, in thousands of simulated games, and its equity: a win counts 1
+        and a tie, which splits the prize, counts ½. Expected wins is the sum of
+        those equities; entries share one game, so they tend to win and lose together.</p>
       <h4>Tournament</h4>
       <p>Entries are picked one at a time so that each adds the most to your best
         score across the simulated games, under the same rules and with the same
@@ -350,7 +351,7 @@ details.panel summary{cursor:pointer; padding:14px 16px; font-weight:600}
   "use strict";
 
   var DATA = "./data/showdown/";
-  var WORKER_PROTOCOL = 7;
+  var WORKER_PROTOCOL = 8;
   var SUPPORTED_SCHEMA = 3;     // bump with pipeline/showdown.py's SCHEMA
   var POSITIONS = ["QB", "RB", "WR", "TE", "DEF"];
   var DEPTH_POSITIONS = ["QB", "RB", "WR", "TE"];
@@ -395,6 +396,11 @@ details.panel summary{cursor:pointer; padding:14px 16px; font-weight:600}
   // Number.isFinite, not isFinite: a missing value must not print as zero.
   function num(value, places) {
     return Number.isFinite(value) ? value.toFixed(places === undefined ? 1 : places) : "—";
+  }
+  function wtl(win, tie, loss) {
+    return [win, tie, loss].map(function (v) {
+      return Number.isFinite(v) ? (v * 100).toFixed(0) : "—";
+    }).join(" / ") + "%";
   }
   function pct(value) { return Number.isFinite(value) ? (value * 100).toFixed(1) + "%" : "—"; }
   function money(value) { return Number.isFinite(Number(value)) && value !== null ? "$" + Number(value).toFixed(0) : "—"; }
@@ -517,15 +523,24 @@ details.panel summary{cursor:pointer; padding:14px 16px; font-weight:600}
 
   Array.prototype.forEach.call(document.querySelectorAll('input[name="contest"]'), function (radio) {
     radio.addEventListener("change", function () {
+      commitEntries();                                // keep what was typed for the old contest
       state.contest = radio.value;
       applyContestDefaults();
       settingsChanged();
     });
   });
-  el("entries").addEventListener("change", function () {
+  // Read the field itself, not only on change: a typed count can reach Build
+  // without a change event (some mobile keyboards, tapping Build mid-edit).
+  function commitEntries() {
     var value = Math.floor(Number(el("entries").value));
-    if (value >= 1) state.entries[state.contest] = Math.min(value, CONTESTS[state.contest].max);
+    if (el("entries").value !== "" && value >= 1) {
+      state.entries[state.contest] = Math.min(value, CONTESTS[state.contest].max);
+    }
     el("entries").value = state.entries[state.contest];
+    return state.entries[state.contest];
+  }
+  el("entries").addEventListener("change", function () {
+    commitEntries();
     settingsChanged();
   });
   el("cap").addEventListener("input", function () {
@@ -730,6 +745,7 @@ details.panel summary{cursor:pointer; padding:14px 16px; font-weight:600}
 
   el("run").addEventListener("click", function () {
     if (el("run").disabled) return;
+    var entries = commitEntries();
     var included = includedPlayers();
     state.running = true;
     clearResults();
@@ -739,7 +755,7 @@ details.panel summary{cursor:pointer; padding:14px 16px; font-weight:600}
     setStatus("Building lineups…", "busy");
     worker.postMessage({ type: "solve", request: {
       contest: state.contest,
-      entries: state.entries[state.contest],
+      entries: entries,
       included: included,
       salaryCap: capValue(),
       detail: el("detail").value,
@@ -792,7 +808,7 @@ details.panel summary{cursor:pointer; padding:14px 16px; font-weight:600}
   function renderStats(result) {
     var tiles = result.contest === "h2h" ? [
       ["Expected wins", num(result.expected_wins) + " of " + result.filled],
-      ["Win rate", pct(result.win_rate)],
+      ["Win / tie / loss", wtl(result.outright_win_rate, result.tie_rate, result.loss_rate)],
       ["All lose", pct(result.zero_wins)],
       ["Winning record", pct(result.winning_record)]
     ] : [
@@ -812,12 +828,12 @@ details.panel summary{cursor:pointer; padding:14px 16px; font-weight:600}
     var message;
     if (result.contest === "h2h") {
       message = (result.method === "optimal"
-        ? "The highest total projection any set of entries can reach under these limits (+" +
+        ? "Best total projection among the searched lineups (the 5,000 highest-projected) under these limits (+" +
           num(result.expected_fp_total - result.greedy_expected) + " points over picking in order)."
         : result.method === "best-found"
           ? "The best set the solver found in its time limit."
           : "Entries in order of projected points (the exact solver was unavailable).") +
-        " Win rates are against an opponent playing one of the " + result.opponents +
+        " Equity counts a win as 1 and a tie, which splits the prize, as ½. It is measured against an opponent playing one of the " + result.opponents +
         " highest-projected lineups.";
     } else {
       message = "Each entry adds the most to your best score across the simulated games" +
@@ -851,9 +867,12 @@ details.panel summary{cursor:pointer; padding:14px 16px; font-weight:600}
       }).join(" ");
       var meta = "", right = "";
       if (result.contest === "h2h") {
-        right = '<span class="win">' + pct(entry.win_chance) + " win</span>";
+        right = '<span class="win" title="Win ' + pct(entry.win_prob) + ", tie " + pct(entry.tie_prob) +
+          ", loss " + pct(entry.loss_prob) + '. A tie splits the prize, so equity counts it as half.">' +
+          pct(entry.win_chance) + " equity</span>";
+        meta += " · W/T/L " + wtl(entry.win_prob, entry.tie_prob, entry.loss_prob);
       } else {
-        meta = " · range " + num(entry.floor_p25, 0) + "–" + num(entry.ceiling_p90, 0) +
+        meta = " · simulated P25–P90 " + num(entry.floor_p25, 0) + "–" + num(entry.ceiling_p90, 0) +
           (reference.has(lineupKey(entry)) ? ' <span class="badge good">also published</span>' : "");
       }
       return '<div class="entry"><div class="entry-head"><span class="n">' + (i + 1) + "</span>" +
