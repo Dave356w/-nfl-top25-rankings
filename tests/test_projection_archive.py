@@ -66,6 +66,16 @@ class ProjectionArchiveTests(unittest.TestCase):
         self.assertEqual(result["direct"]["blend_50_50"]["mae"], 0)
         self.assertEqual(result["three_source"]["n"], 1)
         self.assertEqual(result["td_estimate"]["n"], 1)
+        self.assertEqual(result["forward_test"]["overall"], {"n": 0})
+
+    def test_forward_market_is_paired_by_kickoff_week(self):
+        data = snapshot("2026-12-12T08:00:00Z")
+        data["predictions"][0].update(kickoff_utc="2026-12-14T01:20:00Z",
+            market_captured_utc="2026-12-12T08:05:00Z", market_quality="good", market_fp=14)
+        actuals = self.actuals().assign(realized_at_utc="2026-12-14T05:00:00Z")
+        result = archive.evaluate([data], actuals)["market"]["forward_test"]
+        self.assertEqual(result["overall"]["blend_50_50"]["mae"], 0)
+        self.assertEqual(result["by_week_start"], {"2026-12-08": result["overall"]})
 
     def test_unmatched_actuals_are_not_assumed_zero(self):
         report=archive.evaluate([snapshot()],self.actuals().iloc[:0])
