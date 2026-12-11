@@ -1660,6 +1660,8 @@ if (typeof module !== "undefined" && module.exports) {
     hurdleScoreCorrelation, constructionSchedule, apportionedRuleCounts,
     matchesConstructionRule, h2hMultiEntry, topPairs, engineOptions, solve,
     covarianceMatrix: () => covariance,
+    scoreInto, quantileIndex,
+    playerDraws: (id) => scenarios.slice(id * simCount, (id + 1) * simCount),
   };
 }
 
