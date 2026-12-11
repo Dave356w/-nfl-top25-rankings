@@ -21,6 +21,10 @@
 // at a deep reserve's real zero rate that would leave no non-zero spread.
 //
 // Default cutoff: the median kickoff among games with a published portfolio.
+//
+// Artifact mode compares two production calibration files by position and
+// depth bucket instead (the fitted one must be trained before the cutoff):
+//   node tools/replay_zero_rates.js --fitted new.json --baseline model/zero_score_calibration.json
 "use strict";
 const path = require("node:path");
 const worker = require("../site/showdown-worker.js");
@@ -60,6 +64,17 @@ function applyRates(model, rates) {
     if (!fit || p.marginal) return p;
     const z0 = Number(p.zero) || 0;
     return rezero(p, Math.min(MAX_ZERO, fit.weight * fit.actual_zero + (1 - fit.weight) * z0));
+  })};
+}
+
+// A production zero-calibration artifact (model/zero_score_calibration.json):
+// zero rate by position and depth bucket (4 = 4 and deeper), each player's
+// positive shape kept.
+function applyArtifact(model, artifact) {
+  return {...model, players: model.players.map((p) => {
+    const table = artifact.zero[p.pos];
+    if (!table || p.marginal) return p;
+    return rezero(p, Number(table[String(Math.min(Math.max(Number(p.depth) || 1, 1), 4))]));
   })};
 }
 
@@ -103,12 +118,23 @@ async function main() {
     });
   }
   const rates = fitRates(training);
+  // Artifact mode: compare two production calibration files instead.
+  const load = (file) => file && JSON.parse(require("node:fs").readFileSync(file, "utf8"));
+  const fittedArtifact = load(args.fitted), baselineArtifact = load(args.baseline);
+  if (fittedArtifact && Date.parse(fittedArtifact.last_training_kickoff) >= cutoff) {
+    throw Error("The fitted artifact was trained on games at or after the cutoff");
+  }
+  const fittedModel = (m) => fittedArtifact ? applyArtifact(m, fittedArtifact) : applyRates(m, rates);
+  const baselineModel = (m) => baselineArtifact ? applyArtifact(m, baselineArtifact) : m;
+  const zeroOf = (artifact, p) => Number(artifact.zero[p.pos][String(Math.min(Math.max(Number(p.depth) || 1, 1), 4))]);
 
   // Calibration on the later games, before and after.
   const testRows = testPlayers.filter((r) => r.group).map((r) => {
     const fit = rates[r.group];
-    const z1 = fit ? Math.min(MAX_ZERO, fit.weight * fit.actual_zero + (1 - fit.weight) * r.zero_model) : r.zero_model;
-    return {game: r.game, group: r.group, actual: r.actual, z0: r.zero_model, z1};
+    const z1 = fittedArtifact ? zeroOf(fittedArtifact, r.player)
+      : fit ? Math.min(MAX_ZERO, fit.weight * fit.actual_zero + (1 - fit.weight) * r.zero_model) : r.zero_model;
+    const z0 = baselineArtifact ? zeroOf(baselineArtifact, r.player) : r.zero_model;
+    return {game: r.game, group: r.group, actual: r.actual, z0, z1};
   });
   const gap = (rows, key) => ({gap: rows.reduce((s, r) => s + (r.actual === 0) - r[key], 0) / rows.length,
     ci: grader.clusterInterval(rows, (s) => s.reduce((t, r) => t + (r.actual === 0) - r[key], 0) / s.length)});
@@ -139,8 +165,8 @@ async function main() {
       return worker.solve({contest: "tournament", entries: count, salaryCap: m.salary_cap, detail: "full"}).entries;
     };
     const started = Date.now();
-    const current = solveWith(model);
-    const fitted = solveWith(applyRates(model, rates));
+    const current = solveWith(baselineModel(model));
+    const fitted = solveWith(fittedModel(model));
     worker.setModel(model);
     const naive = grader.naivePortfolio(model, count);
     const portfolios = {current, fitted, naive, published: model.reference.portfolio};
@@ -168,7 +194,8 @@ async function main() {
   }
   const best = comparisons.fitted_vs_current.best;
   console.log(JSON.stringify({
-    cutoff_utc: new Date(cutoff).toISOString(), shrink: SHRINK,
+    cutoff_utc: new Date(cutoff).toISOString(), shrink: fittedArtifact ? null : SHRINK,
+    fitted_artifact: args.fitted || null, baseline_artifact: args.baseline || null,
     ship_rule: "fitted best actual entry not worse than current (95% CI lower bound above -1 FP) and the test-game zero gap closes",
     ship: games.length >= 2 && best.ci[0] > -1 && Math.abs(calibration.fitted.gap) < Math.abs(calibration.current.gap),
     training: {players: training.length, games: new Set(training.map((r) => r.game)).size},
@@ -180,6 +207,6 @@ async function main() {
   }, null, 2));
 }
 
-module.exports = {groupOf, positiveCv2, rezero, fitRates, applyRates, scoreEntries, deepShare};
+module.exports = {groupOf, positiveCv2, rezero, fitRates, applyRates, applyArtifact, scoreEntries, deepShare};
 
 if (require.main === module) main().catch((error) => { console.error(error); process.exit(1); });
