@@ -1,0 +1,108 @@
+name: Weekly zero-rate refit (opens a PR)
+
+# Refits the production zero-score rates from every frozen Showdown pool that
+# has settled, scored as entered, and opens a pull request with the change.
+# Nothing here touches main: the daily publish picks the new rates up only
+# after the PR is merged (model/zero_score_calibration.json is in its paths).
+#
+# A PR opened with GITHUB_TOKEN does not start other workflows, so this job
+# runs the full test suite itself before opening one. The repository setting
+# "Allow GitHub Actions to create and approve pull requests" must be on.
+
+on:
+  schedule:
+    - cron: "23 17 * * 2"   # Tue 17:23 UTC (9:23 a.m. Pacific): after Monday night, snap counts posted
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: zero-refit
+  cancel-in-progress: false
+
+jobs:
+  refit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Stop after the 2026 season
+        id: window
+        run: |
+          if [ "$(date -u +%Y%m%d)" -gt 20270215 ]; then
+            echo "2026 season refits are finished; disable this workflow."
+            echo "active=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "active=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.window.outputs.active == 'true'
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        if: steps.window.outputs.active == 'true'
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - uses: actions/setup-node@v4
+        if: steps.window.outputs.active == 'true'
+        with:
+          node-version: "20"
+
+      - run: pip install -r requirements.txt
+        if: steps.window.outputs.active == 'true'
+
+      - name: Rebuild outcomes and refit
+        if: steps.window.outputs.active == 'true'
+        run: |
+          cp model/zero_score_calibration.json "$RUNNER_TEMP/zero_old.json"
+          python tools/build_actuals.py --output model/actual_results_2026.csv
+          python tools/build_participation.py --output model/participation_2026.csv
+          node tools/export_as_entered_outcomes.js > model/as_entered_outcomes_2026.csv
+          python tools/build_zero_score_calibration.py \
+            --source model/as_entered_outcomes_2026.csv --population as_entered \
+            --cutoff "$(date -u +%Y-%m-%dT%H:%M:%S+00:00)"
+          python tools/export_depth_model.py
+
+      - name: Check the refit
+        if: steps.window.outputs.active == 'true'
+        run: |
+          python tools/check_zero_refit.py --old "$RUNNER_TEMP/zero_old.json" \
+            --summary "$RUNNER_TEMP/summary.md"
+          cat "$RUNNER_TEMP/summary.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Test
+        if: steps.window.outputs.active == 'true'
+        run: python -m unittest discover -s tests
+
+      - name: Open the pull request
+        if: steps.window.outputs.active == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- model/zero_score_calibration.json; then
+            echo "No rate changed; nothing to propose."
+            exit 0
+          fi
+          branch="data/zero-refit-$(date -u +%Y%m%d)"
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add model/zero_score_calibration.json site/data/depth_model.json \
+            model/actual_results_2026.csv model/participation_2026.csv model/as_entered_outcomes_2026.csv
+          git commit -m "data: weekly zero-rate refit $(date -u +%Y-%m-%d)"
+          git push -f origin "$branch"
+          {
+            cat "$RUNNER_TEMP/summary.md"
+            echo
+            echo "Fitted with tools/build_zero_score_calibration.py --population as_entered."
+            echo "No rate moved more than 15 points and the full test suite passed in [this run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)."
+            echo "Merging publishes the new rates with the next daily build."
+          } > "$RUNNER_TEMP/body.md"
+          gh pr create --base main --head "$branch" \
+            --title "Weekly zero-rate refit $(date -u +%Y-%m-%d)" --body-file "$RUNNER_TEMP/body.md" \
+          || gh pr edit "$branch" --body-file "$RUNNER_TEMP/body.md"

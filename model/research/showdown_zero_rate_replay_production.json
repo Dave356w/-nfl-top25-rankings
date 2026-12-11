@@ -1,0 +1,981 @@
+{
+  "cutoff_utc": "2026-10-19T00:20:00.000Z",
+  "shrink": null,
+  "fitted_artifact": "/tmp/zero_split.json",
+  "baseline_artifact": "/tmp/zero_old.json",
+  "ship_rule": "fitted best actual entry not worse than current (95% CI lower bound above -1 FP) and the test-game zero gap closes",
+  "ship": false,
+  "training": {
+    "players": 2405,
+    "games": 90
+  },
+  "rates": {
+    "QB 1": {
+      "n": 176,
+      "actual_zero": 0,
+      "model_zero": 0.013999999999999969,
+      "weight": 0.8148148148148148
+    },
+    "RB 1": {
+      "n": 179,
+      "actual_zero": 0.01675977653631285,
+      "model_zero": 0.0060000000000000045,
+      "weight": 0.817351598173516
+    },
+    "RB 2": {
+      "n": 171,
+      "actual_zero": 0.11695906432748537,
+      "model_zero": 0.02799999999999995,
+      "weight": 0.8104265402843602
+    },
+    "RB 3": {
+      "n": 128,
+      "actual_zero": 0.4921875,
+      "model_zero": 0.0629999999999999,
+      "weight": 0.7619047619047619
+    },
+    "RB 4": {
+      "n": 59,
+      "actual_zero": 0.6779661016949152,
+      "model_zero": 0.1399999999999999,
+      "weight": 0.5959595959595959
+    },
+    "RB 5": {
+      "n": 25,
+      "actual_zero": 0.64,
+      "model_zero": 0.1400000000000001,
+      "weight": 0.38461538461538464
+    },
+    "TE 1": {
+      "n": 176,
+      "actual_zero": 0.08522727272727272,
+      "model_zero": 0.048000000000000036,
+      "weight": 0.8148148148148148
+    },
+    "TE 2": {
+      "n": 171,
+      "actual_zero": 0.4444444444444444,
+      "model_zero": 0.1409999999999994,
+      "weight": 0.8104265402843602
+    },
+    "TE 3": {
+      "n": 141,
+      "actual_zero": 0.6595744680851063,
+      "model_zero": 0.1759999999999995,
+      "weight": 0.7790055248618785
+    },
+    "TE 4": {
+      "n": 66,
+      "actual_zero": 0.7424242424242424,
+      "model_zero": 0.1760000000000001,
+      "weight": 0.6226415094339622
+    },
+    "TE 5": {
+      "n": 35,
+      "actual_zero": 0.8285714285714286,
+      "model_zero": 0.17600000000000007,
+      "weight": 0.4666666666666667
+    },
+    "WR 1": {
+      "n": 178,
+      "actual_zero": 0.033707865168539325,
+      "model_zero": 0.020000000000000014,
+      "weight": 0.8165137614678899
+    },
+    "WR 2": {
+      "n": 179,
+      "actual_zero": 0.07262569832402235,
+      "model_zero": 0.05599999999999987,
+      "weight": 0.817351598173516
+    },
+    "WR 3": {
+      "n": 147,
+      "actual_zero": 0.2857142857142857,
+      "model_zero": 0.109,
+      "weight": 0.786096256684492
+    },
+    "WR 4": {
+      "n": 160,
+      "actual_zero": 0.4375,
+      "model_zero": 0.1849999999999995,
+      "weight": 0.8
+    },
+    "WR 5": {
+      "n": 234,
+      "actual_zero": 0.6367521367521367,
+      "model_zero": 0.1850000000000002,
+      "weight": 0.8540145985401459
+    }
+  },
+  "calibration": {
+    "players": 1748,
+    "games": 72,
+    "actual_zero": 0.30205949656750575,
+    "current": {
+      "gap": 0.0723702114505791,
+      "ci": [
+        0.05689163876774124,
+        0.08690333616843485
+      ],
+      "brier": 0.15284851160552987
+    },
+    "fitted": {
+      "gap": 0.027116077780158978,
+      "ci": [
+        0.011901645680943991,
+        0.04123068624084007
+      ],
+      "brier": 0.13893187361665096
+    },
+    "brier_change_ci": [
+      -0.016746157112775356,
+      -0.011044553867604168
+    ],
+    "by_group": {
+      "QB 1": {
+        "n": 144,
+        "actual_zero": 0.006944444444444444,
+        "current_zero": 0.004375000000000009,
+        "fitted_zero": 0.001609195402298847
+      },
+      "RB 1": {
+        "n": 143,
+        "actual_zero": 0.006993006993006993,
+        "current_zero": 0.001874999999999996,
+        "fitted_zero": 0.011910112359550588
+      },
+      "RB 2": {
+        "n": 128,
+        "actual_zero": 0.078125,
+        "current_zero": 0.1403278688524593,
+        "fitted_zero": 0.11505882352941159
+      },
+      "RB 3": {
+        "n": 112,
+        "actual_zero": 0.5446428571428571,
+        "current_zero": 0.26520000000000005,
+        "fitted_zero": 0.4357352941176481
+      },
+      "RB 4": {
+        "n": 40,
+        "actual_zero": 0.675,
+        "current_zero": 0.4514285714285716,
+        "fitted_zero": 0.5387755102040818
+      },
+      "RB 5": {
+        "n": 17,
+        "actual_zero": 0.8235294117647058,
+        "current_zero": 0.4514285714285713,
+        "fitted_zero": 0.5387755102040818
+      },
+      "TE 1": {
+        "n": 144,
+        "actual_zero": 0.0625,
+        "current_zero": 0.030625000000000006,
+        "fitted_zero": 0.07405714285714284
+      },
+      "TE 2": {
+        "n": 139,
+        "actual_zero": 0.35251798561151076,
+        "current_zero": 0.409841269841271,
+        "fitted_zero": 0.4368047337278112
+      },
+      "TE 3": {
+        "n": 119,
+        "actual_zero": 0.6722689075630253,
+        "current_zero": 0.4956190476190462,
+        "fitted_zero": 0.5770629370629353
+      },
+      "TE 4": {
+        "n": 63,
+        "actual_zero": 0.8888888888888888,
+        "current_zero": 0.4956190476190478,
+        "fitted_zero": 0.6860176991150436
+      },
+      "TE 5": {
+        "n": 8,
+        "actual_zero": 1,
+        "current_zero": 0.49561904761904774,
+        "fitted_zero": 0.6860176991150442
+      },
+      "WR 1": {
+        "n": 144,
+        "actual_zero": 0.041666666666666664,
+        "current_zero": 0.03749999999999995,
+        "fitted_zero": 0.030508474576271236
+      },
+      "WR 2": {
+        "n": 143,
+        "actual_zero": 0.0979020979020979,
+        "current_zero": 0.049523809523809526,
+        "fitted_zero": 0.0684745762711863
+      },
+      "WR 3": {
+        "n": 130,
+        "actual_zero": 0.26153846153846155,
+        "current_zero": 0.2617241379310337,
+        "fitted_zero": 0.2615068493150687
+      },
+      "WR 4": {
+        "n": 135,
+        "actual_zero": 0.4962962962962963,
+        "current_zero": 0.4567567567567555,
+        "fitted_zero": 0.5382749326145556
+      },
+      "WR 5": {
+        "n": 139,
+        "actual_zero": 0.6546762589928058,
+        "current_zero": 0.4567567567567554,
+        "fitted_zero": 0.5382749326145556
+      }
+    }
+  },
+  "test_games": 19,
+  "skipped": [
+    {
+      "game": "nfl.g.13593515",
+      "reason": "unknown outcome in an entry"
+    }
+  ],
+  "comparisons": {
+    "fitted_vs_current": {
+      "best": {
+        "fitted": 89.21947368421053,
+        "current": 90.0078947368421,
+        "difference": -0.7884210526315807,
+        "ci": [
+          -2.2900000000000005,
+          0.5163157894736821
+        ],
+        "ahead": 6,
+        "behind": 6
+      },
+      "top3": {
+        "fitted": 84.7782456140351,
+        "current": 85.3721052631579,
+        "difference": -0.5938596491228062,
+        "ci": [
+          -1.6292982456140384,
+          0.3835087719298247
+        ],
+        "ahead": 9,
+        "behind": 9
+      },
+      "mean": {
+        "fitted": 69.68204970760235,
+        "current": 69.92301388888889,
+        "difference": -0.24096418128654942,
+        "ci": [
+          -0.6992763157894757,
+          0.2042470760233929
+        ],
+        "ahead": 7,
+        "behind": 12
+      }
+    },
+    "current_vs_naive": {
+      "best": {
+        "current": 90.0078947368421,
+        "naive": 85.88947368421051,
+        "difference": 4.1184210526315805,
+        "ci": [
+          1.3221052631578998,
+          7.212631578947371
+        ],
+        "ahead": 11,
+        "behind": 4
+      },
+      "top3": {
+        "current": 85.3721052631579,
+        "naive": 83.04578947368421,
+        "difference": 2.326315789473686,
+        "ci": [
+          0.18473684210526903,
+          4.35473684210526
+        ],
+        "ahead": 13,
+        "behind": 6
+      },
+      "mean": {
+        "current": 69.92301388888889,
+        "naive": 72.91444663742689,
+        "difference": -2.991432748538012,
+        "ci": [
+          -4.891467105263153,
+          -0.992631578947368
+        ],
+        "ahead": 4,
+        "behind": 15
+      }
+    },
+    "fitted_vs_naive": {
+      "best": {
+        "fitted": 89.21947368421053,
+        "naive": 85.88947368421051,
+        "difference": 3.33,
+        "ci": [
+          0.5178947368421054,
+          6.251052631578948
+        ],
+        "ahead": 11,
+        "behind": 5
+      },
+      "top3": {
+        "fitted": 84.7782456140351,
+        "naive": 83.04578947368421,
+        "difference": 1.73245614035088,
+        "ci": [
+          -0.43403508771929356,
+          3.6763157894736898
+        ],
+        "ahead": 12,
+        "behind": 7
+      },
+      "mean": {
+        "fitted": 69.68204970760235,
+        "naive": 72.91444663742689,
+        "difference": -3.2323969298245614,
+        "ci": [
+          -5.352815789473688,
+          -1.1487456140350907
+        ],
+        "ahead": 5,
+        "behind": 14
+      }
+    }
+  },
+  "deep_share": {
+    "current": 0.1934210526315789,
+    "fitted": 0.2016081871345029
+  },
+  "mean_shared_entries": 0.5316520467836259,
+  "games": [
+    {
+      "game": "nfl.g.13593623",
+      "kickoff_utc": "Sun, 18 Oct 2026 17:20:00 -0700",
+      "matchup": "DAL vs GB",
+      "entries": 20,
+      "scores": {
+        "current": {
+          "best": 78.78,
+          "top3": 75.76333333333334,
+          "mean": 60.27900000000001
+        },
+        "fitted": {
+          "best": 71.48,
+          "top3": 70.14333333333333,
+          "mean": 58.79899999999999
+        },
+        "naive": {
+          "best": 71.48,
+          "top3": 70.63333333333334,
+          "mean": 61.72600000000001
+        },
+        "published": {
+          "best": 77.59,
+          "top3": 71.08666666666666,
+          "mean": 58.028000000000006
+        }
+      },
+      "shared_entries": 8,
+      "deep_share": {
+        "current": 0.3,
+        "fitted": 0.35
+      }
+    },
+    {
+      "game": "nfl.g.13593624",
+      "kickoff_utc": "Mon, 19 Oct 2026 17:15:00 -0700",
+      "matchup": "WAS vs SF",
+      "entries": 15,
+      "scores": {
+        "current": {
+          "best": 97.34,
+          "top3": 93.03333333333332,
+          "mean": 83.004
+        },
+        "fitted": {
+          "best": 97.86,
+          "top3": 94.62,
+          "mean": 83.06933333333333
+        },
+        "naive": {
+          "best": 101.75999999999999,
+          "top3": 99.42,
+          "mean": 88.13733333333333
+        },
+        "published": {
+          "best": 100.3,
+          "top3": 96.24666666666667,
+          "mean": 81.88466666666666
+        }
+      },
+      "shared_entries": 10,
+      "deep_share": {
+        "current": 0.2,
+        "fitted": 0.2
+      }
+    },
+    {
+      "game": "nfl.g.13593625",
+      "kickoff_utc": "Thu, 22 Oct 2026 17:15:00 -0700",
+      "matchup": "NE vs CHI",
+      "entries": 16,
+      "scores": {
+        "current": {
+          "best": 119.72000000000001,
+          "top3": 111.22666666666669,
+          "mean": 90.771875
+        },
+        "fitted": {
+          "best": 119.72000000000001,
+          "top3": 106.53666666666668,
+          "mean": 90.29812500000003
+        },
+        "naive": {
+          "best": 107.78,
+          "top3": 105.64666666666666,
+          "mean": 93.32249999999999
+        },
+        "published": {
+          "best": 113.92000000000002,
+          "top3": 108.77333333333335,
+          "mean": 84.70625000000003
+        }
+      },
+      "shared_entries": 5,
+      "deep_share": {
+        "current": 0.25,
+        "fitted": 0.25
+      }
+    },
+    {
+      "game": "nfl.g.13593453",
+      "kickoff_utc": "Sun, 25 Oct 2026 06:30:00 -0700",
+      "matchup": "PIT vs NO",
+      "entries": 18,
+      "scores": {
+        "current": {
+          "best": 69.2,
+          "top3": 65.25333333333333,
+          "mean": 53.39388888888888
+        },
+        "fitted": {
+          "best": 71.5,
+          "top3": 65.63333333333334,
+          "mean": 53.26111111111111
+        },
+        "naive": {
+          "best": 71.31,
+          "top3": 70.25333333333333,
+          "mean": 60.782777777777774
+        },
+        "published": {
+          "best": 71.31,
+          "top3": 65.17,
+          "mean": 51.93555555555557
+        }
+      },
+      "shared_entries": 4,
+      "deep_share": {
+        "current": 0,
+        "fitted": 0.05555555555555555
+      }
+    },
+    {
+      "game": "nfl.g.13593679",
+      "kickoff_utc": "Sun, 25 Oct 2026 17:20:00 -0700",
+      "matchup": "KC vs SEA",
+      "entries": 16,
+      "scores": {
+        "current": {
+          "best": 90.88000000000001,
+          "top3": 85.38,
+          "mean": 69.15
+        },
+        "fitted": {
+          "best": 83.48,
+          "top3": 82.19666666666666,
+          "mean": 66.49687499999999
+        },
+        "naive": {
+          "best": 90.88000000000001,
+          "top3": 89.51333333333334,
+          "mean": 80.209375
+        },
+        "published": {
+          "best": 83.48,
+          "top3": 81.11333333333333,
+          "mean": 61.521875000000016
+        }
+      },
+      "shared_entries": 8,
+      "deep_share": {
+        "current": 0.125,
+        "fitted": 0.125
+      }
+    },
+    {
+      "game": "nfl.g.13593680",
+      "kickoff_utc": "Mon, 26 Oct 2026 17:15:00 -0700",
+      "matchup": "DAL vs PHI",
+      "entries": 20,
+      "scores": {
+        "current": {
+          "best": 97.57,
+          "top3": 93.00333333333333,
+          "mean": 81.67999999999998
+        },
+        "fitted": {
+          "best": 97.97,
+          "top3": 95.67666666666666,
+          "mean": 81.21399999999998
+        },
+        "naive": {
+          "best": 98.26,
+          "top3": 96.00666666666666,
+          "mean": 84.60650000000001
+        },
+        "published": {
+          "best": 97.57,
+          "top3": 92.19666666666666,
+          "mean": 79.708
+        }
+      },
+      "shared_entries": 9,
+      "deep_share": {
+        "current": 0.1,
+        "fitted": 0.1
+      }
+    },
+    {
+      "game": "nfl.g.13593681",
+      "kickoff_utc": "Thu, 29 Oct 2026 17:15:00 -0700",
+      "matchup": "CAR vs GB",
+      "entries": 20,
+      "scores": {
+        "current": {
+          "best": 93.72,
+          "top3": 88.04666666666667,
+          "mean": 74.48249999999999
+        },
+        "fitted": {
+          "best": 93.72,
+          "top3": 88.80000000000001,
+          "mean": 75.07199999999999
+        },
+        "naive": {
+          "best": 80.74000000000001,
+          "top3": 80.28000000000002,
+          "mean": 73.3535
+        },
+        "published": {
+          "best": 93.72,
+          "top3": 89.71999999999998,
+          "mean": 75.01899999999999
+        }
+      },
+      "shared_entries": 13,
+      "deep_share": {
+        "current": 0.2,
+        "fitted": 0.15
+      }
+    },
+    {
+      "game": "nfl.g.13593693",
+      "kickoff_utc": "Sun, 1 Nov 2026 17:20:00 -0800",
+      "matchup": "PHI vs WAS",
+      "entries": 20,
+      "scores": {
+        "current": {
+          "best": 70.68,
+          "top3": 67.22666666666667,
+          "mean": 57.56700000000001
+        },
+        "fitted": {
+          "best": 67.75,
+          "top3": 66.38666666666667,
+          "mean": 57.01649999999999
+        },
+        "naive": {
+          "best": 68.35,
+          "top3": 67.58333333333333,
+          "mean": 61.467999999999996
+        },
+        "published": {
+          "best": 67.48,
+          "top3": 66.38666666666667,
+          "mean": 55.25599999999999
+        }
+      },
+      "shared_entries": 8,
+      "deep_share": {
+        "current": 0.15,
+        "fitted": 0.2
+      }
+    },
+    {
+      "game": "nfl.g.13593694",
+      "kickoff_utc": "Mon, 2 Nov 2026 17:15:00 -0800",
+      "matchup": "CHI vs SEA",
+      "entries": 20,
+      "scores": {
+        "current": {
+          "best": 94.52000000000001,
+          "top3": 90.64333333333333,
+          "mean": 79.43150000000001
+        },
+        "fitted": {
+          "best": 98.37,
+          "top3": 94.18,
+          "mean": 80.775
+        },
+        "naive": {
+          "best": 94.52000000000001,
+          "top3": 85.24000000000001,
+          "mean": 75.821
+        },
+        "published": {
+          "best": 94.52000000000001,
+          "top3": 92.06333333333333,
+          "mean": 77.398
+        }
+      },
+      "shared_entries": 11,
+      "deep_share": {
+        "current": 0.35,
+        "fitted": 0.35
+      }
+    },
+    {
+      "game": "nfl.g.13593695",
+      "kickoff_utc": "Thu, 5 Nov 2026 17:15:00 -0800",
+      "matchup": "JAX vs BAL",
+      "entries": 20,
+      "scores": {
+        "current": {
+          "best": 60.77,
+          "top3": 58.06,
+          "mean": 44.08800000000001
+        },
+        "fitted": {
+          "best": 60.77,
+          "top3": 58.23333333333333,
+          "mean": 43.4655
+        },
+        "naive": {
+          "best": 60.77,
+          "top3": 57.23666666666666,
+          "mean": 46.615
+        },
+        "published": {
+          "best": 68.78,
+          "top3": 61.21999999999999,
+          "mean": 44.546499999999995
+        }
+      },
+      "shared_entries": 9,
+      "deep_share": {
+        "current": 0.15,
+        "fitted": 0.2
+      }
+    },
+    {
+      "game": "nfl.g.13593436",
+      "kickoff_utc": "Sun, 8 Nov 2026 06:30:00 -0800",
+      "matchup": "CIN vs ATL",
+      "entries": 20,
+      "scores": {
+        "current": {
+          "best": 97.07000000000001,
+          "top3": 96.68333333333332,
+          "mean": 87.362
+        },
+        "fitted": {
+          "best": 97.07000000000001,
+          "top3": 95.58333333333333,
+          "mean": 86.273
+        },
+        "naive": {
+          "best": 96.09,
+          "top3": 95.29,
+          "mean": 91.46199999999999
+        },
+        "published": {
+          "best": 96.88999999999999,
+          "top3": 94.81666666666666,
+          "mean": 84.029
+        }
+      },
+      "shared_entries": 11,
+      "deep_share": {
+        "current": 0.05,
+        "fitted": 0.05
+      }
+    },
+    {
+      "game": "nfl.g.13593707",
+      "kickoff_utc": "Sun, 8 Nov 2026 17:20:00 -0800",
+      "matchup": "TB vs CHI",
+      "entries": 20,
+      "scores": {
+        "current": {
+          "best": 91.23,
+          "top3": 85.60000000000001,
+          "mean": 65.186
+        },
+        "fitted": {
+          "best": 91.23,
+          "top3": 82.74333333333335,
+          "mean": 64.393
+        },
+        "naive": {
+          "best": 89.36,
+          "top3": 78.15999999999998,
+          "mean": 57.472500000000004
+        },
+        "published": {
+          "best": 89.33000000000001,
+          "top3": 84.63333333333334,
+          "mean": 65.1315
+        }
+      },
+      "shared_entries": 19,
+      "deep_share": {
+        "current": 0.3,
+        "fitted": 0.3
+      }
+    },
+    {
+      "game": "nfl.g.13593740",
+      "kickoff_utc": "Mon, 9 Nov 2026 17:15:00 -0800",
+      "matchup": "BUF vs MIN",
+      "entries": 20,
+      "scores": {
+        "current": {
+          "best": 62.790000000000006,
+          "top3": 56.12333333333334,
+          "mean": 40.674499999999995
+        },
+        "fitted": {
+          "best": 58.35000000000001,
+          "top3": 54.92666666666668,
+          "mean": 40.665499999999994
+        },
+        "naive": {
+          "best": 47.43,
+          "top3": 46.830000000000005,
+          "mean": 38.785
+        },
+        "published": {
+          "best": 65.91,
+          "top3": 64.76333333333334,
+          "mean": 44.30200000000001
+        }
+      },
+      "shared_entries": 9,
+      "deep_share": {
+        "current": 0.15,
+        "fitted": 0.1
+      }
+    },
+    {
+      "game": "nfl.g.13593503",
+      "kickoff_utc": "Thu, 12 Nov 2026 17:15:00 -0800",
+      "matchup": "WAS vs NYG",
+      "entries": 20,
+      "scores": {
+        "current": {
+          "best": 101.16000000000001,
+          "top3": 98.42666666666668,
+          "mean": 78.85499999999999
+        },
+        "fitted": {
+          "best": 97.76,
+          "top3": 96.39333333333333,
+          "mean": 79.05600000000001
+        },
+        "naive": {
+          "best": 94.86,
+          "top3": 92.92,
+          "mean": 82.03
+        },
+        "published": {
+          "best": 100.14000000000001,
+          "top3": 98.08666666666669,
+          "mean": 78.1225
+        }
+      },
+      "shared_entries": 8,
+      "deep_share": {
+        "current": 0.1,
+        "fitted": 0.1
+      }
+    },
+    {
+      "game": "nfl.g.13593454",
+      "kickoff_utc": "Sun, 15 Nov 2026 06:30:00 -0800",
+      "matchup": "NE vs DET",
+      "entries": 20,
+      "scores": {
+        "current": {
+          "best": 120.77000000000001,
+          "top3": 107.16000000000001,
+          "mean": 77.6925
+        },
+        "fitted": {
+          "best": 120.77000000000001,
+          "top3": 107.16000000000001,
+          "mean": 76.88050000000001
+        },
+        "naive": {
+          "best": 99.99000000000001,
+          "top3": 98.72333333333334,
+          "mean": 85.30799999999999
+        },
+        "published": {
+          "best": 125.57,
+          "top3": 113.58666666666666,
+          "mean": 77.347
+        }
+      },
+      "shared_entries": 14,
+      "deep_share": {
+        "current": 0.25,
+        "fitted": 0.3
+      }
+    },
+    {
+      "game": "nfl.g.13593514",
+      "kickoff_utc": "Sun, 15 Nov 2026 17:20:00 -0800",
+      "matchup": "PIT vs CIN",
+      "entries": 20,
+      "scores": {
+        "current": {
+          "best": 117.01,
+          "top3": 114.48333333333333,
+          "mean": 94.013
+        },
+        "fitted": {
+          "best": 118.75999999999999,
+          "top3": 114.89999999999999,
+          "mean": 95.25450000000001
+        },
+        "naive": {
+          "best": 118.86,
+          "top3": 113.09333333333332,
+          "mean": 102.86249999999998
+        },
+        "published": {
+          "best": 118.75999999999999,
+          "top3": 115.25999999999999,
+          "mean": 88.50750000000001
+        }
+      },
+      "shared_entries": 12,
+      "deep_share": {
+        "current": 0.05,
+        "fitted": 0.1
+      }
+    },
+    {
+      "game": "nfl.g.13593571",
+      "kickoff_utc": "Thu, 19 Nov 2026 17:15:00 -0800",
+      "matchup": "IND vs HOU",
+      "entries": 20,
+      "scores": {
+        "current": {
+          "best": 79.45,
+          "top3": 74.89333333333333,
+          "mean": 60.069500000000005
+        },
+        "fitted": {
+          "best": 79.45,
+          "top3": 73.98666666666666,
+          "mean": 59.1795
+        },
+        "naive": {
+          "best": 79.45,
+          "top3": 77.33,
+          "mean": 66.33400000000002
+        },
+        "published": {
+          "best": 79.45,
+          "top3": 70.58333333333333,
+          "mean": 56.0465
+        }
+      },
+      "shared_entries": 16,
+      "deep_share": {
+        "current": 0.4,
+        "fitted": 0.35
+      }
+    },
+    {
+      "game": "nfl.g.13593455",
+      "kickoff_utc": "Sun, 22 Nov 2026 17:20:00 -0800",
+      "matchup": "MIN vs SF",
+      "entries": 20,
+      "scores": {
+        "current": {
+          "best": 85.4,
+          "top3": 84.50000000000001,
+          "mean": 66.99499999999999
+        },
+        "fitted": {
+          "best": 89.95,
+          "top3": 85.68333333333334,
+          "mean": 68.88749999999999
+        },
+        "naive": {
+          "best": 83.80000000000001,
+          "top3": 79.63333333333334,
+          "mean": 68.83000000000001
+        },
+        "published": {
+          "best": 85.1,
+          "top3": 82.86666666666667,
+          "mean": 66.9725
+        }
+      },
+      "shared_entries": 8,
+      "deep_share": {
+        "current": 0.25,
+        "fitted": 0.3
+      }
+    },
+    {
+      "game": "nfl.g.13593582",
+      "kickoff_utc": "Mon, 23 Nov 2026 17:15:00 -0800",
+      "matchup": "CIN vs WAS",
+      "entries": 20,
+      "scores": {
+        "current": {
+          "best": 82.09,
+          "top3": 76.56333333333333,
+          "mean": 63.842000000000006
+        },
+        "fitted": {
+          "best": 79.21000000000001,
+          "top3": 77.00333333333334,
+          "mean": 63.90200000000001
+        },
+        "naive": {
+          "best": 76.21000000000001,
+          "top3": 74.07666666666667,
+          "mean": 66.2485
+        },
+        "published": {
+          "best": 77.01,
+          "top3": 75.57000000000001,
+          "mean": 62.522500000000015
+        }
+      },
+      "shared_entries": 13,
+      "deep_share": {
+        "current": 0.3,
+        "fitted": 0.25
+      }
+    }
+  ]
+}

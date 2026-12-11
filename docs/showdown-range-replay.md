@@ -142,6 +142,30 @@ On the same games, the current lab solver beat the naive top-N by **+4.1 FP** on
 
 **Verdict: the rule says don't ship.** The best-entry interval's lower bound, −1.02, misses −1 by 0.02. That is a noise-limited "no difference", not evidence of harm, but the rule was fixed in advance and it doesn't pass. The calibration gain is real, and it would make the displayed P25–P90 ranges and player zero chances more accurate. It isn't a lever on lineup quality at this sample size.
 
+## Production zero rates: as entered, refitted weekly
+
+`model/zero_score_calibration.json` is now fitted from the as-entered outcomes of every settled frozen pool, 4,297 player-games in 162 games. The previous file was fitted from 586 rows in 22 games. Production keeps its own method: shrinkage toward the legacy rates (strength 20), monotone pooling by depth, and each bucket's positive-score shape held fixed with total CV recomputed. Only the training population changes (`--population as_entered`).
+
+| Position | Depth | Previous | As entered |
+|---|---:|---:|---:|
+| RB | 2 | 14.0% | 9.6% |
+| RB | 3 | 26.5% | 48.2% |
+| RB | 4+ | 45.1% | 62.0% |
+| WR | 2 | 5.0% | 8.2% |
+| WR | 4+ | 45.7% | 55.3% |
+| TE | 1 | 3.1% | 7.3% |
+| TE | 3 | 49.6% | 63.0% |
+| TE | 4+ | 49.6% | 75.8% |
+| DEF | all | 1.6% | 3.2% |
+
+Other cells moved less than 1.1 points.
+
+Out-of-sample check, with the same method fitted only on games before October 19 and compared with the previous production file on the 72 later games (1,748 player-games): PIT variance improves from 0.096 to 0.091 (target 0.083; change interval −0.005 to −0.006), the share of scores in the lowest PIT decile falls from 15.4% to 13.7% (target 10%), and scores above P90 fall from 10.7% to 10.3%. CRPS is unchanged for players and for the published lineups. Scoring ranges widen slightly (simulated SD +0.15 FP per player).
+
+The same split, with the lineup solver (`tools/replay_zero_rates.js --fitted <split fit> --baseline <previous file>`, results in `model/research/showdown_zero_rate_replay_production.json`), closes the test-game zero gap from +7.2 to +2.7 points (Brier change −0.011 to −0.017). On 19 later portfolio games, the best actual entry moves −0.79 FP (95% CI −2.29 to +0.52; 6 games ahead, 6 behind) and the mean of the best three moves −0.59 (−1.63 to +0.38). **This fails the pre-set ship rule** (lower bound above −1 FP). The rates are proposed for their calibration gain, with no evidence that they improve lineups and a small, unresolved risk that they cost some best-entry points.
+
+`.github/workflows/zero_refit.yml` reruns the chain every Tuesday at 9:23 a.m. Pacific: actuals, participation, as-entered export, refit, and the page's depth table. It blocks the refit if any rate moves more than 15 points in one week or the training data shrinks (`tools/check_zero_refit.py`). It runs the full test suite and then opens a pull request with the rate table. Nothing reaches the site until that PR is merged.
+
 ## Reproduction
 
 From the repository root:
@@ -150,6 +174,9 @@ From the repository root:
 python tools/build_participation.py --output model/participation_2026.csv
 node tools/grade_showdown_ranges.js > ranges.json
 node tools/replay_zero_rates.js > zero_rate_replay.json   # about 20 minutes
+node tools/export_as_entered_outcomes.js > model/as_entered_outcomes_2026.csv
+python tools/build_zero_score_calibration.py --source model/as_entered_outcomes_2026.csv --population as_entered
+python tools/export_depth_model.py
 ```
 
 The first command downloads nflverse snap counts, weekly rosters, weekly stats and the DynastyProcess ID table (pass `--snaps`, `--rosters`, `--stats`, `--ids` to use local copies). Without the participation file the grader falls back to stat rows only.

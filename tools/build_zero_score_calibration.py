@@ -22,7 +22,15 @@ def isotonic(values,weights):
         for i in range(start,end+1):out[i]=total/weight
     return out
 
-def build(source,cutoff):
+SOURCES={
+    'yahoo_eligible':'Exact archived pregame eligible pools matched to Yahoo settled points.',
+    'as_entered':('Latest frozen pregame Showdown pools, scored as entered: nflverse stat rows '
+                  '(recovered by name where the Yahoo ID did not bridge), zero for players with '
+                  'snaps and no stat row, zero for players with no snap '
+                  '(tools/export_as_entered_outcomes.js).'),
+}
+
+def build(source,cutoff,population='yahoo_eligible'):
     data=list(csv.DictReader(Path(source).open()))
     rows=[]
     for row in data:
@@ -44,7 +52,7 @@ def build(source,cutoff):
     return dict(schema=1,family='eligible_pool_zero_only_v1',cutoff_utc=fitted['cutoff_utc'],
         last_training_kickoff=fitted['last_training_kickoff'],training_games=fitted['training_games'],
         training_rows=len(rows),prior_strength=fitted['prior_strength'],zero=zero,cv=cv,
-        source='Exact archived pregame eligible pools matched to Yahoo settled points.',
+        source=SOURCES[population],population=population,
         method='Unconditional zero probabilities by position/depth, beta shrinkage and weighted monotonic pooling. Preserve legacy positive conditional shape and unconditional means; recalculate total CV.',
         limitations=['This is zero-only calibration; signed-score and positive-tail refits remain research-only.',
             'Negative outcomes remain unsupported by this production distribution.',
@@ -55,6 +63,7 @@ if __name__=='__main__':
     parser.add_argument('--source',default=str(ROOT/'backtest_output/exposure_2026/player_game_outcomes.csv'))
     parser.add_argument('--cutoff',default=datetime.now(timezone.utc).isoformat())
     parser.add_argument('--output',default=str(ROOT/'model/zero_score_calibration.json'))
-    a=parser.parse_args();artifact=build(a.source,a.cutoff)
+    parser.add_argument('--population',choices=sorted(SOURCES),default='yahoo_eligible')
+    a=parser.parse_args();artifact=build(a.source,a.cutoff,a.population)
     Path(a.output).write_text(json.dumps(artifact,indent=2)+'\n')
     print(json.dumps({k:artifact[k] for k in ['family','cutoff_utc','training_rows','training_games']},indent=2))

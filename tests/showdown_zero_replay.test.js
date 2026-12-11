@@ -62,3 +62,25 @@ test("entries are scored with the Superstar at 1.5x, and unknown outcomes void t
     { pos: "TE", depth: 1 }, { pos: "DEF", depth: 3 }, { pos: "WR", depth: 1 }];
   assert.equal(z.deepShare([{ ids: [0, 2, 3, 4, 5] }, { ids: [0, 1, 2, 3, 4] }], players), .5);
 });
+
+test("a production artifact sets each player's rate by depth bucket, deep players share bucket 4", () => {
+  const artifact = { zero: { RB: { 1: .01, 2: .1, 3: .48, 4: .62 }, DEF: { 1: .03, 2: .03, 3: .03, 4: .03 } } };
+  const model = { players: [
+    { pos: "RB", depth: 3, fp: 3, cv: 1.2, zero: .2 }, { pos: "RB", depth: 6, fp: 1, cv: 1.5, zero: .3 },
+    { pos: "DEF", depth: 1, fp: 6, cv: .9, zero: .01 }, { pos: "QB", depth: 1, fp: 18, cv: .4, zero: 0 },
+  ] };
+  const out = z.applyArtifact(model, artifact);
+  assert.deepEqual(out.players.map((p) => p.zero), [.48, .62, .03, 0]);
+  assert.equal(out.players[3], model.players[3]);                       // no table: unchanged
+  assert.ok(Math.abs(z.positiveCv2(out.players[1].cv, .62) - z.positiveCv2(1.5, .3)) < 1e-12);
+});
+
+test("the outcome export quotes names that need it and keeps the builder's columns", () => {
+  const { csv, COLUMNS } = require(path.join(__dirname, "../tools/export_as_entered_outcomes.js"));
+  for (const c of ["game_id", "kickoff_utc", "position", "depth", "projected_fp", "actual_yahoo_fp", "cohort"]) {
+    assert.ok(COLUMNS.includes(c), c);
+  }
+  const text = csv([{ game_id: "g", kickoff_utc: "t", player: 'A "B", Jr.', position: "WR", depth: 4,
+    projected_fp: 2, actual_yahoo_fp: 0, outcome_kind: "played_no_stat", cohort: "earlier" }]);
+  assert.equal(text.split("\n")[1], 'g,t,"A ""B"", Jr.",WR,4,2,0,played_no_stat,earlier');
+});
