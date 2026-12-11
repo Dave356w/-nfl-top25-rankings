@@ -11,6 +11,8 @@ The simulated player zero rate was 9.6% against 14.1% observed (387 exact zeros)
 
 The nominal P25–P90 interval covers 65% for a continuous outcome. Lineups from one game share players and outcomes. Resampling whole games 5,000 times gave a 95% bootstrap interval of 61.8%–81.8% for the observed lineup coverage. The replay evaluates the combined effects of player distributions and same-game dependence. It cannot isolate a correlation error. The sample spans several generations of pregame projections and zero-rate tables.
 
+For the 380 matched offensive player-games explicitly using the Sleeper, ESPN and CBS mean, actual zeros were 15.8% against 17.9% simulated. Their inclusive interval covered 74.2%. Among 65 published lineups where every offensive member used that three-source mean, coverage was 73.8% across six games. The direction of the zero-rate error changes with the projection cohort.
+
 ## Players by position
 
 | Position | Graded | Actual zero | Simulated zero | Below P25 | Equal P25 | Below P90 | MAE (FP) |
