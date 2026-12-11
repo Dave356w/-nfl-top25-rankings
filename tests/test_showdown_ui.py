@@ -23,3 +23,10 @@ class ShowdownPageTests(unittest.TestCase):
             capture_output=True, text=True, timeout=30,
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_range_grader_helpers(self):
+        result = subprocess.run(
+            [NODE, "--test", str(Path(__file__).with_name("showdown_ranges.test.js"))],
+            capture_output=True, text=True, timeout=60,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
