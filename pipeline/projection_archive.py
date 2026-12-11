@@ -174,7 +174,21 @@ def evaluate(snapshots, actuals, excluded=None):
     market_pairs = [(row, float(lookup[key]['actual_fp'])) for (key, _), (_, row)
                     in latest_market.items() if key in lookup]
     direct = [(row, value) for row, value in market_pairs if row['market_quality'] != 'td-estimate']
+    # Freeze the 50/50 challenger before this cohort plays. Use direct markets
+    # and the same pre-kickoff paired forecasts as the historical comparison.
+    forward_start = pd.Timestamp('2026-12-12T08:00:00Z')
+    forward = [(row, value) for row, value in direct
+               if pd.Timestamp(row['market_captured_utc']) >= forward_start]
+    by_week = {}
+    for row, value in forward:
+        kickoff = pd.Timestamp(row['kickoff_utc']).tz_convert('America/Los_Angeles')
+        tuesday = kickoff - pd.Timedelta(days=(kickoff.weekday() - 1) % 7)
+        by_week.setdefault(tuesday.date().isoformat(), []).append((row, value))
     return dict(schema=1,market={
+        'forward_test': {'start_utc': forward_start.isoformat(), 'estimate_type': 'direct',
+                         'overall': market_metrics(forward),
+                         'by_week_start': {week: market_metrics(by_week[week])
+                                           for week in sorted(by_week)}},
         'selection': 'latest paired pregame forecasts per player and game, within estimate type',
         'direct': market_metrics(direct),
         'three_source': market_metrics([(row, value) for row, value in direct
