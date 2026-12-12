@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "revision": "boxscore-composite-v1.7",
- "exported_utc": "2026-12-11T11:32:37+00:00",
- "generated_utc": "2026-12-11T11:31:25.804943+00:00",
+ "exported_utc": "2026-12-12T06:10:43+00:00",
+ "generated_utc": "2026-12-12T06:08:57.057171+00:00",
  "season": 2026,
  "week": 14,
  "recipe": {
@@ -569,9 +569,9 @@
    "ready": true,
    "model_wp": 0.678577,
    "model_wp_no_home": 0.641731,
-   "market_wp": 0.754005,
+   "market_wp": 0.778753,
    "homefield_wp": 0.537674,
-   "spread_line": 8.5,
+   "spread_line": 9.5,
    "result": null,
    "home_score": null,
    "away_score": null
@@ -626,9 +626,9 @@
    "ready": true,
    "model_wp": 0.834312,
    "model_wp_no_home": 0.810328,
-   "market_wp": 0.778753,
+   "market_wp": 0.790572,
    "homefield_wp": 0.537674,
-   "spread_line": 9.5,
+   "spread_line": 10.0,
    "result": null,
    "home_score": null,
    "away_score": null
@@ -4523,9 +4523,9 @@
    "ready": true,
    "model_wp": 0.678577,
    "model_wp_no_home": 0.641731,
-   "market_wp": 0.754005,
+   "market_wp": 0.778753,
    "homefield_wp": 0.537674,
-   "spread_line": 8.5,
+   "spread_line": 9.5,
    "result": null,
    "home_score": null,
    "away_score": null
@@ -4580,9 +4580,9 @@
    "ready": true,
    "model_wp": 0.834312,
    "model_wp_no_home": 0.810328,
-   "market_wp": 0.778753,
+   "market_wp": 0.790572,
    "homefield_wp": 0.537674,
-   "spread_line": 9.5,
+   "spread_line": 10.0,
    "result": null,
    "home_score": null,
    "away_score": null
