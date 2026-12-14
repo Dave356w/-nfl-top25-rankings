@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "snapshot_id": "2026-12-14T05:08:39Z",
-  "generated_utc": "2026-12-14T05:08:39.101977+00:00",
+  "snapshot_id": "2026-12-14T06:42:27Z",
+  "generated_utc": "2026-12-14T06:42:27.522032+00:00",
   "season": 2026,
   "week": 14,
   "disclaimer": "Experimental model research. No demonstrated edge: the box-score composite predicts winners less accurately than the point spread, and its record against the spread is within coin-flip noise of the 52.4% needed to break even. Not betting advice.",
@@ -191,7 +191,7 @@
         "training missing fraction": 0.0
       }
     ],
-    "composite_generated_utc": "2026-12-14T03:59:21.004132+00:00",
+    "composite_generated_utc": "2026-12-14T05:50:40.828065+00:00",
     "market_sigma": 12.37,
     "margin": "12.37 x probit(home win probability without the composite's home-field term)",
     "home_field": "removed from the margin on 2026-11-28; the composite's own probability keeps it",
@@ -816,12 +816,12 @@
       "line": 6.0,
       "total_line": 37.5,
       "line_source": "nflverse schedules (spread_line)",
-      "line_captured_utc": "2026-12-14T05:08:39.101977+00:00",
+      "line_captured_utc": "2026-12-14T06:42:27.522032+00:00",
       "mapped_margin": 3.0,
       "model_side": "PIT",
       "edge": -3.0,
-      "composite_generated_utc": "2026-12-14T03:59:21.004132+00:00",
-      "snapshot_id": "2026-12-14T05:08:39Z",
+      "composite_generated_utc": "2026-12-14T05:50:40.828065+00:00",
+      "snapshot_id": "2026-12-14T06:42:27Z",
       "locked": false,
       "model_side_sign": -1
     }
@@ -4185,21 +4185,21 @@
           "roi_at_minus_110": -0.003019121100301893
         },
         "2026": {
-          "wins": 98,
+          "wins": 99,
           "losses": 101,
           "pushes": 7,
-          "cover_rate": 0.49246231155778897,
-          "cover_rate_ci95": 0.06946246348271898,
-          "roi_at_minus_110": -0.05781112091791702
+          "cover_rate": 0.495,
+          "cover_rate_ci95": 0.06929299964642893,
+          "roi_at_minus_110": -0.05314009661835749
         }
       },
       "all": {
-        "wins": 524,
+        "wins": 525,
         "losses": 471,
         "pushes": 26,
-        "cover_rate": 0.5266331658291458,
-        "cover_rate_ci95": 0.031023982538304972,
-        "roi_at_minus_110": 0.005253316712670298
+        "cover_rate": 0.5271084337349398,
+        "cover_rate_ci95": 0.031006815778824564,
+        "roi_at_minus_110": 0.006137697918519816
       },
       "first_season": 2023,
       "label": "Composite margin (no home field) through the fixed map, closing lines"
@@ -4232,20 +4232,20 @@
         },
         "2026": {
           "wins": 92,
-          "losses": 107,
+          "losses": 108,
           "pushes": 7,
-          "cover_rate": 0.4623115577889447,
-          "cover_rate_ci95": 0.0692727229781662,
-          "roi_at_minus_110": -0.11341571050308913
+          "cover_rate": 0.46,
+          "cover_rate_ci95": 0.0690743599318879,
+          "roi_at_minus_110": -0.11769872639437855
         }
       },
       "all": {
         "wins": 495,
-        "losses": 500,
+        "losses": 501,
         "pushes": 26,
-        "cover_rate": 0.49748743718592964,
-        "cover_rate_ci95": 0.031067696356046854,
-        "roi_at_minus_110": -0.04897159647404505
+        "cover_rate": 0.49698795180722893,
+        "cover_rate_ci95": 0.03105192482726709,
+        "roi_at_minus_110": -0.049902152641878667
       },
       "first_season": 2023,
       "label": "Composite margin (no home field) vs the line, no map"
@@ -4277,31 +4277,31 @@
           "roi_at_minus_110": 0.018114726601811463
         },
         "2026": {
-          "wins": 94,
+          "wins": 95,
           "losses": 105,
           "pushes": 7,
-          "cover_rate": 0.4723618090452261,
-          "cover_rate_ci95": 0.06936414430607594,
-          "roi_at_minus_110": -0.09488084730803178
+          "cover_rate": 0.475,
+          "cover_rate_ci95": 0.06920978976994512,
+          "roi_at_minus_110": -0.09003074220465526
         }
       },
       "all": {
-        "wins": 529,
+        "wins": 530,
         "losses": 466,
         "pushes": 26,
-        "cover_rate": 0.5316582914572864,
-        "cover_rate_ci95": 0.03100575025804656,
-        "roi_at_minus_110": 0.014602439675897095
+        "cover_rate": 0.5321285140562249,
+        "cover_rate_ci95": 0.03098831463558774,
+        "roi_at_minus_110": 0.015477673011919582
       },
       "first_season": 2023,
       "label": "Closing spread through the same map (no model)",
       "long_run": {
-        "wins": 3256,
+        "wins": 3257,
         "losses": 3220,
         "pushes": 201,
-        "cover_rate": 0.5027794935145151,
-        "cover_rate_ci95": 0.012177718906657845,
-        "roi_at_minus_110": -0.03893964355249364,
+        "cover_rate": 0.502856260614482,
+        "cover_rate_ci95": 0.01217676825968046,
+        "roi_at_minus_110": -0.03879768030711426,
         "first_season": 2001,
         "last_season": 2026
       }
