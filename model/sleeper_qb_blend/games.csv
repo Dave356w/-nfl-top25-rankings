@@ -1291,6 +1291,6 @@ season,week,game_id,gameday,kickoff_utc,away_team,home_team,away_qb_name,home_qb
 2026,14,2026_14_MIN_NE,2026-12-10,2026-12-11T01:15:00+00:00,MIN,NE,Kirk Cousins,Tommy DeVito,recorded,recorded,-8.3722,-2.8084,-5.726,0.2925,-4.5,0.3258,195.0,-235.0,MIN,10.0,9.0,L
 2026,14,2026_14_NO_CAR,2026-12-13,2026-12-13T18:00:00+00:00,NO,CAR,Spencer Rattler,Bryce Young,recorded,recorded,6.9149,2.602,7.2363,0.7208,6.0,0.708,-280.0,229.0,CAR,35.0,52.0,W
 2026,14,2026_14_NYG_SEA,2026-12-13,2026-12-13T21:25:00+00:00,NYG,SEA,J.J. McCarthy,Sam Darnold,recorded,recorded,10.4875,7.3425,12.2011,0.8389,9.5,0.7924,-469.0,363.0,SEA,10.0,38.0,W
-2026,14,2026_14_PIT_JAX,2026-12-14,2026-12-15T01:15:00+00:00,PIT,JAX,Mason Rudolph,Trevor Lawrence,sleeper_projection,sleeper_projection,7.6695,3.5309,8.2447,0.7485,6.0,0.7034,-273.0,224.0,JAX,,,
+2026,14,2026_14_PIT_JAX,2026-12-14,2026-12-15T01:15:00+00:00,PIT,JAX,Mason Rudolph,Trevor Lawrence,sleeper_projection,sleeper_projection,7.6695,3.5309,8.2447,0.7485,6.0,0.708,-280.0,229.0,JAX,,,
 2026,14,2026_14_TB_BAL,2026-12-13,2026-12-13T18:00:00+00:00,TB,BAL,Baker Mayfield,Jacoby Brissett,recorded,recorded,2.8737,-0.594,2.8266,0.5806,2.5,0.5514,-135.0,114.0,BAL,33.0,32.0,L
 2026,14,2026_14_TEN_DET,2026-12-13,2026-12-13T18:00:00+00:00,TEN,DET,Cam Ward,Jared Goff,recorded,recorded,12.1586,9.7458,14.6268,0.88,9.5,0.8092,-531.0,404.0,DET,24.0,31.0,L
