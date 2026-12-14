@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_utc": "2026-12-14T04:24:36+00:00",
+ "built_utc": "2026-12-14T06:48:30+00:00",
  "season": 2026,
  "week": 14,
  "disclaimer": "Experimental model research. No demonstrated edge: against the closing line the blend covers about 50.6% (2023-2026), below the 52.4% needed to break even, and its win probabilities were worse than the market's in 2024 and 2025. Not betting advice.",
@@ -33,13 +33,13 @@
   ],
   "training_games": 1280,
   "margin": {
-   "const": 1.2869081360346966,
-   "sleeper": 0.6508727503966866,
-   "qb": 0.5567763678272101
+   "const": 1.286908136034702,
+   "sleeper": 0.6508727503966759,
+   "qb": 0.556776367827216
   },
   "calibration": {
-   "a": -0.07412582550773918,
-   "b_per_10_points": 1.4130469228538856
+   "a": -0.07412582550773905,
+   "b_per_10_points": 1.4130469228538867
   }
  },
  "backtest": {
@@ -245,45 +245,45 @@
     }
    },
    "2026": {
-    "games": 206,
+    "games": 207,
     "ats_raw": {
      "wins": 98,
-     "losses": 101,
+     "losses": 102,
      "pushes": 7,
-     "cover_rate": 0.4925,
-     "cover_rate_ci95": 0.0695,
-     "roi_at_minus_110": -0.0578
+     "cover_rate": 0.49,
+     "cover_rate_ci95": 0.0693,
+     "roi_at_minus_110": -0.0624
     },
     "ats_mapped": {
-     "wins": 102,
+     "wins": 103,
      "losses": 97,
      "pushes": 7,
-     "cover_rate": 0.5126,
-     "cover_rate_ci95": 0.0694,
-     "roi_at_minus_110": -0.0207
+     "cover_rate": 0.515,
+     "cover_rate_ci95": 0.0693,
+     "roi_at_minus_110": -0.0162
     },
-    "winners": 0.6683,
-    "spread_winners": 0.6732,
-    "margin_mae": 9.661,
-    "spread_mae": 9.444,
+    "winners": 0.6699,
+    "spread_winners": 0.6748,
+    "margin_mae": 9.625,
+    "spread_mae": 9.401,
     "moneyline": {
-     "games": 205,
+     "games": 206,
      "log_loss": 0.5991,
-     "market_log_loss": 0.6072,
+     "market_log_loss": 0.6069,
      "brier": 0.2075,
-     "market_brier": 0.2098,
+     "market_brier": 0.2096,
      "value_bets": [
       {
        "threshold": 0.0,
-       "bets": 144,
-       "roi": 0.0042,
-       "roi_ci95": 0.1315
+       "bets": 145,
+       "roi": -0.0027,
+       "roi_ci95": 0.1313
       },
       {
        "threshold": 0.03,
-       "bets": 101,
-       "roi": 0.0944,
-       "roi_ci95": 0.1649
+       "bets": 102,
+       "roi": 0.0836,
+       "roi_ci95": 0.1646
       },
       {
        "threshold": 0.05,
@@ -296,29 +296,29 @@
    }
   },
   "all": {
-   "games": 1085,
+   "games": 1086,
    "ats_raw": {
     "wins": 532,
-    "losses": 524,
+    "losses": 525,
     "pushes": 29,
-    "cover_rate": 0.5038,
-    "cover_rate_ci95": 0.0302,
-    "roi_at_minus_110": -0.0372
+    "cover_rate": 0.5033,
+    "cover_rate_ci95": 0.0301,
+    "roi_at_minus_110": -0.0381
    },
    "ats_mapped": {
-    "wins": 529,
+    "wins": 530,
     "losses": 527,
     "pushes": 29,
-    "cover_rate": 0.5009,
-    "cover_rate_ci95": 0.0302,
-    "roi_at_minus_110": -0.0425
+    "cover_rate": 0.5014,
+    "cover_rate_ci95": 0.0301,
+    "roi_at_minus_110": -0.0416
    },
-   "winners": 0.6611,
-   "spread_winners": 0.6824,
-   "margin_mae": 9.914,
-   "spread_mae": 9.634,
+   "winners": 0.6614,
+   "spread_winners": 0.6827,
+   "margin_mae": 9.907,
+   "spread_mae": 9.625,
    "moneyline": {
-    "games": 1083,
+    "games": 1084,
     "log_loss": 0.618,
     "market_log_loss": 0.6036,
     "brier": 0.2147,
@@ -326,15 +326,15 @@
     "value_bets": [
      {
       "threshold": 0.0,
-      "bets": 814,
-      "roi": -0.1286,
-      "roi_ci95": 0.0843
+      "bets": 815,
+      "roi": -0.1297,
+      "roi_ci95": 0.0842
      },
      {
       "threshold": 0.03,
-      "bets": 651,
-      "roi": -0.1159,
-      "roi_ci95": 0.0995
+      "bets": 652,
+      "roi": -0.1172,
+      "roi_ci95": 0.0994
      },
      {
       "threshold": 0.05,
@@ -349,75 +349,36 @@
  },
  "live": {
   "games": 29,
-  "graded": 28,
+  "graded": 29,
   "ats_vs_captured_line": {
    "wins": 15,
-   "losses": 13,
+   "losses": 14,
    "pushes": 0,
-   "cover_rate": 0.5357,
-   "cover_rate_ci95": 0.1847,
-   "roi_at_minus_110": 0.0227
+   "cover_rate": 0.5172,
+   "cover_rate_ci95": 0.1819,
+   "roi_at_minus_110": -0.0125
   },
   "ats_vs_closing_line": {
    "wins": 14,
-   "losses": 14,
+   "losses": 15,
    "pushes": 0,
-   "cover_rate": 0.5,
-   "cover_rate_ci95": 0.1852,
-   "roi_at_minus_110": -0.0455
+   "cover_rate": 0.4828,
+   "cover_rate_ci95": 0.1819,
+   "roi_at_minus_110": -0.0784
   },
-  "winners": 0.6071,
+  "winners": 0.6207,
   "moneyline": {
-   "games": 28,
-   "log_loss": 0.5999,
-   "market_log_loss": 0.6048,
-   "brier": 0.2119,
-   "market_brier": 0.2112
+   "games": 29,
+   "log_loss": 0.6,
+   "market_log_loss": 0.6034,
+   "brier": 0.2117,
+   "market_brier": 0.2104
   },
   "since": "2026-11-30",
   "pending": 1,
-  "frozen_this_run": [
-   "2026_14_ATL_CLE",
-   "2026_14_CHI_MIA",
-   "2026_14_DEN_NYJ",
-   "2026_14_HOU_WAS",
-   "2026_14_IND_PHI",
-   "2026_14_KC_CIN",
-   "2026_14_NO_CAR",
-   "2026_14_TB_BAL",
-   "2026_14_TEN_DET",
-   "2026_14_LAC_LV",
-   "2026_14_LA_SF",
-   "2026_14_NYG_SEA",
-   "2026_14_BUF_GB"
-  ]
+  "frozen_this_run": []
  },
  "board": [
-  {
-   "season": 2026,
-   "week": 14,
-   "game_id": "2026_14_BUF_GB",
-   "gameday": "2026-12-13",
-   "kickoff_utc": "2026-12-14T01:20:00+00:00",
-   "away_team": "BUF",
-   "home_team": "GB",
-   "away_qb_name": "Josh Allen",
-   "home_qb_name": "Jordan Love",
-   "away_qb_source": "sleeper_projection",
-   "home_qb_source": "sleeper_projection",
-   "sleeper": -0.6031,
-   "qb": -3.0565,
-   "blend_margin": -0.8074,
-   "p_home": 0.4531,
-   "line": -2.5,
-   "market_p_home": 0.4217,
-   "home_moneyline": 128.0,
-   "away_moneyline": -151.0,
-   "ats_pick": "GB",
-   "away_score": null,
-   "home_score": null,
-   "ats_result": null
-  },
   {
    "season": 2026,
    "week": 14,
@@ -430,14 +391,14 @@
    "home_qb_name": "Trevor Lawrence",
    "away_qb_source": "sleeper_projection",
    "home_qb_source": "sleeper_projection",
-   "sleeper": 7.9449,
+   "sleeper": 7.6695,
    "qb": 3.5309,
-   "blend_margin": 8.4239,
-   "p_home": 0.7533,
-   "line": 6.5,
-   "market_p_home": 0.7148,
-   "home_moneyline": -290.0,
-   "away_moneyline": 237.0,
+   "blend_margin": 8.2447,
+   "p_home": 0.7485,
+   "line": 6.0,
+   "market_p_home": 0.7034,
+   "home_moneyline": -273.0,
+   "away_moneyline": 224.0,
    "ats_pick": "JAX",
    "away_score": null,
    "home_score": null,
