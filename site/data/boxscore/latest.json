@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "revision": "boxscore-composite-v1.7",
- "exported_utc": "2026-12-14T04:02:33+00:00",
- "generated_utc": "2026-12-14T03:59:21.004132+00:00",
+ "exported_utc": "2026-12-14T05:52:35+00:00",
+ "generated_utc": "2026-12-14T05:50:40.828065+00:00",
  "season": 2026,
  "week": 14,
  "recipe": {
@@ -382,9 +382,9 @@
    "market_wp": 0.419919,
    "homefield_wp": 0.537674,
    "spread_line": -2.5,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": -3.0,
+   "home_score": 37.0,
+   "away_score": 40.0
   },
   {
    "game_id": "2026_14_CHI_MIA",
@@ -588,9 +588,9 @@
    "ready": true,
    "model_wp": 0.58195,
    "model_wp_no_home": 0.541511,
-   "market_wp": 0.70037,
+   "market_wp": 0.686178,
    "homefield_wp": 0.537674,
-   "spread_line": 6.5,
+   "spread_line": 6.0,
    "result": null,
    "home_score": null,
    "away_score": null
@@ -4336,9 +4336,9 @@
    "market_wp": 0.419919,
    "homefield_wp": 0.537674,
    "spread_line": -2.5,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": -3.0,
+   "home_score": 37.0,
+   "away_score": 40.0
   },
   {
    "game_id": "2026_14_CHI_MIA",
@@ -4542,9 +4542,9 @@
    "ready": true,
    "model_wp": 0.58195,
    "model_wp_no_home": 0.541511,
-   "market_wp": 0.70037,
+   "market_wp": 0.686178,
    "homefield_wp": 0.537674,
-   "spread_line": 6.5,
+   "spread_line": 6.0,
    "result": null,
    "home_score": null,
    "away_score": null
@@ -15197,12 +15197,12 @@
   "newly acquired QBs have no team history; with no rostered QB history the league backup prior is used"
  ],
  "control_long_run": {
-  "wins": 3256,
+  "wins": 3257,
   "losses": 3220,
   "pushes": 201,
-  "cover_rate": 0.5027794935145151,
-  "cover_rate_ci95": 0.012177718906657845,
-  "roi_at_minus_110": -0.03893964355249364,
+  "cover_rate": 0.502856260614482,
+  "cover_rate_ci95": 0.01217676825968046,
+  "roi_at_minus_110": -0.03879768030711426,
   "first_season": 2001,
   "last_season": 2026
  }
