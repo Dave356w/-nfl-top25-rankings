@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "snapshot_id": "2026-12-14T06:42:27Z",
-  "generated_utc": "2026-12-14T06:42:27.522032+00:00",
+  "snapshot_id": "2026-12-14T08:58:04Z",
+  "generated_utc": "2026-12-14T08:58:04.190775+00:00",
   "season": 2026,
   "week": 14,
   "disclaimer": "Experimental model research. No demonstrated edge: the box-score composite predicts winners less accurately than the point spread, and its record against the spread is within coin-flip noise of the 52.4% needed to break even. Not betting advice.",
@@ -816,12 +816,12 @@
       "line": 6.0,
       "total_line": 37.5,
       "line_source": "nflverse schedules (spread_line)",
-      "line_captured_utc": "2026-12-14T06:42:27.522032+00:00",
+      "line_captured_utc": "2026-12-14T08:58:04.190775+00:00",
       "mapped_margin": 3.0,
       "model_side": "PIT",
       "edge": -3.0,
       "composite_generated_utc": "2026-12-14T05:50:40.828065+00:00",
-      "snapshot_id": "2026-12-14T06:42:27Z",
+      "snapshot_id": "2026-12-14T08:58:04Z",
       "locked": false,
       "model_side_sign": -1
     }
