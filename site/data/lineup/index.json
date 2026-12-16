@@ -2,9 +2,9 @@
   "runs": [
     {
       "date": "2026-12-16",
-      "generated_utc": "2026-12-16T09:36:59Z",
+      "generated_utc": "2026-12-16T22:14:04Z",
       "week": 15,
-      "mean": 110.93,
+      "mean": 110.6,
       "json": "history/2026-12-16.json",
       "csv": "history/2026-12-16.csv"
     },
