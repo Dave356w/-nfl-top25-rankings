@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "status": "ok",
-  "generated_utc": "2026-12-16T06:59:49Z",
-  "snapshot_id": "2026-12-16T06:59:49Z",
+  "generated_utc": "2026-12-16T09:36:59Z",
+  "snapshot_id": "2026-12-16T09:36:59Z",
   "run_date": "2026-12-16",
   "top_n": 50,
   "positions": [
@@ -180,18 +180,18 @@
         "depth": 1,
         "kickoff_utc": "2026-12-18 01:15",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
-        "market_fp": 23.59,
+        "market_fp": 23.62,
         "market_quality": "good",
-        "market_props": "Pa 264.5 \u00b7 PaTD 2.5 \u00b7 INT 0.5 \u00b7 Ru 19.5 \u00b7 TD 25%"
+        "market_props": "Pa 264.5 \u00b7 PaTD 2.5 \u00b7 INT 0.5 \u00b7 Ru 19.5 \u00b7 TD 24%"
       },
       {
         "rank": 4,
         "player": "Jordan Love",
         "team": "GB",
         "opponent": "MIA",
-        "fp": 21.76,
+        "fp": 21.8,
         "salary": 33,
-        "fp_per_salary": 0.659,
+        "fp_per_salary": 0.661,
         "role": "starter",
         "role_slot": "QB QB",
         "depth": 1,
@@ -214,9 +214,9 @@
         "depth": 1,
         "kickoff_utc": "2026-12-20 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
-        "market_fp": 19.04,
+        "market_fp": 19.09,
         "market_quality": "good",
-        "market_props": "Pa 194.5 \u00b7 PaTD 1.5 \u00b7 INT 0.5 \u00b7 Ru 48.5 \u00b7 TD 33%"
+        "market_props": "Pa 194.5 \u00b7 PaTD 1.5 \u00b7 INT 0.5 \u00b7 Ru 48.5 \u00b7 TD 34%"
       },
       {
         "rank": 6,
@@ -282,9 +282,9 @@
         "depth": 1,
         "kickoff_utc": "2026-12-20 21:25",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
-        "market_fp": 17.84,
+        "market_fp": 17.76,
         "market_quality": "good",
-        "market_props": "Pa 227.5 \u00b7 PaTD 1.5 \u00b7 INT 0.5 \u00b7 Ru 9.5 \u00b7 TD 17%"
+        "market_props": "Pa 227.5 \u00b7 PaTD 1.5 \u00b7 INT 0.5 \u00b7 Ru 9.5 \u00b7 TD 16%"
       },
       {
         "rank": 10,
@@ -597,7 +597,7 @@
         "player": "Jacoby Brissett",
         "team": "BAL",
         "opponent": "PIT",
-        "fp": 11.73,
+        "fp": 11.74,
         "salary": 24,
         "fp_per_salary": 0.489,
         "role": "starter",
@@ -639,9 +639,9 @@
         "depth": 1,
         "kickoff_utc": "2026-12-19 22:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
-        "market_fp": 12.14,
+        "market_fp": 12.1,
         "market_quality": "good",
-        "market_props": "Pa 173 \u00b7 PaTD 0.5 \u00b7 INT 0.5 \u00b7 Ru 18 \u00b7 TD 22%"
+        "market_props": "Pa 173 \u00b7 PaTD 0.5 \u00b7 INT 0.5 \u00b7 Ru 18 \u00b7 TD 21%"
       },
       {
         "rank": 31,
@@ -726,7 +726,7 @@
         "depth": 1,
         "kickoff_utc": "2026-12-18 01:15",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
-        "market_fp": 19.91,
+        "market_fp": 19.94,
         "market_quality": "good",
         "market_props": "Ru 63.5 \u00b7 Rec 3.5 \u00b7 RecYd 33 \u00b7 TD 67%"
       },
@@ -743,9 +743,9 @@
         "depth": 1,
         "kickoff_utc": "2026-12-20 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
-        "market_fp": 18.42,
+        "market_fp": 18.32,
         "market_quality": "good",
-        "market_props": "Ru 75.5 \u00b7 Rec 3.5 \u00b7 RecYd 23.5 \u00b7 TD 65%"
+        "market_props": "Ru 75.5 \u00b7 Rec 3.5 \u00b7 RecYd 23.5 \u00b7 TD 64%"
       },
       {
         "rank": 6,
@@ -794,7 +794,7 @@
         "depth": 1,
         "kickoff_utc": "2026-12-20 21:25",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
-        "market_fp": 19.81,
+        "market_fp": 19.86,
         "market_quality": "good",
         "market_props": "Ru 97.5 \u00b7 Rec 1.5 \u00b7 RecYd 11.5 \u00b7 TD 71%"
       },
@@ -854,9 +854,9 @@
         "player": "Josh Jacobs",
         "team": "GB",
         "opponent": "MIA",
-        "fp": 16.01,
+        "fp": 15.88,
         "salary": 32,
-        "fp_per_salary": 0.5,
+        "fp_per_salary": 0.496,
         "role": "starter",
         "role_slot": "RB RB",
         "depth": 1,
@@ -879,9 +879,9 @@
         "depth": 1,
         "kickoff_utc": "2026-12-19 22:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
-        "market_fp": 16.01,
+        "market_fp": 16.07,
         "market_quality": "good",
-        "market_props": "Ru 76 \u00b7 Rec 2.5 \u00b7 RecYd 12.5 \u00b7 TD 56%"
+        "market_props": "Ru 76 \u00b7 Rec 2.5 \u00b7 RecYd 12.5 \u00b7 TD 57%"
       },
       {
         "rank": 14,
@@ -896,9 +896,9 @@
         "depth": 1,
         "kickoff_utc": "2026-12-20 21:25",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
-        "market_fp": 14.43,
+        "market_fp": 14.49,
         "market_quality": "good",
-        "market_props": "Ru 63.5 \u00b7 Rec 2.5 \u00b7 RecYd 10.5 \u00b7 TD 59%"
+        "market_props": "Ru 63.5 \u00b7 Rec 2.5 \u00b7 RecYd 10.5 \u00b7 TD 60%"
       },
       {
         "rank": 15,
@@ -1015,7 +1015,7 @@
         "depth": 1,
         "kickoff_utc": "2026-12-20 21:05",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
-        "market_fp": 11.6,
+        "market_fp": 11.61,
         "market_quality": "good",
         "market_props": "Ru 44.5 \u00b7 Rec 2.5 \u00b7 RecYd 17.5 \u00b7 TD 46%"
       },
@@ -1225,23 +1225,6 @@
       },
       {
         "rank": 34,
-        "player": "Ollie Gordon II",
-        "team": "MIA",
-        "opponent": "GB",
-        "fp": 8.68,
-        "salary": 25,
-        "fp_per_salary": 0.347,
-        "role": "reserve",
-        "role_slot": "RB RB",
-        "depth": 4,
-        "kickoff_utc": "2026-12-20 18:00",
-        "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
-        "market_fp": 8.59,
-        "market_quality": "td-estimate",
-        "market_props": "TD 34%"
-      },
-      {
-        "rank": 35,
         "player": "Jordan Mason",
         "team": "MIN",
         "opponent": "DET",
@@ -1258,6 +1241,23 @@
         "market_props": "Ru 44 \u00b7 Rec 0.5 \u00b7 RecYd 3.5 \u00b7 TD 32%"
       },
       {
+        "rank": 35,
+        "player": "Ollie Gordon II",
+        "team": "MIA",
+        "opponent": "GB",
+        "fp": 8.62,
+        "salary": 25,
+        "fp_per_salary": 0.345,
+        "role": "reserve",
+        "role_slot": "RB RB",
+        "depth": 4,
+        "kickoff_utc": "2026-12-20 18:00",
+        "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
+        "market_fp": 8.6,
+        "market_quality": "td-estimate",
+        "market_props": "TD 34%"
+      },
+      {
         "rank": 36,
         "player": "Saquon Barkley",
         "team": "PHI",
@@ -1270,9 +1270,9 @@
         "depth": 1,
         "kickoff_utc": "2026-12-19 22:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
-        "market_fp": 8.7,
+        "market_fp": 8.72,
         "market_quality": "good",
-        "market_props": "Ru 47.5 \u00b7 Rec 0.5 \u00b7 RecYd 3.5 \u00b7 TD 34%"
+        "market_props": "Ru 47.5 \u00b7 Rec 0.5 \u00b7 RecYd 3.5 \u00b7 TD 35%"
       },
       {
         "rank": 37,
@@ -1423,7 +1423,7 @@
         "depth": 2,
         "kickoff_utc": "2026-12-19 22:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
-        "market_fp": 5.98,
+        "market_fp": 5.93,
         "market_quality": "good",
         "market_props": "Ru 32.5 \u00b7 Rec 0.5 \u00b7 RecYd 1.5 \u00b7 TD 23%"
       },
@@ -1527,7 +1527,7 @@
         "depth": 1,
         "kickoff_utc": "2026-12-19 22:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
-        "market_fp": 19.12,
+        "market_fp": 19.11,
         "market_quality": "good",
         "market_props": "Rec 6.5 \u00b7 RecYd 102.5 \u00b7 TD 51%"
       },
@@ -1553,9 +1553,9 @@
         "player": "Matthew Golden",
         "team": "GB",
         "opponent": "MIA",
-        "fp": 15.92,
+        "fp": 15.99,
         "salary": 34,
-        "fp_per_salary": 0.468,
+        "fp_per_salary": 0.47,
         "role": "starter",
         "role_slot": "WR RWR",
         "depth": 1,
@@ -1578,7 +1578,7 @@
         "depth": 1,
         "kickoff_utc": "2026-12-20 21:25",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
-        "market_fp": 17.31,
+        "market_fp": 17.32,
         "market_quality": "good",
         "market_props": "Rec 7.5 \u00b7 RecYd 90.5 \u00b7 TD 49%"
       },
@@ -1587,9 +1587,9 @@
         "player": "Christian Watson",
         "team": "GB",
         "opponent": "MIA",
-        "fp": 15.62,
+        "fp": 15.69,
         "salary": 34,
-        "fp_per_salary": 0.459,
+        "fp_per_salary": 0.461,
         "role": "starter",
         "role_slot": "WR LWR",
         "depth": 2,
@@ -1629,9 +1629,9 @@
         "depth": 1,
         "kickoff_utc": "2026-12-20 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
-        "market_fp": 15.07,
+        "market_fp": 14.88,
         "market_quality": "good",
-        "market_props": "Rec 6.5 \u00b7 RecYd 81.5 \u00b7 TD 41%"
+        "market_props": "Rec 6.5 \u00b7 RecYd 81.5 \u00b7 TD 40%"
       },
       {
         "rank": 8,
@@ -1714,9 +1714,9 @@
         "depth": 1,
         "kickoff_utc": "2026-12-18 01:15",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
-        "market_fp": 11.89,
+        "market_fp": 11.82,
         "market_quality": "good",
-        "market_props": "Rec 3.5 \u00b7 RecYd 56 \u00b7 TD 42%"
+        "market_props": "Rec 3.5 \u00b7 RecYd 56 \u00b7 TD 41%"
       },
       {
         "rank": 13,
@@ -1850,7 +1850,7 @@
         "depth": 1,
         "kickoff_utc": "2026-12-20 01:20",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
-        "market_fp": 12.24,
+        "market_fp": 12.25,
         "market_quality": "good",
         "market_props": "Rec 4.5 \u00b7 RecYd 61.5 \u00b7 TD 39%"
       },
@@ -1867,9 +1867,9 @@
         "depth": 1,
         "kickoff_utc": "2026-12-20 01:20",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
-        "market_fp": 12.99,
+        "market_fp": 13.06,
         "market_quality": "good",
-        "market_props": "Rec 4.5 \u00b7 RecYd 64.5 \u00b7 TD 42%"
+        "market_props": "Rec 4.5 \u00b7 RecYd 65 \u00b7 TD 42%"
       },
       {
         "rank": 22,
@@ -1884,9 +1884,9 @@
         "depth": 1,
         "kickoff_utc": "2026-12-18 01:15",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
-        "market_fp": 12.15,
+        "market_fp": 12.11,
         "market_quality": "good",
-        "market_props": "Rec 4.5 \u00b7 RecYd 62.5 \u00b7 TD 35%"
+        "market_props": "Rec 4.5 \u00b7 RecYd 62.5 \u00b7 TD 34%"
       },
       {
         "rank": 23,
@@ -1952,9 +1952,9 @@
         "depth": 1,
         "kickoff_utc": "2026-12-19 22:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
-        "market_fp": 11.02,
+        "market_fp": 10.99,
         "market_quality": "good",
-        "market_props": "Rec 4.5 \u00b7 RecYd 56.5 \u00b7 TD 27%"
+        "market_props": "Rec 4.5 \u00b7 RecYd 56.5 \u00b7 TD 26%"
       },
       {
         "rank": 27,
@@ -1969,9 +1969,9 @@
         "depth": 1,
         "kickoff_utc": "2026-12-20 21:25",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
-        "market_fp": 8.6,
+        "market_fp": 8.74,
         "market_quality": "good",
-        "market_props": "Rec 3.5 \u00b7 RecYd 43.5 \u00b7 TD 30%"
+        "market_props": "Rec 3.5 \u00b7 RecYd 43.5 \u00b7 TD 31%"
       },
       {
         "rank": 28,
@@ -2054,7 +2054,7 @@
         "depth": 1,
         "kickoff_utc": "2026-12-20 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
-        "market_fp": 9.39,
+        "market_fp": 9.4,
         "market_quality": "td-estimate",
         "market_props": "TD 31%"
       },
@@ -2080,9 +2080,9 @@
         "player": "Caleb Douglas",
         "team": "MIA",
         "opponent": "GB",
-        "fp": 8.95,
+        "fp": 9.01,
         "salary": 20,
-        "fp_per_salary": 0.447,
+        "fp_per_salary": 0.45,
         "role": "starter",
         "role_slot": "WR RWR",
         "depth": 1,
@@ -2105,9 +2105,9 @@
         "depth": 1,
         "kickoff_utc": "2026-12-20 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
-        "market_fp": 8.76,
+        "market_fp": 9.07,
         "market_quality": "good",
-        "market_props": "Rec 3.5 \u00b7 RecYd 44.5 \u00b7 TD 30%"
+        "market_props": "Rec 3.5 \u00b7 RecYd 47.5 \u00b7 TD 30%"
       },
       {
         "rank": 36,
@@ -2139,7 +2139,7 @@
         "depth": 2,
         "kickoff_utc": "2026-12-20 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
-        "market_fp": 7.99,
+        "market_fp": 8.0,
         "market_quality": "td-estimate",
         "market_props": "TD 27%"
       },
@@ -2190,9 +2190,9 @@
         "depth": 1,
         "kickoff_utc": "2026-12-20 21:25",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
-        "market_fp": 9.22,
+        "market_fp": 9.39,
         "market_quality": "good",
-        "market_props": "Rec 3.5 \u00b7 RecYd 47.5 \u00b7 TD 31%"
+        "market_props": "Rec 3.5 \u00b7 RecYd 49.5 \u00b7 TD 31%"
       },
       {
         "rank": 41,
@@ -2275,7 +2275,7 @@
         "depth": 2,
         "kickoff_utc": "2026-12-18 01:15",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
-        "market_fp": 6.19,
+        "market_fp": 6.2,
         "market_quality": "good",
         "market_props": "Rec 2.5 \u00b7 RecYd 30 \u00b7 TD 25%"
       },
@@ -2309,9 +2309,9 @@
         "depth": 1,
         "kickoff_utc": "2026-12-20 21:25",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
-        "market_fp": 5.81,
+        "market_fp": 5.7,
         "market_quality": "good",
-        "market_props": "Rec 2.5 \u00b7 RecYd 28.5 \u00b7 TD 22%"
+        "market_props": "Rec 2.5 \u00b7 RecYd 28.5 \u00b7 TD 20%"
       },
       {
         "rank": 48,
@@ -2396,7 +2396,7 @@
         "depth": 1,
         "kickoff_utc": "2026-12-18 01:15",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
-        "market_fp": 12.24,
+        "market_fp": 12.2,
         "market_quality": "good",
         "market_props": "Rec 4.5 \u00b7 RecYd 54 \u00b7 TD 46%"
       },
@@ -2498,7 +2498,7 @@
         "depth": 1,
         "kickoff_utc": "2026-12-21 01:20",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
-        "market_fp": 9.91,
+        "market_fp": 9.86,
         "market_quality": "good",
         "market_props": "Rec 4.5 \u00b7 RecYd 43.5 \u00b7 TD 33%"
       },
@@ -2549,7 +2549,7 @@
         "depth": 1,
         "kickoff_utc": "2026-12-20 21:25",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
-        "market_fp": 8.03,
+        "market_fp": 8.07,
         "market_quality": "good",
         "market_props": "Rec 3.5 \u00b7 RecYd 38.5 \u00b7 TD 28%"
       },
@@ -2685,9 +2685,9 @@
         "depth": 2,
         "kickoff_utc": "2026-12-20 21:25",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
-        "market_fp": 6.17,
+        "market_fp": 6.41,
         "market_quality": "good",
-        "market_props": "Rec 3.5 \u00b7 RecYd 25.5 \u00b7 TD 25%"
+        "market_props": "Rec 3.5 \u00b7 RecYd 27.5 \u00b7 TD 25%"
       },
       {
         "rank": 20,
@@ -2745,9 +2745,9 @@
         "player": "Greg Dulcich",
         "team": "MIA",
         "opponent": "GB",
-        "fp": 5.34,
+        "fp": 5.37,
         "salary": 12,
-        "fp_per_salary": 0.445,
+        "fp_per_salary": 0.448,
         "role": "starter",
         "role_slot": "TE TE",
         "depth": 1,
@@ -2787,9 +2787,9 @@
         "depth": 1,
         "kickoff_utc": "2026-12-20 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
-        "market_fp": 7.5,
+        "market_fp": 7.55,
         "market_quality": "td-estimate",
-        "market_props": "TD 27%"
+        "market_props": "TD 28%"
       },
       {
         "rank": 26,
@@ -2810,6 +2810,23 @@
       },
       {
         "rank": 27,
+        "player": "Jonnu Smith",
+        "team": "GB",
+        "opponent": "MIA",
+        "fp": 5.09,
+        "salary": 10,
+        "fp_per_salary": 0.509,
+        "role": "starter",
+        "role_slot": "TE TE",
+        "depth": 1,
+        "kickoff_utc": "2026-12-20 18:00",
+        "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
+        "market_fp": 3.04,
+        "market_quality": "good",
+        "market_props": "Rec 1.5 \u00b7 RecYd 10.5 \u00b7 TD 17%"
+      },
+      {
+        "rank": 28,
         "player": "Gunnar Helm",
         "team": "TEN",
         "opponent": "IND",
@@ -2821,26 +2838,9 @@
         "depth": 1,
         "kickoff_utc": "2026-12-20 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
-        "market_fp": 6.49,
+        "market_fp": 6.29,
         "market_quality": "good",
-        "market_props": "Rec 3.5 \u00b7 RecYd 26.5 \u00b7 TD 27%"
-      },
-      {
-        "rank": 28,
-        "player": "Jonnu Smith",
-        "team": "GB",
-        "opponent": "MIA",
-        "fp": 5.07,
-        "salary": 10,
-        "fp_per_salary": 0.507,
-        "role": "starter",
-        "role_slot": "TE TE",
-        "depth": 1,
-        "kickoff_utc": "2026-12-20 18:00",
-        "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
-        "market_fp": 3.04,
-        "market_quality": "good",
-        "market_props": "Rec 1.5 \u00b7 RecYd 10.5 \u00b7 TD 17%"
+        "market_props": "Rec 3.5 \u00b7 RecYd 24.5 \u00b7 TD 27%"
       },
       {
         "rank": 29,
@@ -2855,7 +2855,7 @@
         "depth": 4,
         "kickoff_utc": "2026-12-20 21:25",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
-        "market_fp": 4.14,
+        "market_fp": 4.13,
         "market_quality": "td-estimate",
         "market_props": "TD 16%"
       },
@@ -2872,9 +2872,9 @@
         "depth": 2,
         "kickoff_utc": "2026-12-20 21:25",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
-        "market_fp": 5.73,
+        "market_fp": 5.87,
         "market_quality": "good",
-        "market_props": "Rec 2.5 \u00b7 RecYd 25.5 \u00b7 TD 22%"
+        "market_props": "Rec 2.5 \u00b7 RecYd 25.5 \u00b7 TD 23%"
       },
       {
         "rank": 31,
@@ -3025,9 +3025,9 @@
         "depth": 1,
         "kickoff_utc": "2026-12-18 01:15",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
-        "market_fp": 6.52,
+        "market_fp": 6.51,
         "market_quality": "good",
-        "market_props": "Rec 2.5 \u00b7 RecYd 21.5 \u00b7 TD 26%"
+        "market_props": "Rec 2.5 \u00b7 RecYd 21 \u00b7 TD 25%"
       },
       {
         "rank": 40,
@@ -3059,7 +3059,7 @@
         "depth": 2,
         "kickoff_utc": "2026-12-20 21:05",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
-        "market_fp": 2.78,
+        "market_fp": 2.75,
         "market_quality": "td-estimate",
         "market_props": "TD 10%"
       },
@@ -3076,7 +3076,7 @@
         "depth": 2,
         "kickoff_utc": "2026-12-20 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
-        "market_fp": 5.62,
+        "market_fp": 5.68,
         "market_quality": "td-estimate",
         "market_props": "TD 21%"
       },
@@ -3093,7 +3093,7 @@
         "depth": 2,
         "kickoff_utc": "2026-12-18 01:15",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
-        "market_fp": 4.73,
+        "market_fp": 4.76,
         "market_quality": "td-estimate",
         "market_props": "TD 18%"
       },
@@ -3127,7 +3127,7 @@
         "depth": 2,
         "kickoff_utc": "2026-12-20 01:20",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
-        "market_fp": 4.56,
+        "market_fp": 4.55,
         "market_quality": "good",
         "market_props": "Rec 1.5 \u00b7 RecYd 12 \u00b7 TD 22%"
       },
@@ -3144,7 +3144,7 @@
         "depth": 3,
         "kickoff_utc": "2026-12-20 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
-        "market_fp": 2.17,
+        "market_fp": 2.15,
         "market_quality": "td-estimate",
         "market_props": "TD 8%"
       },
@@ -3161,7 +3161,7 @@
         "depth": 2,
         "kickoff_utc": "2026-12-20 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
-        "market_fp": 2.64,
+        "market_fp": 2.62,
         "market_quality": "td-estimate",
         "market_props": "TD 10%"
       },
@@ -3195,7 +3195,7 @@
         "depth": 2,
         "kickoff_utc": "2026-12-20 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)",
-        "market_fp": 2.89,
+        "market_fp": 2.87,
         "market_quality": "td-estimate",
         "market_props": "TD 11%"
       },
@@ -3777,13 +3777,13 @@
     "Sleeper + ESPN + CBS half-PPR mean (2026 week 15)": 465
   },
   "log": [
-    "Yahoo slate: 16 game(s), 655 priced player(s); publishing rankings, lineup and Showdown (snapshot 2026-12-16T06:59:49Z)",
+    "Yahoo slate: 16 game(s), 655 priced player(s); publishing rankings, lineup and Showdown (snapshot 2026-12-16T09:36:59Z)",
     "  Sleeper: 2026 regular week 15 projections; player dump fetched 2026-12-16T06:59:50.433350+00:00.",
     "  ESPN: matched 503 of 510 projected players; blend weight 0.50.",
-    "    ESPN: out: 5 -- TreVeyon Henderson (NE) S=2.42 E=0.0, Davante Adams (LAR) S=14.19 E=0.0, Jeremiyah Love (ARI) S=7.53 E=10.02, Malik Willis (MIA) S=12.75 E=13.7, Tyler Loop (BAL) S=6.99 E=6.99",
+    "    ESPN: out: 5 -- TreVeyon Henderson (NE) S=2.42 E=0.0, Davante Adams (LAR) S=14.19 E=0.0, Jeremiyah Love (ARI) S=7.53 E=10.02, Malik Willis (MIA) S=12.79 E=13.7, Tyler Loop (BAL) S=6.99 E=6.99",
     "    ESPN only: 5 -- Kedon Slovis (ARI) S=nan E=14.15, Kimani Vidal (LAC) S=nan E=3.67, Ryan Izzo () S=nan E=1.21, Ke'Shawn Williams (ARI) S=nan E=0.1, Roschon Johnson (CHI) S=nan E=0.02",
     "    sources disagree: 9 -- Carson Beck (ARI) S=13.86 E=0.0, Jake Ferguson (DAL) S=6.59 E=3.66, Tennessee Titans (TEN) S=6.54 E=3.38, Darius Cooper (PHI) S=3.68 E=6.18, Las Vegas Raiders (LV) S=5.87 E=3.4, Michael Pittman Jr. (PIT) S=5.87 E=3.05, Mark Andrews (BAL) S=5.6 E=3.29, Simi Fehoko (ARI) S=3.25 E=5.46, Cyrus Allen (KC) S=2.29 E=5.06",
-    "  Three-source mean: 505 projected players (360 on all three, 130 on two, 15 on one). CBS review: 14 flagged player(s), 12 found on CBS; CBS scaled to Sleeper DEF x0.66, K x0.93, QB x0.88, RB x1.01, TE x0.97, WR x0.98.",
+    "  Three-source mean: 505 projected players (357 on all three, 134 on two, 14 on one). CBS review: 14 flagged player(s), 12 found on CBS; CBS scaled to Sleeper DEF x0.66, K x0.93, QB x0.88, RB x1.01, TE x0.97, WR x0.98.",
     "    Carson Beck (ARI QB): S=13.86 E=0.0 C=16.61 -> 10.16 [CBS sides with Sleeper]",
     "    Jake Ferguson (DAL TE): S=6.59 E=3.66 C=4.58 -> 4.94 [CBS sides with ESPN]",
     "    Darius Cooper (PHI WR): S=3.68 E=6.18 C=None -> 4.93 [not on CBS -- unconfirmed]",
@@ -3796,7 +3796,7 @@
     "    TreVeyon Henderson (NE RB): S=2.42 E=0.0 C=3.14 -> 0.0 [CBS still projects him -- review]",
     "    Davante Adams (LAR WR): S=14.19 E=0.0 C=6.85 -> 0.0 [CBS still projects him -- review]",
     "    Jeremiyah Love (ARI RB): S=7.53 E=10.02 C=7.85 -> 0.0 [CBS still projects him -- review]",
-    "    Malik Willis (MIA QB): S=12.75 E=13.7 C=10.64 -> 0.0 [CBS still projects him -- review]",
+    "    Malik Willis (MIA QB): S=12.79 E=13.7 C=10.64 -> 0.0 [CBS still projects him -- review]",
     "    Tyler Loop (BAL K): S=6.99 E=6.99 C=5.84 -> 0.0 [CBS still projects him -- review]",
     "  Removed 183 player(s): no Sleeper projection.",
     "  Removed 5 player(s): no Sleeper match.",
