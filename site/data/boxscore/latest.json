@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "revision": "boxscore-composite-v1.7",
- "exported_utc": "2026-12-18T01:26:11+00:00",
- "generated_utc": "2026-12-18T01:24:02.035711+00:00",
+ "exported_utc": "2026-12-18T17:54:48+00:00",
+ "generated_utc": "2026-12-18T17:52:56.081351+00:00",
  "season": 2026,
  "week": 15,
  "recipe": {
@@ -396,8 +396,8 @@
    "gametime": "20:20",
    "site": 1.0,
    "ready": true,
-   "model_wp": 0.604746,
-   "model_wp_no_home": 0.564864,
+   "model_wp": 0.636578,
+   "model_wp_no_home": 0.597772,
    "market_wp": 0.595812,
    "homefield_wp": 0.537579,
    "spread_line": 3.0,
@@ -531,9 +531,9 @@
    "ready": true,
    "model_wp": 0.464735,
    "model_wp_no_home": 0.424177,
-   "market_wp": 0.595812,
+   "market_wp": 0.61139,
    "homefield_wp": 0.537579,
-   "spread_line": 3.0,
+   "spread_line": 3.5,
    "result": null,
    "home_score": null,
    "away_score": null
@@ -624,8 +624,8 @@
    "gametime": "17:00",
    "site": 1.0,
    "ready": true,
-   "model_wp": 0.189199,
-   "model_wp_no_home": 0.165263,
+   "model_wp": 0.184426,
+   "model_wp_no_home": 0.160974,
    "market_wp": 0.176271,
    "homefield_wp": 0.537579,
    "spread_line": -11.5,
@@ -648,9 +648,9 @@
    "market_wp": 0.221247,
    "homefield_wp": 0.537579,
    "spread_line": -9.5,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": -10.0,
+   "home_score": 21.0,
+   "away_score": 31.0
   }
  ],
  "season_predictions": [
@@ -4654,8 +4654,8 @@
    "gametime": "20:20",
    "site": 1.0,
    "ready": true,
-   "model_wp": 0.604746,
-   "model_wp_no_home": 0.564864,
+   "model_wp": 0.636578,
+   "model_wp_no_home": 0.597772,
    "market_wp": 0.595812,
    "homefield_wp": 0.537579,
    "spread_line": 3.0,
@@ -4789,9 +4789,9 @@
    "ready": true,
    "model_wp": 0.464735,
    "model_wp_no_home": 0.424177,
-   "market_wp": 0.595812,
+   "market_wp": 0.61139,
    "homefield_wp": 0.537579,
-   "spread_line": 3.0,
+   "spread_line": 3.5,
    "result": null,
    "home_score": null,
    "away_score": null
@@ -4882,8 +4882,8 @@
    "gametime": "17:00",
    "site": 1.0,
    "ready": true,
-   "model_wp": 0.189199,
-   "model_wp_no_home": 0.165263,
+   "model_wp": 0.184426,
+   "model_wp_no_home": 0.160974,
    "market_wp": 0.176271,
    "homefield_wp": 0.537579,
    "spread_line": -11.5,
@@ -4906,9 +4906,9 @@
    "market_wp": 0.221247,
    "homefield_wp": 0.537579,
    "spread_line": -9.5,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": -10.0,
+   "home_score": 21.0,
+   "away_score": 31.0
   }
  ],
  "outer_predictions": [
@@ -15521,11 +15521,11 @@
  ],
  "control_long_run": {
   "wins": 3257,
-  "losses": 3221,
+  "losses": 3222,
   "pushes": 201,
-  "cover_rate": 0.5027786353812905,
-  "cover_rate_ci95": 0.012175839019879542,
-  "roi_at_minus_110": -0.03894159441397051,
+  "cover_rate": 0.5027010341102022,
+  "cover_rate_ci95": 0.0121749096994258,
+  "roi_at_minus_110": -0.03908546543277081,
   "first_season": 2001,
   "last_season": 2026
  }
