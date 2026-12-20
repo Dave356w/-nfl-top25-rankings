@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "snapshot_id": "2026-12-20T20:15:48Z",
-  "generated_utc": "2026-12-20T20:15:48.119158+00:00",
+  "snapshot_id": "2026-12-20T23:21:39Z",
+  "generated_utc": "2026-12-20T23:21:39.292988+00:00",
   "season": 2026,
   "week": 15,
   "disclaimer": "Experimental model research. No demonstrated edge: the box-score composite predicts winners less accurately than the point spread, and its record against the spread is within coin-flip noise of the 52.4% needed to break even. Not betting advice.",
@@ -494,8 +494,8 @@
       "snapshot_id": "2026-12-20T17:40:58Z",
       "locked": true,
       "model_side_sign": 1,
-      "result": null,
-      "home_margin": null
+      "result": "W",
+      "home_margin": 25.0
     },
     {
       "game_id": "2026_15_MIA_GB",
@@ -524,8 +524,8 @@
       "snapshot_id": "2026-12-20T17:40:58Z",
       "locked": true,
       "model_side_sign": -1,
-      "result": null,
-      "home_margin": null
+      "result": "L",
+      "home_margin": 21.0
     },
     {
       "game_id": "2026_15_JAX_HOU",
@@ -554,8 +554,8 @@
       "snapshot_id": "2026-12-20T17:40:58Z",
       "locked": true,
       "model_side_sign": -1,
-      "result": null,
-      "home_margin": null
+      "result": "W",
+      "home_margin": -6.0
     },
     {
       "game_id": "2026_15_CLE_NYG",
@@ -584,8 +584,8 @@
       "snapshot_id": "2026-12-20T17:40:58Z",
       "locked": true,
       "model_side_sign": -1,
-      "result": null,
-      "home_margin": null
+      "result": "L",
+      "home_margin": 8.0
     },
     {
       "game_id": "2026_15_BAL_PIT",
@@ -614,8 +614,8 @@
       "snapshot_id": "2026-12-20T17:40:58Z",
       "locked": true,
       "model_side_sign": 1,
-      "result": null,
-      "home_margin": null
+      "result": "L",
+      "home_margin": 0.0
     },
     {
       "game_id": "2026_15_NO_TB",
@@ -644,8 +644,8 @@
       "snapshot_id": "2026-12-20T17:40:58Z",
       "locked": true,
       "model_side_sign": -1,
-      "result": null,
-      "home_margin": null
+      "result": "W",
+      "home_margin": -12.0
     },
     {
       "game_id": "2026_15_IND_TEN",
@@ -674,8 +674,8 @@
       "snapshot_id": "2026-12-20T17:40:58Z",
       "locked": true,
       "model_side_sign": -1,
-      "result": null,
-      "home_margin": null
+      "result": "L",
+      "home_margin": 6.0
     },
     {
       "game_id": "2026_15_ATL_WAS",
@@ -704,8 +704,8 @@
       "snapshot_id": "2026-12-20T17:40:58Z",
       "locked": true,
       "model_side_sign": -1,
-      "result": null,
-      "home_margin": null
+      "result": "W",
+      "home_margin": -1.0
     },
     {
       "game_id": "2026_15_NYJ_ARI",
@@ -732,8 +732,10 @@
       "edge": 1.5,
       "composite_generated_utc": "2026-12-20T19:28:45.622363+00:00",
       "snapshot_id": "2026-12-20T20:15:48Z",
-      "locked": false,
-      "model_side_sign": 1
+      "locked": true,
+      "model_side_sign": 1,
+      "result": null,
+      "home_margin": null
     },
     {
       "game_id": "2026_15_DAL_LA",
@@ -760,8 +762,10 @@
       "edge": 1.5,
       "composite_generated_utc": "2026-12-20T19:28:45.622363+00:00",
       "snapshot_id": "2026-12-20T20:15:48Z",
-      "locked": false,
-      "model_side_sign": 1
+      "locked": true,
+      "model_side_sign": 1,
+      "result": null,
+      "home_margin": null
     },
     {
       "game_id": "2026_15_DEN_LV",
@@ -788,8 +792,10 @@
       "edge": 1.5,
       "composite_generated_utc": "2026-12-20T19:28:45.622363+00:00",
       "snapshot_id": "2026-12-20T20:15:48Z",
-      "locked": false,
-      "model_side_sign": 1
+      "locked": true,
+      "model_side_sign": 1,
+      "result": null,
+      "home_margin": null
     },
     {
       "game_id": "2026_15_DET_MIN",
@@ -808,14 +814,14 @@
       "raw_margin": -0.71,
       "band": "under 3",
       "line": 3.5,
-      "total_line": 45.5,
+      "total_line": 46.5,
       "line_source": "nflverse schedules (spread_line)",
-      "line_captured_utc": "2026-12-20T20:15:48.119158+00:00",
+      "line_captured_utc": "2026-12-20T23:21:39.292988+00:00",
       "mapped_margin": -3.0,
       "model_side": "DET",
       "edge": -6.5,
       "composite_generated_utc": "2026-12-20T19:28:45.622363+00:00",
-      "snapshot_id": "2026-12-20T20:15:48Z",
+      "snapshot_id": "2026-12-20T23:21:39Z",
       "locked": false,
       "model_side_sign": -1
     },
@@ -838,32 +844,32 @@
       "line": 10.5,
       "total_line": 36.5,
       "line_source": "nflverse schedules (spread_line)",
-      "line_captured_utc": "2026-12-20T20:15:48.119158+00:00",
+      "line_captured_utc": "2026-12-20T23:21:39.292988+00:00",
       "mapped_margin": 7.0,
       "model_side": "NE",
       "edge": -3.5,
       "composite_generated_utc": "2026-12-20T19:28:45.622363+00:00",
-      "snapshot_id": "2026-12-20T20:15:48Z",
+      "snapshot_id": "2026-12-20T23:21:39Z",
       "locked": false,
       "model_side_sign": -1
     }
   ],
   "forward_record": {
-    "wins": 15,
-    "losses": 27,
+    "wins": 19,
+    "losses": 31,
     "pushes": 0,
-    "cover_rate": 0.35714285714285715,
-    "cover_rate_ci95": 0.14491376746189438,
-    "roi_at_minus_110": -0.3181818181818182
+    "cover_rate": 0.38,
+    "cover_rate_ci95": 0.13454225804556721,
+    "roi_at_minus_110": -0.27454545454545454
   },
   "headline": {
-    "wins": 526,
-    "losses": 474,
+    "wins": 530,
+    "losses": 478,
     "pushes": 26,
-    "cover_rate": 0.526,
-    "cover_rate_ci95": 0.030948393793539593,
-    "roi_at_minus_110": 0.004075846181109344,
-    "live_games": 42,
+    "cover_rate": 0.5257936507936508,
+    "cover_rate_ci95": 0.030825998738349666,
+    "roi_at_minus_110": 0.003692632319324771,
+    "live_games": 50,
     "replay_games": 984,
     "first_season": 2023,
     "last_season": 2026
@@ -873,12 +879,12 @@
       "week": 15,
       "source": "forward",
       "record": {
-        "wins": 2,
-        "losses": 1,
+        "wins": 6,
+        "losses": 5,
         "pushes": 0,
-        "cover_rate": 0.6666666666666666,
-        "cover_rate_ci95": 0.533444432872781,
-        "roi_at_minus_110": 0.2727272727272727
+        "cover_rate": 0.5454545454545454,
+        "cover_rate_ci95": 0.29425758813377273,
+        "roi_at_minus_110": 0.04132231404958674
       },
       "games": [
         {
@@ -889,9 +895,9 @@
           "line": 5.5,
           "mapped_margin": 3.0,
           "model_side": "ATL",
-          "home_score": null,
-          "away_score": null,
-          "result": null,
+          "home_score": 21,
+          "away_score": 22,
+          "result": "W",
           "model_wp": 0.607,
           "model_wp_no_home": 0.5672,
           "source": "forward"
@@ -904,9 +910,9 @@
           "line": 2.5,
           "mapped_margin": 3.0,
           "model_side": "PIT",
-          "home_score": null,
-          "away_score": null,
-          "result": null,
+          "home_score": 13,
+          "away_score": 13,
+          "result": "L",
           "model_wp": 0.5712,
           "model_wp_no_home": 0.5306,
           "source": "forward"
@@ -934,9 +940,9 @@
           "line": -3.5,
           "mapped_margin": -3.0,
           "model_side": "CAR",
-          "home_score": null,
-          "away_score": null,
-          "result": null,
+          "home_score": 45,
+          "away_score": 20,
+          "result": "W",
           "model_wp": 0.5159,
           "model_wp_no_home": 0.4749,
           "source": "forward"
@@ -949,11 +955,41 @@
           "line": 2.5,
           "mapped_margin": -3.0,
           "model_side": "CLE",
+          "home_score": 21,
+          "away_score": 13,
+          "result": "L",
+          "model_wp": 0.5178,
+          "model_wp_no_home": 0.4767,
+          "source": "forward"
+        },
+        {
+          "week": 15,
+          "home": "LAR",
+          "away": "DAL",
+          "raw_margin": 4.61,
+          "line": 3.5,
+          "mapped_margin": 5.0,
+          "model_side": "LAR",
           "home_score": null,
           "away_score": null,
           "result": null,
-          "model_wp": 0.5178,
-          "model_wp_no_home": 0.4767,
+          "model_wp": 0.6818,
+          "model_wp_no_home": 0.6452,
+          "source": "forward"
+        },
+        {
+          "week": 15,
+          "home": "LV",
+          "away": "DEN",
+          "raw_margin": -6.26,
+          "line": -6.5,
+          "mapped_margin": -5.0,
+          "model_side": "LV",
+          "home_score": null,
+          "away_score": null,
+          "result": null,
+          "model_wp": 0.3425,
+          "model_wp_no_home": 0.3065,
           "source": "forward"
         },
         {
@@ -964,9 +1000,9 @@
           "line": 1.5,
           "mapped_margin": -5.0,
           "model_side": "IND",
-          "home_score": null,
-          "away_score": null,
-          "result": null,
+          "home_score": 20,
+          "away_score": 14,
+          "result": "L",
           "model_wp": 0.4415,
           "model_wp_no_home": 0.4015,
           "source": "forward"
@@ -979,9 +1015,9 @@
           "line": 3.5,
           "mapped_margin": 3.0,
           "model_side": "JAX",
-          "home_score": null,
-          "away_score": null,
-          "result": null,
+          "home_score": 10,
+          "away_score": 16,
+          "result": "W",
           "model_wp": 0.5457,
           "model_wp_no_home": 0.5047,
           "source": "forward"
@@ -994,9 +1030,9 @@
           "line": 13.5,
           "mapped_margin": 7.0,
           "model_side": "MIA",
-          "home_score": null,
-          "away_score": null,
-          "result": null,
+          "home_score": 28,
+          "away_score": 7,
+          "result": "L",
           "model_wp": 0.7794,
           "model_wp_no_home": 0.7498,
           "source": "forward"
@@ -1009,11 +1045,26 @@
           "line": 6.5,
           "mapped_margin": 5.0,
           "model_side": "NO",
+          "home_score": 20,
+          "away_score": 32,
+          "result": "W",
+          "model_wp": 0.6843,
+          "model_wp_no_home": 0.6478,
+          "source": "forward"
+        },
+        {
+          "week": 15,
+          "home": "ARI",
+          "away": "NYJ",
+          "raw_margin": -1.85,
+          "line": -4.5,
+          "mapped_margin": -3.0,
+          "model_side": "ARI",
           "home_score": null,
           "away_score": null,
           "result": null,
-          "model_wp": 0.6843,
-          "model_wp_no_home": 0.6478,
+          "model_wp": 0.4813,
+          "model_wp_no_home": 0.4405,
           "source": "forward"
         },
         {
@@ -4366,12 +4417,12 @@
     }
   ],
   "season_record": {
-    "wins": 100,
-    "losses": 104,
+    "wins": 104,
+    "losses": 108,
     "pushes": 7,
-    "cover_rate": 0.49019607843137253,
-    "cover_rate_ci95": 0.06860053297544198,
-    "roi_at_minus_110": -0.06204222317966395
+    "cover_rate": 0.49056603773584906,
+    "cover_rate_ci95": 0.0672946947279385,
+    "roi_at_minus_110": -0.0614362806143628
   },
   "backtest": {
     "projection_map": {
