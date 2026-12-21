@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "revision": "boxscore-composite-v1.7",
- "exported_utc": "2026-12-20T19:30:01+00:00",
- "generated_utc": "2026-12-20T19:28:45.622363+00:00",
+ "exported_utc": "2026-12-21T21:20:10+00:00",
+ "generated_utc": "2026-12-21T21:18:17.472846+00:00",
  "season": 2026,
  "week": 15,
  "recipe": {
@@ -363,9 +363,9 @@
    "market_wp": 0.671704,
    "homefield_wp": 0.537579,
    "spread_line": 5.5,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": -1.0,
+   "home_score": 21.0,
+   "away_score": 22.0
   },
   {
    "game_id": "2026_15_BAL_PIT",
@@ -382,9 +382,9 @@
    "market_wp": 0.580081,
    "homefield_wp": 0.537579,
    "spread_line": 2.5,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": 0.0,
+   "home_score": 13.0,
+   "away_score": 13.0
   },
   {
    "game_id": "2026_15_CHI_BUF",
@@ -420,9 +420,9 @@
    "market_wp": 0.38861,
    "homefield_wp": 0.537579,
    "spread_line": -3.5,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": 25.0,
+   "home_score": 45.0,
+   "away_score": 20.0
   },
   {
    "game_id": "2026_15_CLE_NYG",
@@ -439,9 +439,9 @@
    "market_wp": 0.580081,
    "homefield_wp": 0.537579,
    "spread_line": 2.5,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": 8.0,
+   "home_score": 21.0,
+   "away_score": 13.0
   },
   {
    "game_id": "2026_15_DAL_LA",
@@ -455,12 +455,12 @@
    "ready": true,
    "model_wp": 0.681839,
    "model_wp_no_home": 0.645172,
-   "market_wp": 0.61139,
+   "market_wp": 0.64199,
    "homefield_wp": 0.537579,
-   "spread_line": 3.5,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "spread_line": 4.5,
+   "result": 7.0,
+   "home_score": 30.0,
+   "away_score": 23.0
   },
   {
    "game_id": "2026_15_DEN_LV",
@@ -477,9 +477,9 @@
    "market_wp": 0.29963,
    "homefield_wp": 0.537579,
    "spread_line": -6.5,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": -1.0,
+   "home_score": 30.0,
+   "away_score": 31.0
   },
   {
    "game_id": "2026_15_DET_MIN",
@@ -496,9 +496,9 @@
    "market_wp": 0.61139,
    "homefield_wp": 0.537579,
    "spread_line": 3.5,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": -3.0,
+   "home_score": 24.0,
+   "away_score": 27.0
   },
   {
    "game_id": "2026_15_IND_TEN",
@@ -515,9 +515,9 @@
    "market_wp": 0.548258,
    "homefield_wp": 0.537579,
    "spread_line": 1.5,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": 6.0,
+   "home_score": 20.0,
+   "away_score": 14.0
   },
   {
    "game_id": "2026_15_JAX_HOU",
@@ -534,9 +534,9 @@
    "market_wp": 0.61139,
    "homefield_wp": 0.537579,
    "spread_line": 3.5,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": -6.0,
+   "home_score": 10.0,
+   "away_score": 16.0
   },
   {
    "game_id": "2026_15_MIA_GB",
@@ -553,9 +553,9 @@
    "market_wp": 0.862441,
    "homefield_wp": 0.537579,
    "spread_line": 13.5,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": 21.0,
+   "home_score": 28.0,
+   "away_score": 7.0
   },
   {
    "game_id": "2026_15_NE_KC",
@@ -591,9 +591,9 @@
    "market_wp": 0.70037,
    "homefield_wp": 0.537579,
    "spread_line": 6.5,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": -12.0,
+   "home_score": 20.0,
+   "away_score": 32.0
   },
   {
    "game_id": "2026_15_NYJ_ARI",
@@ -610,9 +610,9 @@
    "market_wp": 0.35801,
    "homefield_wp": 0.537579,
    "spread_line": -4.5,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": -21.0,
+   "home_score": 14.0,
+   "away_score": 35.0
   },
   {
    "game_id": "2026_15_SEA_PHI",
@@ -4621,9 +4621,9 @@
    "market_wp": 0.671704,
    "homefield_wp": 0.537579,
    "spread_line": 5.5,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": -1.0,
+   "home_score": 21.0,
+   "away_score": 22.0
   },
   {
    "game_id": "2026_15_BAL_PIT",
@@ -4640,9 +4640,9 @@
    "market_wp": 0.580081,
    "homefield_wp": 0.537579,
    "spread_line": 2.5,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": 0.0,
+   "home_score": 13.0,
+   "away_score": 13.0
   },
   {
    "game_id": "2026_15_CHI_BUF",
@@ -4678,9 +4678,9 @@
    "market_wp": 0.38861,
    "homefield_wp": 0.537579,
    "spread_line": -3.5,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": 25.0,
+   "home_score": 45.0,
+   "away_score": 20.0
   },
   {
    "game_id": "2026_15_CLE_NYG",
@@ -4697,9 +4697,9 @@
    "market_wp": 0.580081,
    "homefield_wp": 0.537579,
    "spread_line": 2.5,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": 8.0,
+   "home_score": 21.0,
+   "away_score": 13.0
   },
   {
    "game_id": "2026_15_DAL_LA",
@@ -4713,12 +4713,12 @@
    "ready": true,
    "model_wp": 0.681839,
    "model_wp_no_home": 0.645172,
-   "market_wp": 0.61139,
+   "market_wp": 0.64199,
    "homefield_wp": 0.537579,
-   "spread_line": 3.5,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "spread_line": 4.5,
+   "result": 7.0,
+   "home_score": 30.0,
+   "away_score": 23.0
   },
   {
    "game_id": "2026_15_DEN_LV",
@@ -4735,9 +4735,9 @@
    "market_wp": 0.29963,
    "homefield_wp": 0.537579,
    "spread_line": -6.5,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": -1.0,
+   "home_score": 30.0,
+   "away_score": 31.0
   },
   {
    "game_id": "2026_15_DET_MIN",
@@ -4754,9 +4754,9 @@
    "market_wp": 0.61139,
    "homefield_wp": 0.537579,
    "spread_line": 3.5,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": -3.0,
+   "home_score": 24.0,
+   "away_score": 27.0
   },
   {
    "game_id": "2026_15_IND_TEN",
@@ -4773,9 +4773,9 @@
    "market_wp": 0.548258,
    "homefield_wp": 0.537579,
    "spread_line": 1.5,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": 6.0,
+   "home_score": 20.0,
+   "away_score": 14.0
   },
   {
    "game_id": "2026_15_JAX_HOU",
@@ -4792,9 +4792,9 @@
    "market_wp": 0.61139,
    "homefield_wp": 0.537579,
    "spread_line": 3.5,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": -6.0,
+   "home_score": 10.0,
+   "away_score": 16.0
   },
   {
    "game_id": "2026_15_MIA_GB",
@@ -4811,9 +4811,9 @@
    "market_wp": 0.862441,
    "homefield_wp": 0.537579,
    "spread_line": 13.5,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": 21.0,
+   "home_score": 28.0,
+   "away_score": 7.0
   },
   {
    "game_id": "2026_15_NE_KC",
@@ -4849,9 +4849,9 @@
    "market_wp": 0.70037,
    "homefield_wp": 0.537579,
    "spread_line": 6.5,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": -12.0,
+   "home_score": 20.0,
+   "away_score": 32.0
   },
   {
    "game_id": "2026_15_NYJ_ARI",
@@ -4868,9 +4868,9 @@
    "market_wp": 0.35801,
    "homefield_wp": 0.537579,
    "spread_line": -4.5,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": -21.0,
+   "home_score": 14.0,
+   "away_score": 35.0
   },
   {
    "game_id": "2026_15_SEA_PHI",
@@ -15520,12 +15520,12 @@
   "newly acquired QBs have no team history; with no rostered QB history the league backup prior is used"
  ],
  "control_long_run": {
-  "wins": 3258,
-  "losses": 3223,
+  "wins": 3265,
+  "losses": 3228,
   "pushes": 201,
-  "cover_rate": 0.5027002005863292,
-  "cover_rate_ci95": 0.012173031109897132,
-  "roi_at_minus_110": -0.03908737177219665,
+  "cover_rate": 0.5028492222393347,
+  "cover_rate_ci95": 0.012161757033811046,
+  "roi_at_minus_110": -0.03881359154738303,
   "first_season": 2001,
   "last_season": 2026
  }
