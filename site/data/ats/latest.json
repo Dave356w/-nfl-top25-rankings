@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "snapshot_id": "2026-12-20T23:21:39Z",
-  "generated_utc": "2026-12-20T23:21:39.292988+00:00",
+  "snapshot_id": "2026-12-21T00:40:59Z",
+  "generated_utc": "2026-12-21T00:40:59.030057+00:00",
   "season": 2026,
   "week": 15,
   "disclaimer": "Experimental model research. No demonstrated edge: the box-score composite predicts winners less accurately than the point spread, and its record against the spread is within coin-flip noise of the 52.4% needed to break even. Not betting advice.",
@@ -734,8 +734,8 @@
       "snapshot_id": "2026-12-20T20:15:48Z",
       "locked": true,
       "model_side_sign": 1,
-      "result": null,
-      "home_margin": null
+      "result": "L",
+      "home_margin": -21.0
     },
     {
       "game_id": "2026_15_DAL_LA",
@@ -764,8 +764,8 @@
       "snapshot_id": "2026-12-20T20:15:48Z",
       "locked": true,
       "model_side_sign": 1,
-      "result": null,
-      "home_margin": null
+      "result": "W",
+      "home_margin": 7.0
     },
     {
       "game_id": "2026_15_DEN_LV",
@@ -794,8 +794,8 @@
       "snapshot_id": "2026-12-20T20:15:48Z",
       "locked": true,
       "model_side_sign": 1,
-      "result": null,
-      "home_margin": null
+      "result": "W",
+      "home_margin": -1.0
     },
     {
       "game_id": "2026_15_DET_MIN",
@@ -816,12 +816,12 @@
       "line": 3.5,
       "total_line": 46.5,
       "line_source": "nflverse schedules (spread_line)",
-      "line_captured_utc": "2026-12-20T23:21:39.292988+00:00",
+      "line_captured_utc": "2026-12-21T00:40:59.030057+00:00",
       "mapped_margin": -3.0,
       "model_side": "DET",
       "edge": -6.5,
       "composite_generated_utc": "2026-12-20T19:28:45.622363+00:00",
-      "snapshot_id": "2026-12-20T23:21:39Z",
+      "snapshot_id": "2026-12-21T00:40:59Z",
       "locked": false,
       "model_side_sign": -1
     },
@@ -842,34 +842,34 @@
       "raw_margin": 7.21,
       "band": "7 to 10",
       "line": 10.5,
-      "total_line": 36.5,
+      "total_line": 37.5,
       "line_source": "nflverse schedules (spread_line)",
-      "line_captured_utc": "2026-12-20T23:21:39.292988+00:00",
+      "line_captured_utc": "2026-12-21T00:40:59.030057+00:00",
       "mapped_margin": 7.0,
       "model_side": "NE",
       "edge": -3.5,
       "composite_generated_utc": "2026-12-20T19:28:45.622363+00:00",
-      "snapshot_id": "2026-12-20T23:21:39Z",
+      "snapshot_id": "2026-12-21T00:40:59Z",
       "locked": false,
       "model_side_sign": -1
     }
   ],
   "forward_record": {
-    "wins": 19,
-    "losses": 31,
+    "wins": 21,
+    "losses": 32,
     "pushes": 0,
-    "cover_rate": 0.38,
-    "cover_rate_ci95": 0.13454225804556721,
-    "roi_at_minus_110": -0.27454545454545454
+    "cover_rate": 0.39622641509433965,
+    "cover_rate_ci95": 0.13168214840690626,
+    "roi_at_minus_110": -0.2435677530017153
   },
   "headline": {
-    "wins": 530,
-    "losses": 478,
+    "wins": 532,
+    "losses": 479,
     "pushes": 26,
-    "cover_rate": 0.5257936507936508,
-    "cover_rate_ci95": 0.030825998738349666,
-    "roi_at_minus_110": 0.003692632319324771,
-    "live_games": 50,
+    "cover_rate": 0.5262116716122651,
+    "cover_rate_ci95": 0.030778886974060785,
+    "roi_at_minus_110": 0.004470938897168396,
+    "live_games": 53,
     "replay_games": 984,
     "first_season": 2023,
     "last_season": 2026
@@ -879,12 +879,12 @@
       "week": 15,
       "source": "forward",
       "record": {
-        "wins": 6,
-        "losses": 5,
+        "wins": 8,
+        "losses": 6,
         "pushes": 0,
-        "cover_rate": 0.5454545454545454,
-        "cover_rate_ci95": 0.29425758813377273,
-        "roi_at_minus_110": 0.04132231404958674
+        "cover_rate": 0.5714285714285714,
+        "cover_rate_ci95": 0.25922962793631443,
+        "roi_at_minus_110": 0.0909090909090909
       },
       "games": [
         {
@@ -970,9 +970,9 @@
           "line": 3.5,
           "mapped_margin": 5.0,
           "model_side": "LAR",
-          "home_score": null,
-          "away_score": null,
-          "result": null,
+          "home_score": 30,
+          "away_score": 23,
+          "result": "W",
           "model_wp": 0.6818,
           "model_wp_no_home": 0.6452,
           "source": "forward"
@@ -985,9 +985,9 @@
           "line": -6.5,
           "mapped_margin": -5.0,
           "model_side": "LV",
-          "home_score": null,
-          "away_score": null,
-          "result": null,
+          "home_score": 30,
+          "away_score": 31,
+          "result": "W",
           "model_wp": 0.3425,
           "model_wp_no_home": 0.3065,
           "source": "forward"
@@ -1060,9 +1060,9 @@
           "line": -4.5,
           "mapped_margin": -3.0,
           "model_side": "ARI",
-          "home_score": null,
-          "away_score": null,
-          "result": null,
+          "home_score": 14,
+          "away_score": 35,
+          "result": "L",
           "model_wp": 0.4813,
           "model_wp_no_home": 0.4405,
           "source": "forward"
@@ -4417,12 +4417,12 @@
     }
   ],
   "season_record": {
-    "wins": 104,
-    "losses": 108,
+    "wins": 106,
+    "losses": 109,
     "pushes": 7,
-    "cover_rate": 0.49056603773584906,
-    "cover_rate_ci95": 0.0672946947279385,
-    "roi_at_minus_110": -0.0614362806143628
+    "cover_rate": 0.4930232558139535,
+    "cover_rate_ci95": 0.06682893852620075,
+    "roi_at_minus_110": -0.05692055692055694
   },
   "backtest": {
     "projection_map": {
