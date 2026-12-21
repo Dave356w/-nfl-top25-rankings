@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "snapshot_id": "2026-12-21T00:40:59Z",
-  "generated_utc": "2026-12-21T00:40:59.030057+00:00",
+  "snapshot_id": "2026-12-21T02:45:30Z",
+  "generated_utc": "2026-12-21T02:45:30.220313+00:00",
   "season": 2026,
   "week": 15,
   "disclaimer": "Experimental model research. No demonstrated edge: the box-score composite predicts winners less accurately than the point spread, and its record against the spread is within coin-flip noise of the 52.4% needed to break even. Not betting advice.",
@@ -822,8 +822,10 @@
       "edge": -6.5,
       "composite_generated_utc": "2026-12-20T19:28:45.622363+00:00",
       "snapshot_id": "2026-12-21T00:40:59Z",
-      "locked": false,
-      "model_side_sign": -1
+      "locked": true,
+      "model_side_sign": -1,
+      "result": null,
+      "home_margin": null
     },
     {
       "game_id": "2026_15_NE_KC",
@@ -844,12 +846,12 @@
       "line": 10.5,
       "total_line": 37.5,
       "line_source": "nflverse schedules (spread_line)",
-      "line_captured_utc": "2026-12-21T00:40:59.030057+00:00",
+      "line_captured_utc": "2026-12-21T02:45:30.220313+00:00",
       "mapped_margin": 7.0,
       "model_side": "NE",
       "edge": -3.5,
       "composite_generated_utc": "2026-12-20T19:28:45.622363+00:00",
-      "snapshot_id": "2026-12-21T00:40:59Z",
+      "snapshot_id": "2026-12-21T02:45:30Z",
       "locked": false,
       "model_side_sign": -1
     }
@@ -990,6 +992,21 @@
           "result": "W",
           "model_wp": 0.3425,
           "model_wp_no_home": 0.3065,
+          "source": "forward"
+        },
+        {
+          "week": 15,
+          "home": "MIN",
+          "away": "DET",
+          "raw_margin": -0.71,
+          "line": 3.5,
+          "mapped_margin": -3.0,
+          "model_side": "DET",
+          "home_score": null,
+          "away_score": null,
+          "result": null,
+          "model_wp": 0.5182,
+          "model_wp_no_home": 0.4772,
           "source": "forward"
         },
         {
