@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_utc": "2026-12-21T21:41:07+00:00",
+ "built_utc": "2026-12-22T03:32:29+00:00",
  "season": 2026,
  "week": 15,
  "disclaimer": "Experimental model research. No demonstrated edge: against the closing line the blend covers about 50.6% (2023-2026), below the 52.4% needed to break even, and its win probabilities were worse than the market's in 2024 and 2025. Not betting advice.",
@@ -264,13 +264,13 @@
     },
     "winners": 0.6697,
     "spread_winners": 0.6742,
-    "margin_mae": 9.507,
+    "margin_mae": 9.506,
     "spread_mae": 9.325,
     "moneyline": {
      "games": 221,
-     "log_loss": 0.5968,
+     "log_loss": 0.5967,
      "market_log_loss": 0.6079,
-     "brier": 0.2068,
+     "brier": 0.2067,
      "market_brier": 0.2103,
      "value_bets": [
       {
@@ -348,7 +348,7 @@
   "break_even": 0.5238095238095238
  },
  "live": {
-  "games": 45,
+  "games": 46,
   "graded": 45,
   "ats_vs_captured_line": {
    "wins": 21,
@@ -375,8 +375,10 @@
    "market_brier": 0.2131
   },
   "since": "2026-11-30",
-  "pending": 1,
-  "frozen_this_run": []
+  "pending": 0,
+  "frozen_this_run": [
+   "2026_15_NE_KC"
+  ]
  },
  "board": [
   {
@@ -391,14 +393,14 @@
    "home_qb_name": "Patrick Mahomes",
    "away_qb_source": "sleeper_projection",
    "home_qb_source": "sleeper_projection",
-   "sleeper": 20.1944,
+   "sleeper": 19.9277,
    "qb": 6.7285,
-   "blend_margin": 17.7836,
-   "p_home": 0.9214,
+   "blend_margin": 17.6183,
+   "p_home": 0.9196,
    "line": 10.5,
-   "market_p_home": 0.8272,
-   "home_moneyline": -620.0,
-   "away_moneyline": 456.0,
+   "market_p_home": 0.8309,
+   "home_moneyline": -640.0,
+   "away_moneyline": 468.0,
    "ats_pick": "KC",
    "away_score": null,
    "home_score": null,
