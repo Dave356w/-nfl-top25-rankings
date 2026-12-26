@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "revision": "boxscore-composite-v1.7",
- "exported_utc": "2026-12-25T19:01:16+00:00",
- "generated_utc": "2026-12-25T18:59:17.729979+00:00",
+ "exported_utc": "2026-12-26T01:16:56+00:00",
+ "generated_utc": "2026-12-26T01:15:42.421893+00:00",
  "season": 2026,
  "week": 16,
  "recipe": {
@@ -382,9 +382,9 @@
    "market_wp": 0.404188,
    "homefield_wp": 0.534689,
    "spread_line": -3.0,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": -4.0,
+   "home_score": 20.0,
+   "away_score": 24.0
   },
   {
    "game_id": "2026_16_CAR_PIT",
@@ -398,9 +398,9 @@
    "ready": true,
    "model_wp": 0.424717,
    "model_wp_no_home": 0.388009,
-   "market_wp": 0.404188,
+   "market_wp": 0.419919,
    "homefield_wp": 0.534689,
-   "spread_line": -3.0,
+   "spread_line": -2.5,
    "result": null,
    "home_score": null,
    "away_score": null
@@ -458,9 +458,9 @@
    "market_wp": 0.61139,
    "homefield_wp": 0.534689,
    "spread_line": 3.5,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": 2.0,
+   "home_score": 21.0,
+   "away_score": 19.0
   },
   {
    "game_id": "2026_16_HOU_PHI",
@@ -588,9 +588,9 @@
    "ready": true,
    "model_wp": 0.388813,
    "model_wp_no_home": 0.353303,
-   "market_wp": 0.404188,
+   "market_wp": 0.419919,
    "homefield_wp": 0.534689,
-   "spread_line": -3.0,
+   "spread_line": -2.5,
    "result": null,
    "home_score": null,
    "away_score": null
@@ -4944,9 +4944,9 @@
    "market_wp": 0.404188,
    "homefield_wp": 0.534689,
    "spread_line": -3.0,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": -4.0,
+   "home_score": 20.0,
+   "away_score": 24.0
   },
   {
    "game_id": "2026_16_CAR_PIT",
@@ -4960,9 +4960,9 @@
    "ready": true,
    "model_wp": 0.424717,
    "model_wp_no_home": 0.388009,
-   "market_wp": 0.404188,
+   "market_wp": 0.419919,
    "homefield_wp": 0.534689,
-   "spread_line": -3.0,
+   "spread_line": -2.5,
    "result": null,
    "home_score": null,
    "away_score": null
@@ -5020,9 +5020,9 @@
    "market_wp": 0.61139,
    "homefield_wp": 0.534689,
    "spread_line": 3.5,
-   "result": null,
-   "home_score": null,
-   "away_score": null
+   "result": 2.0,
+   "home_score": 21.0,
+   "away_score": 19.0
   },
   {
    "game_id": "2026_16_HOU_PHI",
@@ -5150,9 +5150,9 @@
    "ready": true,
    "model_wp": 0.388813,
    "model_wp_no_home": 0.353303,
-   "market_wp": 0.404188,
+   "market_wp": 0.419919,
    "homefield_wp": 0.534689,
-   "spread_line": -3.0,
+   "spread_line": -2.5,
    "result": null,
    "home_score": null,
    "away_score": null
@@ -15824,12 +15824,12 @@
   "newly acquired QBs have no team history; with no rostered QB history the league backup prior is used"
  ],
  "control_long_run": {
-  "wins": 3266,
-  "losses": 3229,
+  "wins": 3267,
+  "losses": 3230,
   "pushes": 201,
-  "cover_rate": 0.5028483448806774,
-  "cover_rate_ci95": 0.01215988453130207,
-  "roi_at_minus_110": -0.0388155751058977,
+  "cover_rate": 0.5028474680621825,
+  "cover_rate_ci95": 0.012158012893397106,
+  "roi_at_minus_110": -0.03881755747984473,
   "first_season": 2001,
   "last_season": 2026
  }
