@@ -1312,17 +1312,17 @@ season,week,game_id,gameday,kickoff_utc,away_team,home_team,away_qb_name,home_qb
 2026,15,2026_15_SF_LAC,2026-12-17,2026-12-18T01:15:00+00:00,SF,LAC,Brock Purdy,Justin Herbert,recorded,recorded,-14.4407,-10.6714,-13.8569,0.1129,-9.5,0.1934,397.0,-522.0,SF,31.0,21.0,W
 2026,16,2026_16_ARI_NO,2026-12-27,2026-12-27T18:00:00+00:00,ARI,NO,Carson Beck,Spencer Rattler,sleeper_projection,sleeper_projection,7.2779,2.6735,7.265,0.7217,6.5,0.7044,-275.0,225.0,NO,,,
 2026,16,2026_16_BUF_DEN,2026-12-25,2026-12-25T21:30:00+00:00,BUF,DEN,Josh Allen,Bo Nix,recorded,recorded,-4.8632,-4.8777,-4.4508,0.3268,-3.0,0.3938,144.0,-171.0,BUF,24.0,20.0,W
-2026,16,2026_16_CAR_PIT,2026-12-27,2026-12-27T18:00:00+00:00,CAR,PIT,Bryce Young,Will Howard,sleeper_projection,sleeper_projection,-4.8571,-1.129,-2.2218,0.4003,-3.0,0.4217,128.0,-151.0,PIT,,,
-2026,16,2026_16_CIN_IND,2026-12-26,2026-12-26T21:30:00+00:00,CIN,IND,Joe Burrow,Anthony Richardson,sleeper_projection,sleeper_projection,-12.2147,-3.3755,-7.9386,0.2276,-9.5,0.2099,358.0,-462.0,IND,,,
-2026,16,2026_16_CLE_BAL,2026-12-27,2026-12-27T18:00:00+00:00,CLE,BAL,Shedeur Sanders,Jacoby Brissett,sleeper_projection,sleeper_projection,3.9666,1.1421,4.3832,0.632,3.0,0.5874,-157.0,133.0,BAL,,,
+2026,16,2026_16_CAR_PIT,2026-12-27,2026-12-27T18:00:00+00:00,CAR,PIT,Bryce Young,Will Howard,sleeper_projection,sleeper_projection,-4.8554,-1.129,-2.2208,0.4004,-3.0,0.4193,129.0,-153.0,PIT,,,
+2026,16,2026_16_CIN_IND,2026-12-26,2026-12-26T21:30:00+00:00,CIN,IND,Joe Burrow,Anthony Richardson,sleeper_projection,sleeper_projection,-12.0896,-3.3755,-7.8641,0.2295,-9.5,0.2063,366.0,-473.0,IND,,,
+2026,16,2026_16_CLE_BAL,2026-12-27,2026-12-27T18:00:00+00:00,CLE,BAL,Shedeur Sanders,Jacoby Brissett,sleeper_projection,sleeper_projection,3.9666,1.1421,4.3832,0.632,3.0,0.5863,-157.0,132.0,BAL,,,
 2026,16,2026_16_GB_CHI,2026-12-25,2026-12-25T18:00:00+00:00,GB,CHI,Jordan Love,Caleb Williams,recorded,recorded,0.7909,-0.1827,1.7048,0.5393,3.5,0.6206,-183.0,153.0,GB,19.0,21.0,W
 2026,16,2026_16_HOU_PHI,2026-12-24,2026-12-25T01:15:00+00:00,HOU,PHI,C.J. Stroud,Joe Milton III,recorded,recorded,-9.6269,-6.375,-8.1776,0.2217,-6.5,0.287,235.0,-287.0,HOU,17.0,13.0,L
 2026,16,2026_16_JAX_DAL,2026-12-27,2026-12-28T01:20:00+00:00,JAX,DAL,Trevor Lawrence,Dak Prescott,sleeper_projection,sleeper_projection,-4.6677,-5.7888,-4.8752,0.3135,-3.5,0.3478,176.0,-212.0,JAX,,,
-2026,16,2026_16_LAC_MIA,2026-12-27,2026-12-27T18:00:00+00:00,LAC,MIA,Justin Herbert,Malik Willis,sleeper_projection,sleeper_projection,-4.7703,-2.9793,-3.2684,0.365,-4.5,0.3455,178.0,-214.0,MIA,,,
+2026,16,2026_16_LAC_MIA,2026-12-27,2026-12-27T18:00:00+00:00,LAC,MIA,Justin Herbert,Malik Willis,sleeper_projection,sleeper_projection,-4.7703,-2.9793,-3.2684,0.365,-4.5,0.3493,175.0,-210.0,MIA,,,
 2026,16,2026_16_LA_SEA,2026-12-25,2026-12-26T01:15:00+00:00,LAR,SEA,Matthew Stafford,Sam Darnold,recorded,recorded,4.5545,2.0462,5.2701,0.661,3.5,0.6456,-205.0,171.0,SEA,13.0,20.0,W
 2026,16,2026_16_NE_NYJ,2026-12-27,2026-12-27T18:00:00+00:00,NE,NYJ,Tommy DeVito,Geno Smith,sleeper_projection,sleeper_projection,4.365,-3.397,1.9259,0.5472,2.5,0.5572,-138.0,117.0,NE,,,
 2026,16,2026_16_NYG_DET,2026-12-28,2026-12-29T01:15:00+00:00,NYG,DET,J.J. McCarthy,Jared Goff,sleeper_projection,sleeper_projection,9.2965,6.1387,10.5247,0.8052,6.0,0.7025,-272.0,223.0,DET,,,
-2026,16,2026_16_SF_KC,2026-12-27,2026-12-27T21:25:00+00:00,SF,KC,Brock Purdy,Patrick Mahomes,sleeper_projection,sleeper_projection,-1.1462,-2.8472,-1.031,0.4418,-2.5,0.4137,132.0,-157.0,KC,,,
+2026,16,2026_16_SF_KC,2026-12-27,2026-12-27T21:25:00+00:00,SF,KC,Brock Purdy,Patrick Mahomes,sleeper_projection,sleeper_projection,-1.1462,-2.8472,-1.031,0.4418,-2.5,0.4176,130.0,-154.0,KC,,,
 2026,16,2026_16_TB_ATL,2026-12-27,2026-12-27T18:00:00+00:00,TB,ATL,Baker Mayfield,Daniel Jones,sleeper_projection,sleeper_projection,-5.3645,-1.636,-2.825,0.3798,-3.0,0.3908,146.0,-173.0,ATL,,,
 2026,16,2026_16_TEN_LV,2026-12-27,2026-12-27T21:05:00+00:00,TEN,LV,Cam Ward,Fernando Mendoza,sleeper_projection,sleeper_projection,1.1039,-1.0583,1.3715,0.5275,3.0,0.5863,-157.0,132.0,TEN,,,
-2026,16,2026_16_WAS_MIN,2026-12-26,2026-12-27T01:00:00+00:00,WAS,MIN,Jayden Daniels,Kirk Cousins,sleeper_projection,sleeper_projection,9.9694,4.5758,9.9977,0.7931,7.0,0.7416,-338.0,272.0,MIN,,,
+2026,16,2026_16_WAS_MIN,2026-12-26,2026-12-27T01:00:00+00:00,WAS,MIN,Jayden Daniels,Kirk Cousins,sleeper_projection,sleeper_projection,9.9393,4.5758,9.9798,0.7927,7.0,0.7373,-329.0,266.0,MIN,,,
