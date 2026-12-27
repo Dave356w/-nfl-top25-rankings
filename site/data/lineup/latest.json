@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "status": "ok",
-  "generated_utc": "2026-12-27T18:26:45Z",
-  "snapshot_id": "2026-12-27T18:26:45Z",
+  "generated_utc": "2026-12-27T18:54:54Z",
+  "snapshot_id": "2026-12-27T18:54:54Z",
   "run_date": "2026-12-27",
   "season": 2026,
   "week": 16,
@@ -27,7 +27,7 @@
     "  Brevyn Spann-Ford (DAL TE): S=5.19 E=2.89 C=3.08 -> 3.72 [CBS sides with ESPN]",
     "  Tahj Brooks (CIN RB): S=5.82 E=4.65 C=0.8 -> 2.72 [CBS confirms the promotion]",
     "  TreVeyon Henderson (NE RB): S=2.99 E=0.0 C=None -> 0.0 [not on CBS -- unconfirmed]",
-    "Market (display only): 107 player(s) priced; bovada: 106 player-market records; underdog: 374 player-market records"
+    "Market (display only): 107 player(s) priced; bovada: 106 player-market records; underdog: 372 player-market records"
   ],
   "objective": "FP",
   "auto_exclude_out": true,
@@ -218,9 +218,9 @@
       "sleeper_mean": 20.45,
       "espn_mean": 17.99,
       "cbs_mean": 20.76,
-      "market_mean": 21.51,
+      "market_mean": 21.46,
       "market_quality": "good",
-      "market_props": "Pa 266.5 \u00b7 PaTD 1.5 \u00b7 INT 0.5 \u00b7 Ru 13 \u00b7 TD 23%",
+      "market_props": "Pa 266 \u00b7 PaTD 1.5 \u00b7 INT 0.5 \u00b7 Ru 13 \u00b7 TD 23%",
       "injury": null,
       "unavailable": null,
       "locked": false,
@@ -457,9 +457,9 @@
       "sleeper_mean": 5.22,
       "espn_mean": 4.24,
       "cbs_mean": 6.17,
-      "market_mean": 5.26,
+      "market_mean": 5.18,
       "market_quality": "good",
-      "market_props": "Ru 9 \u00b7 Rec 1.5 \u00b7 RecYd 9 \u00b7 TD 13%",
+      "market_props": "Ru 8.5 \u00b7 Rec 1.5 \u00b7 RecYd 9 \u00b7 TD 13%",
       "injury": null,
       "unavailable": null,
       "locked": false,
@@ -646,7 +646,7 @@
     "week": 16
   },
   "log": [
-    "Yahoo slate: 16 game(s), 661 priced player(s); publishing rankings, lineup and Showdown (snapshot 2026-12-27T18:26:45Z)",
+    "Yahoo slate: 16 game(s), 661 priced player(s); publishing rankings, lineup and Showdown (snapshot 2026-12-27T18:54:54Z)",
     "  Sleeper: 2026 regular week 16 projections; player dump fetched 2026-12-27T01:00:32.593259+00:00.",
     "  ESPN: matched 469 of 477 projected players; blend weight 0.50.",
     "    ESPN only (starter out): 1 -- Tahj Brooks (CIN) S=5.82 E=4.65",
@@ -902,7 +902,7 @@
     "Ranking run time: 0.0s",
     "Market (display only): 46 ranked player(s) priced by Bovada/Underdog props.",
     "Roster: 16 player(s) from /home/runner/work/-nfl-top25-rankings/-nfl-top25-rankings/lineup_roster.json.",
-    "Projection snapshot: 2026-12-27T18:26:45Z (shared with position rankings).",
+    "Projection snapshot: 2026-12-27T18:54:54Z (shared with position rankings).",
     "Season 2026 week 16; Sleeper players fetched 2026-12-27T01:00:32.593259+00:00.",
     "ESPN: matched 469 of 477 projected players; blend weight 0.50.",
     "  ESPN only (starter out): 1 -- Tahj Brooks (CIN) S=5.82 E=4.65",
@@ -926,6 +926,6 @@
     "Benched before optimizing: Bijan Robinson.",
     "Locked after kickoff: aj barner, bijan robinson, cairo santos, cj stroud, denver broncos, james cook, jaylen waddle, jaylen warren, mike gesicki, tee higgins.",
     "Add pool: 418 player(s) resolved for the page's roster editor.",
-    "Market (display only): 107 player(s) priced; bovada: 106 player-market records; underdog: 374 player-market records"
+    "Market (display only): 107 player(s) priced; bovada: 106 player-market records; underdog: 372 player-market records"
   ]
 }
