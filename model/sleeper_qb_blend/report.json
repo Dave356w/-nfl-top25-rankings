@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_utc": "2026-12-27T21:06:14+00:00",
+ "built_utc": "2026-12-27T23:14:11+00:00",
  "season": 2026,
  "week": 16,
  "disclaimer": "Experimental model research. No demonstrated edge: against the closing line the blend covers about 50.6% (2023-2026), below the 52.4% needed to break even, and its win probabilities were worse than the market's in 2024 and 2025. Not betting advice.",
@@ -33,13 +33,13 @@
   ],
   "training_games": 1311,
   "margin": {
-   "const": 1.3420883373031853,
-   "sleeper": 0.5957489714921568,
-   "qb": 0.5936460383896252
+   "const": 1.342088337303176,
+   "sleeper": 0.5957489714921712,
+   "qb": 0.5936460383896158
   },
   "calibration": {
-   "a": -0.08620999409311111,
-   "b_per_10_points": 1.4304979207042665
+   "a": -0.08620999409311095,
+   "b_per_10_points": 1.4304979207042654
   }
  },
  "backtest": {
@@ -245,102 +245,102 @@
     }
    },
    "2026": {
-    "games": 231,
+    "games": 236,
     "ats_raw": {
-     "wins": 110,
-     "losses": 114,
-     "pushes": 7,
-     "cover_rate": 0.4911,
-     "cover_rate_ci95": 0.0655,
-     "roi_at_minus_110": -0.0606
+     "wins": 111,
+     "losses": 117,
+     "pushes": 8,
+     "cover_rate": 0.4868,
+     "cover_rate_ci95": 0.0649,
+     "roi_at_minus_110": -0.0682
     },
     "ats_mapped": {
-     "wins": 117,
-     "losses": 107,
-     "pushes": 7,
-     "cover_rate": 0.5223,
-     "cover_rate_ci95": 0.0654,
-     "roi_at_minus_110": -0.0028
+     "wins": 119,
+     "losses": 109,
+     "pushes": 8,
+     "cover_rate": 0.5219,
+     "cover_rate_ci95": 0.0648,
+     "roi_at_minus_110": -0.0035
     },
-    "winners": 0.6725,
-    "spread_winners": 0.6769,
-    "margin_mae": 9.553,
-    "spread_mae": 9.331,
+    "winners": 0.6795,
+    "spread_winners": 0.6838,
+    "margin_mae": 9.535,
+    "spread_mae": 9.307,
     "moneyline": {
-     "games": 229,
-     "log_loss": 0.6049,
-     "market_log_loss": 0.6115,
-     "brier": 0.2092,
-     "market_brier": 0.2116,
+     "games": 234,
+     "log_loss": 0.6013,
+     "market_log_loss": 0.6079,
+     "brier": 0.2074,
+     "market_brier": 0.2099,
      "value_bets": [
       {
        "threshold": 0.0,
-       "bets": 165,
-       "roi": 0.0114,
-       "roi_ci95": 0.1269
+       "bets": 167,
+       "roi": 0.0092,
+       "roi_ci95": 0.1261
       },
       {
        "threshold": 0.03,
-       "bets": 116,
-       "roi": 0.11,
-       "roi_ci95": 0.1594
+       "bets": 118,
+       "roi": 0.1053,
+       "roi_ci95": 0.158
       },
       {
        "threshold": 0.05,
-       "bets": 81,
-       "roi": 0.0336,
-       "roi_ci95": 0.202
+       "bets": 82,
+       "roi": 0.021,
+       "roi_ci95": 0.201
       }
      ]
     }
    }
   },
   "all": {
-   "games": 1110,
+   "games": 1115,
    "ats_raw": {
-    "wins": 544,
-    "losses": 537,
-    "pushes": 29,
-    "cover_rate": 0.5032,
+    "wins": 545,
+    "losses": 540,
+    "pushes": 30,
+    "cover_rate": 0.5023,
     "cover_rate_ci95": 0.0298,
-    "roi_at_minus_110": -0.0382
+    "roi_at_minus_110": -0.04
    },
    "ats_mapped": {
-    "wins": 544,
-    "losses": 537,
-    "pushes": 29,
+    "wins": 546,
+    "losses": 539,
+    "pushes": 30,
     "cover_rate": 0.5032,
     "cover_rate_ci95": 0.0298,
     "roi_at_minus_110": -0.0382
    },
-   "winners": 0.6621,
-   "spread_winners": 0.6829,
-   "margin_mae": 9.885,
-   "spread_mae": 9.606,
+   "winners": 0.6637,
+   "spread_winners": 0.6844,
+   "margin_mae": 9.88,
+   "spread_mae": 9.6,
    "moneyline": {
-    "games": 1107,
-    "log_loss": 0.6188,
-    "market_log_loss": 0.6046,
-    "brier": 0.2149,
-    "market_brier": 0.2088,
+    "games": 1112,
+    "log_loss": 0.618,
+    "market_log_loss": 0.6039,
+    "brier": 0.2145,
+    "market_brier": 0.2084,
     "value_bets": [
      {
       "threshold": 0.0,
-      "bets": 835,
-      "roi": -0.1239,
-      "roi_ci95": 0.0829
+      "bets": 837,
+      "roi": -0.124,
+      "roi_ci95": 0.0827
      },
      {
       "threshold": 0.03,
-      "bets": 666,
-      "roi": -0.1084,
-      "roi_ci95": 0.0981
+      "bets": 668,
+      "roi": -0.1086,
+      "roi_ci95": 0.0979
      },
      {
       "threshold": 0.05,
-      "bets": 543,
-      "roi": -0.1381,
-      "roi_ci95": 0.1129
+      "bets": 544,
+      "roi": -0.1396,
+      "roi_ci95": 0.1128
      }
     ]
    }
@@ -348,114 +348,39 @@
   "break_even": 0.5238095238095238
  },
  "live": {
-  "games": 59,
-  "graded": 53,
+  "games": 60,
+  "graded": 58,
   "ats_vs_captured_line": {
-   "wins": 24,
-   "losses": 28,
-   "pushes": 1,
-   "cover_rate": 0.4615,
-   "cover_rate_ci95": 0.1355,
-   "roi_at_minus_110": -0.1166
+   "wins": 26,
+   "losses": 30,
+   "pushes": 2,
+   "cover_rate": 0.4643,
+   "cover_rate_ci95": 0.1306,
+   "roi_at_minus_110": -0.1097
   },
   "ats_vs_closing_line": {
-   "wins": 24,
-   "losses": 29,
-   "pushes": 0,
-   "cover_rate": 0.4528,
-   "cover_rate_ci95": 0.134,
-   "roi_at_minus_110": -0.1355
+   "wins": 25,
+   "losses": 32,
+   "pushes": 1,
+   "cover_rate": 0.4386,
+   "cover_rate_ci95": 0.1288,
+   "roi_at_minus_110": -0.1599
   },
-  "winners": 0.6538,
+  "winners": 0.6842,
   "moneyline": {
-   "games": 52,
-   "log_loss": 0.6268,
-   "market_log_loss": 0.6242,
-   "brier": 0.2181,
-   "market_brier": 0.2185
+   "games": 57,
+   "log_loss": 0.6109,
+   "market_log_loss": 0.6108,
+   "brier": 0.2104,
+   "market_brier": 0.2118
   },
   "since": "2026-11-30",
-  "pending": 3,
+  "pending": 2,
   "frozen_this_run": [
-   "2026_16_TEN_LV"
+   "2026_16_SF_KC"
   ]
  },
  "board": [
-  {
-   "season": 2026,
-   "week": 16,
-   "game_id": "2026_16_ARI_NO",
-   "gameday": "2026-12-27",
-   "kickoff_utc": "2026-12-27T18:00:00+00:00",
-   "away_team": "ARI",
-   "home_team": "NO",
-   "away_qb_name": "Carson Beck",
-   "home_qb_name": "Spencer Rattler",
-   "away_qb_source": "sleeper_projection",
-   "home_qb_source": "sleeper_projection",
-   "sleeper": 7.7104,
-   "qb": 2.6735,
-   "blend_margin": 7.5227,
-   "p_home": 0.7291,
-   "line": 7.5,
-   "market_p_home": 0.7554,
-   "home_moneyline": -367.0,
-   "away_moneyline": 293.0,
-   "ats_pick": "NO",
-   "away_score": null,
-   "home_score": null,
-   "ats_result": null
-  },
-  {
-   "season": 2026,
-   "week": 16,
-   "game_id": "2026_16_CAR_PIT",
-   "gameday": "2026-12-27",
-   "kickoff_utc": "2026-12-27T18:00:00+00:00",
-   "away_team": "CAR",
-   "home_team": "PIT",
-   "away_qb_name": "Bryce Young",
-   "home_qb_name": "Will Howard",
-   "away_qb_source": "sleeper_projection",
-   "home_qb_source": "sleeper_projection",
-   "sleeper": -4.7187,
-   "qb": -1.129,
-   "blend_margin": -2.1393,
-   "p_home": 0.4032,
-   "line": -3.0,
-   "market_p_home": 0.3874,
-   "home_moneyline": 148.0,
-   "away_moneyline": -176.0,
-   "ats_pick": "PIT",
-   "away_score": null,
-   "home_score": null,
-   "ats_result": null
-  },
-  {
-   "season": 2026,
-   "week": 16,
-   "game_id": "2026_16_CLE_BAL",
-   "gameday": "2026-12-27",
-   "kickoff_utc": "2026-12-27T18:00:00+00:00",
-   "away_team": "CLE",
-   "home_team": "BAL",
-   "away_qb_name": "Shedeur Sanders",
-   "home_qb_name": "Jacoby Brissett",
-   "away_qb_source": "sleeper_projection",
-   "home_qb_source": "sleeper_projection",
-   "sleeper": 3.9332,
-   "qb": 1.1421,
-   "blend_margin": 4.3633,
-   "p_home": 0.6313,
-   "line": 3.0,
-   "market_p_home": 0.579,
-   "home_moneyline": -152.0,
-   "away_moneyline": 128.0,
-   "ats_pick": "BAL",
-   "away_score": null,
-   "home_score": null,
-   "ats_result": null
-  },
   {
    "season": 2026,
    "week": 16,
@@ -473,35 +398,10 @@
    "blend_margin": -4.6703,
    "p_home": 0.3199,
    "line": -3.0,
-   "market_p_home": 0.3903,
+   "market_p_home": 0.3908,
    "home_moneyline": 146.0,
-   "away_moneyline": -174.0,
+   "away_moneyline": -173.0,
    "ats_pick": "JAX",
-   "away_score": null,
-   "home_score": null,
-   "ats_result": null
-  },
-  {
-   "season": 2026,
-   "week": 16,
-   "game_id": "2026_16_LAC_MIA",
-   "gameday": "2026-12-27",
-   "kickoff_utc": "2026-12-27T18:00:00+00:00",
-   "away_team": "LAC",
-   "home_team": "MIA",
-   "away_qb_name": "Justin Herbert",
-   "home_qb_name": "Malik Willis",
-   "away_qb_source": "sleeper_projection",
-   "home_qb_source": "sleeper_projection",
-   "sleeper": -4.7686,
-   "qb": -2.9793,
-   "blend_margin": -3.2674,
-   "p_home": 0.365,
-   "line": -4.5,
-   "market_p_home": 0.3348,
-   "home_moneyline": 187.0,
-   "away_moneyline": -225.0,
-   "ats_pick": "MIA",
    "away_score": null,
    "home_score": null,
    "ats_result": null
@@ -543,40 +443,15 @@
    "home_qb_name": "Patrick Mahomes",
    "away_qb_source": "sleeper_projection",
    "home_qb_source": "sleeper_projection",
-   "sleeper": -0.9625,
+   "sleeper": -0.7655,
    "qb": -2.8472,
-   "blend_margin": -0.9216,
-   "p_home": 0.4457,
+   "blend_margin": -0.8042,
+   "p_home": 0.4499,
    "line": -1.5,
-   "market_p_home": 0.4622,
-   "home_moneyline": 108.0,
-   "away_moneyline": -127.0,
+   "market_p_home": 0.4705,
+   "home_moneyline": 104.0,
+   "away_moneyline": -123.0,
    "ats_pick": "KC",
-   "away_score": null,
-   "home_score": null,
-   "ats_result": null
-  },
-  {
-   "season": 2026,
-   "week": 16,
-   "game_id": "2026_16_TB_ATL",
-   "gameday": "2026-12-27",
-   "kickoff_utc": "2026-12-27T18:00:00+00:00",
-   "away_team": "TB",
-   "home_team": "ATL",
-   "away_qb_name": "Baker Mayfield",
-   "home_qb_name": "Daniel Jones",
-   "away_qb_source": "sleeper_projection",
-   "home_qb_source": "sleeper_projection",
-   "sleeper": -4.9545,
-   "qb": -1.636,
-   "blend_margin": -2.5808,
-   "p_home": 0.3881,
-   "line": -3.0,
-   "market_p_home": 0.3874,
-   "home_moneyline": 148.0,
-   "away_moneyline": -176.0,
-   "ats_pick": "ATL",
    "away_score": null,
    "home_score": null,
    "ats_result": null
