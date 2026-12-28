@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_utc": "2026-12-27T23:14:11+00:00",
+ "built_utc": "2026-12-28T03:28:16+00:00",
  "season": 2026,
  "week": 16,
  "disclaimer": "Experimental model research. No demonstrated edge: against the closing line the blend covers about 50.6% (2023-2026), below the 52.4% needed to break even, and its win probabilities were worse than the market's in 2024 and 2025. Not betting advice.",
@@ -33,13 +33,13 @@
   ],
   "training_games": 1311,
   "margin": {
-   "const": 1.342088337303176,
-   "sleeper": 0.5957489714921712,
-   "qb": 0.5936460383896158
+   "const": 1.342088337303185,
+   "sleeper": 0.595748971492157,
+   "qb": 0.5936460383896249
   },
   "calibration": {
-   "a": -0.08620999409311095,
-   "b_per_10_points": 1.4304979207042654
+   "a": -0.0862099940931111,
+   "b_per_10_points": 1.4304979207042665
   }
  },
  "backtest": {
@@ -245,45 +245,45 @@
     }
    },
    "2026": {
-    "games": 236,
+    "games": 238,
     "ats_raw": {
-     "wins": 111,
-     "losses": 117,
+     "wins": 112,
+     "losses": 118,
      "pushes": 8,
-     "cover_rate": 0.4868,
-     "cover_rate_ci95": 0.0649,
-     "roi_at_minus_110": -0.0682
+     "cover_rate": 0.487,
+     "cover_rate_ci95": 0.0646,
+     "roi_at_minus_110": -0.068
     },
     "ats_mapped": {
-     "wins": 119,
-     "losses": 109,
+     "wins": 120,
+     "losses": 110,
      "pushes": 8,
-     "cover_rate": 0.5219,
-     "cover_rate_ci95": 0.0648,
-     "roi_at_minus_110": -0.0035
+     "cover_rate": 0.5217,
+     "cover_rate_ci95": 0.0646,
+     "roi_at_minus_110": -0.0038
     },
-    "winners": 0.6795,
-    "spread_winners": 0.6838,
-    "margin_mae": 9.535,
-    "spread_mae": 9.307,
+    "winners": 0.678,
+    "spread_winners": 0.6822,
+    "margin_mae": 9.524,
+    "spread_mae": 9.296,
     "moneyline": {
-     "games": 234,
-     "log_loss": 0.6013,
-     "market_log_loss": 0.6079,
-     "brier": 0.2074,
-     "market_brier": 0.2099,
+     "games": 236,
+     "log_loss": 0.6023,
+     "market_log_loss": 0.6083,
+     "brier": 0.2079,
+     "market_brier": 0.2101,
      "value_bets": [
       {
        "threshold": 0.0,
-       "bets": 167,
-       "roi": 0.0092,
-       "roi_ci95": 0.1261
+       "bets": 168,
+       "roi": 0.0032,
+       "roi_ci95": 0.1259
       },
       {
        "threshold": 0.03,
-       "bets": 118,
-       "roi": 0.1053,
-       "roi_ci95": 0.158
+       "bets": 119,
+       "roi": 0.096,
+       "roi_ci95": 0.1578
       },
       {
        "threshold": 0.05,
@@ -296,45 +296,45 @@
    }
   },
   "all": {
-   "games": 1115,
+   "games": 1117,
    "ats_raw": {
-    "wins": 545,
-    "losses": 540,
+    "wins": 546,
+    "losses": 541,
     "pushes": 30,
     "cover_rate": 0.5023,
-    "cover_rate_ci95": 0.0298,
+    "cover_rate_ci95": 0.0297,
     "roi_at_minus_110": -0.04
    },
    "ats_mapped": {
-    "wins": 546,
-    "losses": 539,
+    "wins": 547,
+    "losses": 540,
     "pushes": 30,
     "cover_rate": 0.5032,
-    "cover_rate_ci95": 0.0298,
-    "roi_at_minus_110": -0.0382
+    "cover_rate_ci95": 0.0297,
+    "roi_at_minus_110": -0.0383
    },
-   "winners": 0.6637,
-   "spread_winners": 0.6844,
-   "margin_mae": 9.88,
-   "spread_mae": 9.6,
+   "winners": 0.6634,
+   "spread_winners": 0.684,
+   "margin_mae": 9.877,
+   "spread_mae": 9.597,
    "moneyline": {
-    "games": 1112,
-    "log_loss": 0.618,
-    "market_log_loss": 0.6039,
-    "brier": 0.2145,
-    "market_brier": 0.2084,
+    "games": 1114,
+    "log_loss": 0.6182,
+    "market_log_loss": 0.604,
+    "brier": 0.2146,
+    "market_brier": 0.2085,
     "value_bets": [
      {
       "threshold": 0.0,
-      "bets": 837,
-      "roi": -0.124,
+      "bets": 838,
+      "roi": -0.125,
       "roi_ci95": 0.0827
      },
      {
       "threshold": 0.03,
-      "bets": 668,
-      "roi": -0.1086,
-      "roi_ci95": 0.0979
+      "bets": 669,
+      "roi": -0.1099,
+      "roi_ci95": 0.0978
      },
      {
       "threshold": 0.05,
@@ -348,36 +348,36 @@
   "break_even": 0.5238095238095238
  },
  "live": {
-  "games": 60,
-  "graded": 58,
+  "games": 61,
+  "graded": 60,
   "ats_vs_captured_line": {
-   "wins": 26,
-   "losses": 30,
+   "wins": 27,
+   "losses": 31,
    "pushes": 2,
-   "cover_rate": 0.4643,
-   "cover_rate_ci95": 0.1306,
-   "roi_at_minus_110": -0.1097
+   "cover_rate": 0.4655,
+   "cover_rate_ci95": 0.1284,
+   "roi_at_minus_110": -0.1076
   },
   "ats_vs_closing_line": {
-   "wins": 25,
-   "losses": 32,
+   "wins": 26,
+   "losses": 33,
    "pushes": 1,
-   "cover_rate": 0.4386,
-   "cover_rate_ci95": 0.1288,
-   "roi_at_minus_110": -0.1599
+   "cover_rate": 0.4407,
+   "cover_rate_ci95": 0.1267,
+   "roi_at_minus_110": -0.1561
   },
-  "winners": 0.6842,
+  "winners": 0.678,
   "moneyline": {
-   "games": 57,
-   "log_loss": 0.6109,
-   "market_log_loss": 0.6108,
-   "brier": 0.2104,
-   "market_brier": 0.2118
+   "games": 59,
+   "log_loss": 0.6146,
+   "market_log_loss": 0.6121,
+   "brier": 0.2122,
+   "market_brier": 0.2124
   },
   "since": "2026-11-30",
-  "pending": 2,
+  "pending": 1,
   "frozen_this_run": [
-   "2026_16_SF_KC"
+   "2026_16_JAX_DAL"
   ]
  },
  "board": [
@@ -393,14 +393,14 @@
    "home_qb_name": "Dak Prescott",
    "away_qb_source": "sleeper_projection",
    "home_qb_source": "sleeper_projection",
-   "sleeper": -4.3237,
+   "sleeper": -4.3554,
    "qb": -5.7888,
-   "blend_margin": -4.6703,
-   "p_home": 0.3199,
+   "blend_margin": -4.6891,
+   "p_home": 0.3193,
    "line": -3.0,
-   "market_p_home": 0.3908,
-   "home_moneyline": 146.0,
-   "away_moneyline": -173.0,
+   "market_p_home": 0.404,
+   "home_moneyline": 138.0,
+   "away_moneyline": -163.0,
    "ats_pick": "JAX",
    "away_score": null,
    "home_score": null,
@@ -418,65 +418,15 @@
    "home_qb_name": "Jared Goff",
    "away_qb_source": "sleeper_projection",
    "home_qb_source": "sleeper_projection",
-   "sleeper": 9.1681,
+   "sleeper": 9.3635,
    "qb": 6.1387,
-   "blend_margin": 10.4482,
-   "p_home": 0.8035,
-   "line": 6.0,
-   "market_p_home": 0.714,
-   "home_moneyline": -289.0,
-   "away_moneyline": 236.0,
+   "blend_margin": 10.5646,
+   "p_home": 0.8061,
+   "line": 6.5,
+   "market_p_home": 0.7331,
+   "home_moneyline": -322.0,
+   "away_moneyline": 260.0,
    "ats_pick": "DET",
-   "away_score": null,
-   "home_score": null,
-   "ats_result": null
-  },
-  {
-   "season": 2026,
-   "week": 16,
-   "game_id": "2026_16_SF_KC",
-   "gameday": "2026-12-27",
-   "kickoff_utc": "2026-12-27T21:25:00+00:00",
-   "away_team": "SF",
-   "home_team": "KC",
-   "away_qb_name": "Brock Purdy",
-   "home_qb_name": "Patrick Mahomes",
-   "away_qb_source": "sleeper_projection",
-   "home_qb_source": "sleeper_projection",
-   "sleeper": -0.7655,
-   "qb": -2.8472,
-   "blend_margin": -0.8042,
-   "p_home": 0.4499,
-   "line": -1.5,
-   "market_p_home": 0.4705,
-   "home_moneyline": 104.0,
-   "away_moneyline": -123.0,
-   "ats_pick": "KC",
-   "away_score": null,
-   "home_score": null,
-   "ats_result": null
-  },
-  {
-   "season": 2026,
-   "week": 16,
-   "game_id": "2026_16_TEN_LV",
-   "gameday": "2026-12-27",
-   "kickoff_utc": "2026-12-27T21:05:00+00:00",
-   "away_team": "TEN",
-   "home_team": "LV",
-   "away_qb_name": "Cam Ward",
-   "home_qb_name": "Fernando Mendoza",
-   "away_qb_source": "sleeper_projection",
-   "home_qb_source": "sleeper_projection",
-   "sleeper": 1.0368,
-   "qb": -1.0583,
-   "blend_margin": 1.3315,
-   "p_home": 0.526,
-   "line": 2.5,
-   "market_p_home": 0.5628,
-   "home_moneyline": -141.0,
-   "away_moneyline": 120.0,
-   "ats_pick": "TEN",
    "away_score": null,
    "home_score": null,
    "ats_result": null
