@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "snapshot_id": "2026-12-28T23:51:23Z",
-  "generated_utc": "2026-12-28T23:51:23.492740+00:00",
+  "snapshot_id": "2026-12-29T03:57:55Z",
+  "generated_utc": "2026-12-29T03:57:55.170005+00:00",
   "season": 2026,
   "week": 16,
   "disclaimer": "Experimental model research. No demonstrated edge: the box-score composite predicts winners less accurately than the point spread, and its record against the spread is within coin-flip noise of the 52.4% needed to break even. Not betting advice.",
@@ -852,8 +852,10 @@
       "edge": 0.0,
       "composite_generated_utc": "2026-12-28T22:58:20.057764+00:00",
       "snapshot_id": "2026-12-28T23:51:23Z",
-      "locked": false,
-      "model_side_sign": 1
+      "locked": true,
+      "model_side_sign": 1,
+      "result": null,
+      "home_margin": null
     }
   ],
   "forward_record": {
@@ -1052,6 +1054,21 @@
           "result": "W",
           "model_wp": 0.561,
           "model_wp_no_home": 0.5232,
+          "source": "forward"
+        },
+        {
+          "week": 16,
+          "home": "DET",
+          "away": "NYG",
+          "raw_margin": 8.62,
+          "line": 7.0,
+          "mapped_margin": 7.0,
+          "model_side": "DET",
+          "home_score": null,
+          "away_score": null,
+          "result": null,
+          "model_wp": 0.784,
+          "model_wp_no_home": 0.7571,
           "source": "forward"
         },
         {
