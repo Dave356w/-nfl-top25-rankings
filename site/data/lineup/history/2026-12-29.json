@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "status": "ok",
-  "generated_utc": "2026-12-29T03:57:55Z",
-  "snapshot_id": "2026-12-29T03:57:55Z",
+  "generated_utc": "2026-12-29T04:58:10Z",
+  "snapshot_id": "2026-12-29T04:58:10Z",
   "run_date": "2026-12-29",
   "season": 2026,
   "week": 16,
@@ -29,7 +29,7 @@
     "  Brevyn Spann-Ford (DAL TE): S=5.23 E=2.89 C=3.09 -> 3.74 [CBS sides with ESPN]",
     "  TreVeyon Henderson (NE RB): S=2.99 E=0.0 C=None -> 0.0 [not on CBS -- unconfirmed]",
     "  Malik Willis (MIA QB): S=17.3 E=15.2 C=15.87 -> 0.0 [CBS still projects him -- review]",
-    "Market (display only): 276 player(s) priced; bovada: 127 player-market records; underdog: 302 player-market records"
+    "Market (display only): 276 player(s) priced; bovada: 152 player-market records; underdog: 280 player-market records"
   ],
   "objective": "FP",
   "auto_exclude_out": true,
@@ -682,7 +682,7 @@
   },
   "log": [
     "Yahoo feed spans 2 NFL week blocks; selected 16 game(s), 2026-12-24 through 2026-12-28.",
-    "Yahoo slate: 16 game(s), 661 priced player(s); publishing rankings, lineup and Showdown (snapshot 2026-12-29T03:57:55Z)",
+    "Yahoo slate: 16 game(s), 661 priced player(s); publishing rankings, lineup and Showdown (snapshot 2026-12-29T04:58:10Z)",
     "  Sleeper: 2026 regular week 16 projections; player dump fetched 2026-12-29T03:57:55.954911+00:00.",
     "  ESPN: matched 460 of 466 projected players; blend weight 0.50.",
     "    ESPN only (starter out): 1 -- Brian Thomas Jr. (JAX) S=3.43 E=4.45",
@@ -939,7 +939,7 @@
     "Ranking run time: 0.0s",
     "Market (display only): 0 ranked player(s) priced by Bovada/Underdog props.",
     "Roster: 16 player(s) from /home/runner/work/-nfl-top25-rankings/-nfl-top25-rankings/lineup_roster.json.",
-    "Projection snapshot: 2026-12-29T03:57:55Z (shared with position rankings).",
+    "Projection snapshot: 2026-12-29T04:58:10Z (shared with position rankings).",
     "Season 2026 week 16; Sleeper players fetched 2026-12-29T03:57:55.954911+00:00.",
     "ESPN: matched 460 of 466 projected players; blend weight 0.50.",
     "  ESPN only (starter out): 1 -- Brian Thomas Jr. (JAX) S=3.43 E=4.45",
@@ -965,6 +965,6 @@
     "Benched before optimizing: Bijan Robinson.",
     "Locked after kickoff: aj barner, bijan robinson, brandon aubrey, cairo santos, cj stroud, dak prescott, denver broncos, emmett johnson, james cook, jameson williams, jaylen waddle, jaylen warren, keenan allen, malachi fields, mike gesicki, tee higgins.",
     "Add pool: 419 player(s) resolved for the page's roster editor.",
-    "Market (display only): 276 player(s) priced; bovada: 127 player-market records; underdog: 302 player-market records"
+    "Market (display only): 276 player(s) priced; bovada: 152 player-market records; underdog: 280 player-market records"
   ]
 }

@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "status": "ok",
-  "generated_utc": "2026-12-29T03:57:55Z",
-  "snapshot_id": "2026-12-29T03:57:55Z",
+  "generated_utc": "2026-12-29T04:58:10Z",
+  "snapshot_id": "2026-12-29T04:58:10Z",
   "run_date": "2026-12-29",
   "top_n": 50,
   "positions": [
@@ -3778,7 +3778,7 @@
   },
   "log": [
     "Yahoo feed spans 2 NFL week blocks; selected 16 game(s), 2026-12-24 through 2026-12-28.",
-    "Yahoo slate: 16 game(s), 661 priced player(s); publishing rankings, lineup and Showdown (snapshot 2026-12-29T03:57:55Z)",
+    "Yahoo slate: 16 game(s), 661 priced player(s); publishing rankings, lineup and Showdown (snapshot 2026-12-29T04:58:10Z)",
     "  Sleeper: 2026 regular week 16 projections; player dump fetched 2026-12-29T03:57:55.954911+00:00.",
     "  ESPN: matched 460 of 466 projected players; blend weight 0.50.",
     "    ESPN only (starter out): 1 -- Brian Thomas Jr. (JAX) S=3.43 E=4.45",
