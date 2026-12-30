@@ -16,11 +16,13 @@ import traceback
 from datetime import datetime, timezone
 from pathlib import Path
 
+import pandas as pd
+
 import lineup_optimizer as lo
 from pipeline import notebook as nb
 from pipeline import showdown
 from pipeline import projection_archive
-from pipeline import ats_research
+from pipeline import ats_research, spread_pricing
 import run_daily
 import run_lineup
 import run_showdown
@@ -331,33 +333,32 @@ def main(argv=None):
         f"{len(ranking_entries)} ranking and {len(lineup_entries)} lineup run(s) archived."
     )
     write_league(built.get("league"), site / "data" / "league")
-    _publish_ats_research(built, site / "data" / "ats")
+    _publish_spread_pricing(built, site / "data" / "ats")
     _write_conflict_summary(built["lineup"])
     return 0
 
 
-def _publish_ats_research(built: dict, directory: Path) -> None:
+def _publish_spread_pricing(built: dict, directory: Path) -> None:
     """Optional research page. A failure here leaves only that page stale."""
     try:
-        previous_path = directory / "latest.json"
-        previous = json.loads(previous_path.read_text()) if previous_path.exists() else None
-        ledger = ats_research.read_ledger(directory / "ledger.jsonl")
-        composite = ats_research.load_composite()
-        seasons = {int(composite["season"])} | {int(row["season"]) for row in ledger}
-        payload, new_rows = ats_research.build_payload(
+        today = pd.Timestamp(built["generated_at"])
+        last = today.year if today.month >= 3 else today.year - 1
+        try:
+            composite = ats_research.load_composite()
+        except (OSError, ValueError):  # only the model weight needs it
+            composite = None
+        payload, logged = spread_pricing.publish(
+            directory,
+            ats_research.load_schedule(range(spread_pricing.FIRST_SEASON, last + 1)),
             composite,
-            ats_research.load_schedule(seasons),
-            previous=previous,
-            ledger=ledger,
             now=built["generated_at"],
             snapshot_id=built["snapshot_id"],
         )
-        ats_research.write_outputs(payload, new_rows, directory)
-        print(f"ATS research page: {len(payload['games'])} game(s), "
-              f"{len(new_rows)} newly locked row(s) logged.")
+        print(f"Spread pricing page: {len(payload['games'])} game(s), "
+              f"{logged} newly locked row(s) logged.")
     except Exception:  # never blocks the rankings, lineup or Showdown pages
         traceback.print_exc()
-        print("ATS research page skipped; its previous files stay live.", file=sys.stderr)
+        print("Spread pricing page skipped; its previous files stay live.", file=sys.stderr)
 
 
 def _write_conflict_summary(lineup_payload: dict) -> None:

@@ -176,65 +176,48 @@ browser, are tied to one published snapshot, and never change what the workflow
 publishes. Manual overrides and players the run already removed (Out, injured
 reserve, unconfirmed backup QBs) cannot be changed or brought back there.
 
-### Model margin research page (`ats.html`)
+### Spread pricing page (`ats.html`)
 
-An experimental page compares the game margin the **NFL box-score composite**
-implies with the nflverse market line. **It has no demonstrated edge and is not
-betting advice**; the page leads with that and with its record.
+Prices each game's point spread at any number and price. **Research, not
+betting advice**; it does not claim to beat the market. Code:
+`pipeline/spread_pricing.py`.
 
-- Model: the box-score composite v1.7 (`pipeline/boxscore_composite.py`),
-  ported from the `NFL_C_B_MODEL.ipynb` Colab notebook on 2026-11-28 after the
-  NFL-MODEL repository was disabled; the model code is unchanged. It is a
-  weekly-refit ridge logistic regression of home W/L on home-minus-away team
-  profiles from earlier games only: eight decayed box-score rates rebuilt from
-  nflverse play-by-play, for each offense and as allowed by each defense, plus
-  player availability (projected QB vs the recent QB mix; each unit's snaps
-  lost to final injury reports or roster moves). The 2026 recipe
-  (`rates_core_avail_cs`, half-life 8 games, ridge 0.1) was frozen from
-  2021-2025 walk-forward results and is committed in
-  `site/data/boxscore/frozen_recipe_2026.json`.
-- Home field removed from the margin (2026-11-28): each game's log-odds drops
-  the composite's home-field (`site`) term, using the coefficient of the fit
-  that produced it. The composite, its frozen recipe and its own ledger are
-  unchanged, and the export checks that adding the term back reproduces the
-  composite's probability. On 2023-2026 through the map this covered 53.4%
-  against 52.7% with home field, a gain that came mostly from 2026, at the
-  cost of slightly worse log loss.
-- Margin: the probability without home field, p, becomes `12.37 * probit(p)`,
-  the inverse of the market conversion `P(home) = Phi(spread_line / 12.37)`
-  the composite is benchmarked against.
-- Fixed map: margins under 3, 3-7, 7-10 and 10+ map to 3, 5, 7 and 13
-  (keeping the favourite), then the mapped margin is compared with nflverse's
-  `spread_line`; a tie goes to the favourite. These values were chosen on
-  replays of the Sleeper projection model the page used before, not this one.
-- `tools/build_boxscore_composite.py` runs the composite and exports
-  `site/data/boxscore/latest.json` (this week's board, this season's
-  walk-forward predictions, held-out 2023+ predictions, scorecards and the
-  spread-through-map control since 2001). The composite's frozen recipe and
-  its own first-pregame ledger (`forward_predictions.jsonl`) live beside it;
-  caches and full run folders stay in `boxscore_cache/` (git-ignored).
-- The **Box-score composite** workflow (`boxscore_composite.yml`) runs it every
-  morning, after Friday's final injury reports, and before the Thursday and
-  Sunday games, and commits `site/data/boxscore/`. Every daily publish then
-  rebuilds the page from the latest export; a failed composite run leaves the
-  previous export in place.
-- Each game's row freezes at the last publish before kickoff and is appended
-  once to `site/data/ats/ledger.jsonl` and graded from nflverse final scores.
-  The rows the retired Sleeper points model published (week 12 of 2026) are
-  kept in `site/data/ats/ledger_sleeper_points_2026.jsonl`.
-- Headline: one record pooling every graded game with a pick, held-out
-  seasons, this season's replay and live rows, each game once (a live row
-  replaces its replay). The live-only record is shown beside it.
-- The backtest covers the composite's held-out seasons (2023-2025, recipe
-  chosen on earlier seasons) and this season's earlier weeks: the composite
-  through the map, the composite against the line with no map, and the spread
-  through the map as a control, plus the control's 2001+ record. Break-even at
-  -110 is 52.4%.
-- Below it the season is listed week by week, every final game with the
-  model's margin, line, side, score and result. Games the page published live
-  use their frozen rows; the rest use the composite's walk-forward predictions
-  and are tagged replay.
-- A failure in this step leaves only this page stale.
+1. **Margin.** The margin at which nflverse's `spread_line` is fair at its own
+   two prices with the bookmaker's cut removed (-110 both ways if unlisted). A
+   model may move it by `w * (model - margin)`. `w` is the slope of
+   (result - line) on (model - line) over finished games, and stays 0 until its
+   whole 99% interval is above zero. The box-score composite's estimate is
+   -0.16 (-0.43 to 0.12, 1,055 games, 2023 to 2026 week 16), so its weight is 0.
+2. **Key numbers.** A normal curve around that margin is reweighted by how often
+   each absolute margin occurred in finished games since 2001. Priced from
+   earlier seasons only (2006-2026, 5,439 games), this beat the plain normal
+   curve on log loss at the closing line and at every tested line up to 3 points
+   either side. Predicted cover rates were within 2 points of actual ones; the
+   page prints that table on every build.
+3. **Price.** A side is a pick only if its expected value at the offered price
+   is above zero. At the market's own line and price that cannot happen while
+   `w` is 0, so "no pick" is normal. **Check a line** prices another book's
+   number, and "Pick at -110 from" gives the worst spread that would qualify.
+   nflverse does not say when a line was set, so a stale line can look like value.
+
+Each game freezes at the last publish before kickoff and is appended once to
+`site/data/ats/pricing_ledger.jsonl`, even if the page has moved to the next
+week. A failure in this step leaves only this page stale.
+
+**Retired.** Until this version the page compared the box-score composite's
+margin, through a fixed 3/5/7/13 map, with the line. The map was dropped because
+its gain came from 2023-2026 only: the same map on the spread alone covered
+49.8% in 2001-2022. Its live picks stay in `ledger.jsonl`;
+`ledger_recovered.jsonl` holds PIT @ JAX (2026 week 14), a loss published before
+kickoff that the old code dropped when the week rolled over before the next
+publish. The Sleeper points model's rows are in `ledger_sleeper_points_2026.jsonl`.
+
+The composite (`pipeline/boxscore_composite.py`, ported from
+`NFL_C_B_MODEL.ipynb`) still runs through `boxscore_composite.yml` and exports
+`site/data/boxscore/latest.json`, which now only supplies the model weight.
+Its recipe is frozen in `site/data/boxscore/frozen_recipe_2026.json`.
+`pipeline/ats_research.py` keeps the retired page's code: the Sleeper + QB blend
+and the source evaluation use its helpers.
 
 ### Sleeper + QB blend (research tool, not on the site)
 
@@ -266,7 +249,7 @@ before that game's week.
    every week on earlier games (latest a = -0.08, b = 1.42).
 
 Picks: home when the margin beats `spread_line`, a tie to the favourite (the
-ATS page's rule); the fixed 3/5/7/13 map is scored as well. The moneyline
+retired ATS page's rule); the fixed 3/5/7/13 map is scored as well. The moneyline
 checks remove the vig from closing moneylines and report log loss, Brier
 score and value-bet ROI at EV thresholds of 0, 3% and 5%.
 
