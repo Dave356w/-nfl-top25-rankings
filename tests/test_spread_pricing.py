@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from pipeline import spread_pricing as sp  # noqa: E402
+from pipeline import kalshi, spread_pricing as sp  # noqa: E402
 
 
 def history(n=3000):
@@ -85,6 +85,33 @@ class WeightTests(unittest.TestCase):
         self.assertEqual(sp.earned_weight(self.composite(0.0))["used"], 0.0)
         self.assertGreater(sp.earned_weight(self.composite(0.8))["used"], 0.4)
         self.assertEqual(sp.earned_weight(None)["used"], 0.0)
+
+
+def market(event, team, strike, yes, no):
+    return dict(event_ticker=f"KXNFLSPREAD-{event}", ticker=f"KXNFLSPREAD-{event}-{team}{int(strike + .5)}",
+                strike_type="greater", floor_strike=strike, yes_ask_dollars=yes, no_ask_dollars=no)
+
+
+class KalshiTests(unittest.TestCase):
+    KICKOFF = pd.Timestamp(MONDAY).to_pydatetime()
+    MARKETS = [market("26DEC14PITJAC", "JAC", 3.5, "0.4500", "0.5700"),
+               market("26DEC14PITJAC", "PIT", 2.5, "0.3000", "0.0000"),
+               market("26OCT04PITJAC", "JAC", 6.5, "0.5000", "0.5200"),
+               market("26DEC14KCBUF", "BUF", 3.5, "0.5000", "0.5200")]
+
+    def test_yes_and_no_price_both_sides_from_the_home_line(self):
+        rows = kalshi.spreads(self.MARKETS, "JAX", "PIT", self.KICKOFF)
+        # JAX -3.5 costs 45c and PIT +3.5 57c; PIT -2.5 costs 30c and nobody offers JAX +2.5.
+        self.assertEqual(rows, [[-2.5, None, 0.30], [3.5, 0.45, 0.57]])
+
+    def test_prices_reach_the_page_but_not_the_ledger(self):
+        first, _ = sp.build_payload(schedule(), now="2026-12-14T11:00:00Z", kalshi_markets=self.MARKETS)
+        self.assertEqual(len(first["games"][0]["kalshi"]), 2)
+        self.assertIsNotNone(first["kalshi_captured_utc"])
+        _, new = sp.build_payload(schedule(monday_final=True), previous=first, now="2026-12-15T11:32:00Z")
+        self.assertNotIn("kalshi", new[0])
+        without, _ = sp.build_payload(schedule(), now="2026-12-14T11:00:00Z")
+        self.assertIsNone(without["kalshi_captured_utc"])
 
 
 class PayloadTests(unittest.TestCase):

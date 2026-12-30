@@ -201,7 +201,10 @@ betting advice**; it does not claim to beat the market. Code:
    break-even is its price plus the standard taker fee, `0.07 * p * (1 - p)`
    (before Kalshi rounds an order's fee up). A price more than 8 points of win
    chance from fair gets "Check the price", not a pick: it is usually the price of
-   winning the game. "Pick at -110 from" gives the worst spread that would qualify.
+   winning the game. `pipeline/kalshi.py` saves Kalshi's open
+   spread prices at each build (its API refuses requests from other sites' pages,
+   so the browser cannot load them live); the checker fills them in and "Best on
+   Kalshi" shows the best edge within 3 points of the line. "Pick at -110 from" gives the worst spread that would qualify.
    nflverse does not say when a line was set, so a stale line can look like value.
 
 Each game freezes at the last publish before kickoff and is appended once to
