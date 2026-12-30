@@ -1,0 +1,132 @@
+from pathlib import Path
+import json
+import sys
+import tempfile
+import unittest
+
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from pipeline import spread_pricing as sp  # noqa: E402
+
+
+def history(n=3000):
+    """Finished games whose margins favour 3 and 7."""
+    rng = np.random.default_rng(1)
+    lines = rng.choice([-7.0, -3.0, -2.5, 2.5, 3.0, 6.5, 7.0], n)
+    margins = np.round(lines + rng.normal(0, 13, n))
+    margins[::8], margins[1::16] = 3 * np.sign(lines[::8]), 7 * np.sign(lines[1::16])
+    return [dict(game_id=f"h{i}", season=2005 + i % 3, week=1, home_team="AAA", away_team="BBB",
+                 gameday="2005-09-11", gametime="13:00", spread_line=l, home_score=40 + m, away_score=40.0,
+                 home_spread_odds=-110.0, away_spread_odds=-110.0) for i, (l, m) in enumerate(zip(lines, margins))]
+
+
+HISTORY = history()
+MONDAY = "2026-12-15T01:15:00+00:00"
+
+
+def schedule(monday_final=False):
+    def row(gid, week, home, away, day, time, line, score=(None, None), odds=(-110.0, -110.0)):
+        return dict(game_id=gid, season=2026, week=week, home_team=home, away_team=away, gameday=day,
+                    gametime=time, spread_line=line, home_score=score[0], away_score=score[1],
+                    home_spread_odds=odds[0], away_spread_odds=odds[1])
+    return pd.DataFrame(HISTORY + [
+        row("mon", 14, "JAX", "PIT", "2026-12-14", "20:15", 3.0, (27.0, 9.0) if monday_final else (None, None)),
+        row("next", 15, "BUF", "KC", "2026-12-20", "13:00", -2.5, odds=(None, None)),
+    ])
+
+
+FIT = sp.fit_key_numbers([g["spread_line"] for g in HISTORY], [g["home_score"] - g["away_score"] for g in HISTORY])
+
+
+class PricingTests(unittest.TestCase):
+    def test_market_line_is_fair_at_its_own_prices(self):
+        for line, home, away in ((3.0, -110, -110), (-7.5, -120, 100), (0.0, -105, -115)):
+            g = sp.price_game(line, home, away, FIT)
+            self.assertAlmostEqual(g["home_cover"] / (g["home_cover"] + g["away_cover"]),
+                                   sp.fair_share(home, away), places=3)
+            self.assertAlmostEqual(g["home_cover"] + g["push"] + g["away_cover"], 1, places=3)
+            self.assertIsNone(g["pick"])
+            self.assertLess(max(g["home_ev"], g["away_ev"]), 0)
+
+    def test_half_points_across_three_are_worth_the_most(self):
+        cover = {row[0]: row[1] for row in sp.price_game(3.0, -110, -110, FIT)["ladder"]}
+        self.assertGreater(cover[2.5] - cover[3.5], 2 * (cover[4.5] - cover[5.5]))
+
+    def test_push_only_on_whole_numbers(self):
+        for line, _, push, _ in sp.price_game(3.0, -110, -110, FIT)["ladder"]:
+            self.assertEqual(push > 0, float(line).is_integer())
+
+    def test_an_earned_weight_moves_the_margin_and_can_make_a_pick(self):
+        still = sp.price_game(3.0, -110, -110, FIT, 0.0, 14.0)
+        moved = sp.price_game(3.0, -110, -110, FIT, 0.5, 14.0)
+        self.assertEqual(still["margin"], still["market_margin"])
+        self.assertGreater(moved["margin"], still["margin"])
+        self.assertEqual((still["pick"], moved["pick"]), (None, "home"))
+
+    def test_expected_value_refunds_pushes(self):
+        self.assertAlmostEqual(sp.expected_value(0.5, 0.4, 100), 0.1)
+        self.assertAlmostEqual(sp.break_even(-110), 110 / 210)
+        self.assertIsNone(sp.decimal_odds(float("nan")))
+
+
+class WeightTests(unittest.TestCase):
+    def composite(self, slope):
+        rng = np.random.default_rng(3)
+        rows = []
+        for _ in range(600):
+            wp, line = float(rng.uniform(.2, .8)), float(rng.normal(0, 5))
+            result = line + slope * (sp.implied_margin(wp) - line) + float(rng.normal(0, 10))
+            rows.append(dict(spread_line=line, result=result, model_wp_no_home=wp, ready=True))
+        return {"outer_predictions": rows}
+
+    def test_weight_counts_only_when_its_interval_clears_zero(self):
+        self.assertEqual(sp.earned_weight(self.composite(0.0))["used"], 0.0)
+        self.assertGreater(sp.earned_weight(self.composite(0.8))["used"], 0.4)
+        self.assertEqual(sp.earned_weight(None)["used"], 0.0)
+
+
+class PayloadTests(unittest.TestCase):
+    def test_a_monday_game_is_logged_after_the_week_rolls_over(self):
+        first, new = sp.build_payload(schedule(), now="2026-12-14T11:00:00Z")
+        self.assertEqual((first["week"], [g["game_id"] for g in first["games"]], new), (14, ["mon"], []))
+        second, new = sp.build_payload(schedule(monday_final=True), previous=first, now="2026-12-15T11:32:00Z")
+        self.assertEqual((second["week"], [g["game_id"] for g in second["games"]]), (15, ["next"]))
+        self.assertEqual([r["game_id"] for r in new], ["mon"])
+        _, again = sp.build_payload(schedule(monday_final=True), previous=second, ledger=new, now="2026-12-16T11:00:00Z")
+        self.assertEqual(again, [])
+
+    def test_frozen_rows_do_not_change_and_late_games_get_none(self):
+        first, _ = sp.build_payload(schedule(), now="2026-12-14T11:00:00Z")
+        moved = schedule()
+        moved.loc[moved["game_id"] == "mon", "spread_line"] = 9.0
+        second, _ = sp.build_payload(moved, previous=first, now="2026-12-15T02:00:00Z")
+        self.assertEqual((second["games"][0]["line"], second["games"][0]["locked"]), (3.0, True))
+        late, _ = sp.build_payload(schedule(), now="2026-12-15T02:00:00Z")
+        self.assertEqual(late["games"], [])
+
+    def test_unlisted_prices_are_flagged(self):
+        payload, _ = sp.build_payload(schedule(monday_final=True), now="2026-12-16T11:00:00Z")
+        self.assertFalse(payload["games"][0]["odds_listed"])
+        self.assertEqual(payload["games"][0]["home_odds"], sp.DEFAULT_ODDS)
+
+    def test_calibration_prices_a_season_from_earlier_ones(self):
+        rows = {r["move"]: r for r in sp.calibration(sp.finished_games(schedule()))["rows"]}
+        self.assertEqual(rows[0.0]["games"], 2000)     # 2006 and 2007; 2005 only trains
+        self.assertGreater(rows[-3.0]["cover_predicted"], rows[3.0]["cover_predicted"])
+
+    def test_publish_logs_a_retired_pick_left_behind(self):
+        old = dict(game_id="mon", nflverse_game_id="mon", model=sp.RETIRED_MODEL, season=2026, week=14, home="JAX",
+                   away="PIT", kickoff_utc=MONDAY, line=6.0, model_side="PIT", model_side_sign=-1, locked=False)
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / "latest.json").write_text(json.dumps({"games": [old]}))
+            for _ in range(2):
+                payload, logged = sp.publish(folder, schedule(monday_final=True), now="2026-12-15T11:32:00Z")
+            self.assertEqual((payload["retired_record"]["losses"], logged), (1, 0))
+            self.assertEqual(len(sp.read_ledger(Path(folder) / "ledger.jsonl")), 1)
+            self.assertTrue((Path(folder) / "latest.csv").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,4 +1,7 @@
-"""Research page: the box-score composite's game margin against the market line.
+"""Retired research page: the box-score composite's margin against the market line.
+
+The live page is pipeline/spread_pricing.py. This module stays for its shared
+helpers and for the composite, Sleeper + QB blend and source-evaluation tools.
 
 This is model research, not betting advice. The page shows its record as
 prominently as this week's numbers.
