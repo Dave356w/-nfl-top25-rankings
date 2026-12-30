@@ -42,6 +42,9 @@ CALIBRATION_FROM = 2006    # first season with spread prices
 DEFAULT_ODDS = -110
 PSEUDO_GAMES = 10.0        # shrinks each margin's key-number factor toward 1
 WEIGHT_Z = 2.576           # 99% interval: the weight is looked at every week
+BEST_REACH = 3.0           # "Best on Kalshi" looks this far from the market line, the range tested
+MAX_EDGE = 8.0             # a bigger edge, in points of win chance, is a stale or wrong price
+ERROR_POINTS = 4.0         # the largest miss of step 2 for favourites or underdogs in `calibration`
 LADDER_REACH = 7.0         # points either side of the market line
 CALIBRATION_MOVES = (-3.0, -2.0, -1.0, -0.5, 0.0, 0.5, 1.0, 2.0, 3.0)
 STALE_GAME = timedelta(days=3)
@@ -163,7 +166,9 @@ def finished_games(schedule: pd.DataFrame) -> pd.DataFrame:
 def calibration(history: pd.DataFrame) -> dict | None:
     """Walk-forward check of step 2: price each season from earlier seasons only,
     at the closing line and at lines moved off it, and compare with results.
-    `move` is points added to the home line; both sides are covered by symmetry."""
+    Everything is from the favourite's side, because averaging both sides hides
+    a bias; `move` is points added to what the favourite lays. `worst` is the
+    largest miss for one size of spread at one move."""
     parts = []
     for season in sorted(s for s in history["season"].unique() if s >= CALIBRATION_FROM):
         past, now = history[history["season"] < season], history[history["season"] == season]
@@ -173,18 +178,26 @@ def calibration(history: pd.DataFrame) -> dict | None:
         line, margin = now["spread_line"].to_numpy(float), now["margin"].to_numpy(float)
         share = np.array([fair_share(h, a) for h, a in zip(now["home_spread_odds"], now["away_spread_odds"])])
         pmf = margin_pmf(market_margin(line, share, fit), fit)
+        side = np.sign(line)
+        size, won_by = np.abs(line), side * margin
         for move in CALIBRATION_MOVES:
-            home, push, away = chances(pmf, line + move)
-            parts.append(pd.DataFrame({"move": move, "home": home, "push": push, "away": away,
-                                       "won": margin > line + move, "tied": margin == line + move}))
+            home, push, away = chances(pmf, side * (size + move))
+            parts.append(pd.DataFrame({"move": move, "size": size, "cover": np.where(side > 0, home, away), "push": push,
+                                       "won": won_by > size + move, "tied": won_by == size + move})[side != 0])
     if not parts:
         return None
     rows = pd.concat(parts)
     table = [{"move": float(move), "games": int(len(r)),
-              "cover_predicted": round(float(r["home"].mean()), 4), "cover_actual": round(float(r["won"].mean()), 4),
+              "cover_predicted": round(float(r["cover"].mean()), 4), "cover_actual": round(float(r["won"].mean()), 4),
               "push_predicted": round(float(r["push"].mean()), 4), "push_actual": round(float(r["tied"].mean()), 4)}
              for move, r in rows.groupby("move")]
-    return {"first_season": CALIBRATION_FROM, "rows": table}
+    rows["band"] = pd.cut(rows["size"], [0, 2.5, 4, 6.5, 9.5, 99], labels=["2.5 or less", "3 to 4", "4.5 to 6.5", "7 to 9.5", "10 or more"])
+    cells = rows.groupby(["band", "move"], observed=True).agg(cover=("cover", "mean"), won=("won", "mean"), games=("won", "size"))
+    miss = (cells["cover"] - cells["won"])
+    band, move = miss.abs().idxmax()
+    return {"first_season": CALIBRATION_FROM, "rows": table,
+            "worst": {"spreads": str(band), "move": float(move), "miss": round(100 * float(miss[(band, move)]), 1),
+                      "games": int(cells.loc[(band, move), "games"])}}
 
 
 # ---------------------------------------------------------------- one game
@@ -208,6 +221,46 @@ def price_game(line, home_odds, away_odds, fit, weight=0.0, model=None) -> dict:
         "home_ev": round(ev["home"], 4), "away_ev": round(ev["away"], 4),
         "pick": best if ev[best] > 0 else None, "ladder": ladder,
     }
+
+
+def best_kalshi(row: dict) -> dict | None:
+    """The Kalshi price with the largest edge for one game: win chance minus the
+    break-even chance after the fee. It is the best one there is, so it can be
+    negative, and picking the best of about ten prices favours our own errors."""
+    ladder = {line: (home, away) for line, home, _, away in row.get("ladder", [])}
+    best = None
+    for line, home_price, away_price in row.get("kalshi") or []:
+        if abs(line - row["line"]) > BEST_REACH or line not in ladder:
+            continue
+        for side, price, chance in (("home", home_price, ladder[line][0]), ("away", away_price, ladder[line][1])):
+            if price is None:
+                continue
+            edge = 100 * (chance - kalshi.cost(price))
+            if abs(edge) <= MAX_EDGE and (best is None or edge > best["edge"]):
+                best = {"side": side, "line": line, "price": price, "chance": chance, "edge": edge}
+    return None if best is None else dict(best, edge=round(best["edge"], 1))
+
+
+def kalshi_record(rows) -> dict:
+    """One contract on each graded game's best Kalshi price. Prices differ, so
+    wins are read against `needed`, the wins that would have paid for them."""
+    done = [r["kalshi_best"] for r in rows if (r.get("kalshi_best") or {}).get("result")]
+    wins, needed = sum(b["result"] == "W" for b in done), sum(kalshi.cost(b["price"]) for b in done)
+    return {"wins": wins, "losses": len(done) - wins, "needed": round(needed, 1),
+            "return": round((wins - needed) / needed, 4) if done else None}
+
+
+def grade_kalshi(rows, schedule) -> list[dict]:
+    finals = {str(g.game_id): _finite(g.home_score) - _finite(g.away_score) for g in schedule.itertuples(index=False)
+              if _finite(g.home_score) is not None and _finite(g.away_score) is not None}
+    out = []
+    for row in rows:
+        best, margin = row.get("kalshi_best"), finals.get(str(row["game_id"]))
+        if best:
+            result = None if margin is None else grade(1 if best["side"] == "home" else -1, margin, best["line"])
+            out.append({k: row[k] for k in ("game_id", "season", "week", "home", "away", "line")}
+                       | {"home_margin": margin, "kalshi_best": dict(best, result=result)})
+    return out
 
 
 def current_week(schedule: pd.DataFrame, now) -> tuple[int, int] | None:
@@ -239,7 +292,7 @@ def retired_rows(previous: dict | None, ledger, now) -> list[dict]:
 
 
 def build_payload(schedule, composite=None, previous=None, ledger=(), retired=(), now=None, snapshot_id=None,
-                  kalshi_markets=None):
+                  kalshi_markets=None, kalshi_replay=()):
     """Return (payload, new ledger rows).
 
     A row freezes at the last publish before its kickoff. Every frozen row not
@@ -277,12 +330,16 @@ def build_payload(schedule, composite=None, previous=None, ledger=(), retired=()
                                   weight["used"], implied_margin(wp) if wp is not None else None))
             if kalshi_markets:
                 row["kalshi"] = kalshi.spreads(kalshi_markets, row["home"], row["away"], kickoff)
+                row["kalshi_best"] = best_kalshi(row)
         rows[game_id] = row
 
     current = sorted((r for r in rows.values() if week and (r["season"], r["week"]) == week),
                      key=lambda r: (r["kickoff_utc"], r["home"]))
     graded = _grade_ledger(
         [dict(r, model_side_sign={"home": 1, "away": -1}.get(r.get("pick"))) for r in ledger + new_rows], schedule)
+    live, replay = grade_kalshi(ledger + new_rows, schedule), grade_kalshi(kalshi_replay, schedule)
+    seen = {r["game_id"] for r in live}
+    replay = [r for r in replay if r["game_id"] not in seen]
     old = [r for r in _grade_ledger(retired, schedule) if r.get("result")]
     top = sorted(range(1, 22), key=lambda k: -fit["share"][k])[:8]
     payload = {
@@ -291,7 +348,7 @@ def build_payload(schedule, composite=None, previous=None, ledger=(), retired=()
         "disclaimer": DISCLAIMER,
         "method": {
             "model": MODEL_NAME, "sd": round(fit["sd"], 2), "games": fit["games"], "first_season": FIRST_SEASON,
-            "weight": weight, "default_odds": DEFAULT_ODDS,
+            "weight": weight, "default_odds": DEFAULT_ODDS, "error_points": ERROR_POINTS,
             "key_numbers": [{"margin": k, "share": round(float(fit["share"][k]), 4)} for k in sorted(top)],
             "line_source": "nflverse schedules spread_line and spread odds; no capture time from source",
         },
@@ -300,6 +357,9 @@ def build_payload(schedule, composite=None, previous=None, ledger=(), retired=()
         "games": current,
         "pick_record": dict(record(r.get("result") for r in graded if r.get("result")),
                             games_priced=len(graded)),
+        "kalshi_record": kalshi_record(live),
+        "kalshi_replay_record": kalshi_record(replay),
+        "kalshi_results": [dict(r, source=source) for source, rows_ in (("live", live), ("replay", replay)) for r in rows_],
         "retired_record": record(r["result"] for r in old),
     }
     json.dumps(payload, allow_nan=False)
@@ -329,7 +389,8 @@ def publish(directory, schedule, composite=None, now=None, snapshot_id=None, kal
     late = retired_rows(previous, retired, stamp)
     payload, new_rows = build_payload(
         schedule, composite, previous, read_ledger(directory / "pricing_ledger.jsonl"),
-        retired + late, stamp, snapshot_id, kalshi_markets)
+        retired + late, stamp, snapshot_id, kalshi_markets,
+        read_ledger(directory / "kalshi_replay_2026.jsonl"))
     append_ledger(directory / "ledger.jsonl", late)
     write_outputs(payload, new_rows, directory)
     return payload, len(new_rows)

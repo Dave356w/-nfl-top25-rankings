@@ -176,10 +176,13 @@ details summary{cursor:pointer; color:var(--ink-2); font-size:14px; padding:12px
 .split i{display:block; border-radius:3px; min-width:0}
 .split .c{background:var(--accent)} .split .p{background:var(--ink-3)} .split .m{background:var(--line)}
 tr.here td{background:var(--accent-soft)}
-.empty{padding:16px}
+#weeks .card{margin-bottom:8px}
+#weeks td{white-space:nowrap}
 @media (max-width:640px){
   .fields{grid-template-columns:1fr 1fr}
   .fields .wide{grid-column:1 / -1}
+  #weeks td, #weeks th{padding:8px 6px; font-size:13px; letter-spacing:0}
+  #weeks th{font-size:11px}
   #slate thead{display:none}
   #slate, #slate tbody, #slate tr{display:block}
   #slate tr{padding:12px 14px; border-bottom:1px solid var(--line)}
@@ -246,6 +249,12 @@ tr.here td{background:var(--accent-soft)}
     <tbody id="games"></tbody>
   </table></div>
 
+  <section id="results" hidden>
+  <h2>Best on Kalshi, game by game</h2>
+  <p class="small">The best Kalshi price for each game at the last update before kickoff, win or lose, even when its edge was negative. Replay rows use Kalshi’s last hourly price before kickoff and were worked out after the games, so they are a check, not a track record.</p>
+  <div id="weeks"></div>
+  </section>
+
   <h2>How it works</h2>
   <div class="card method">
     <ol>
@@ -258,10 +267,10 @@ tr.here td{background:var(--accent-soft)}
 
   <h2>Does step 2 hold up? <span class="note" id="cal-note"></span></h2>
   <div class="card"><div class="scroll"><table class="tnum">
-    <thead><tr><th>Home line moved by</th><th class="num">Cover, predicted</th><th class="num">Cover, actual</th><th class="num">Push, predicted</th><th class="num">Push, actual</th></tr></thead>
+    <thead><tr><th>Favourite lays</th><th class="num">Cover, predicted</th><th class="num">Actual</th><th class="num">Push, predicted</th><th class="num">Actual</th></tr></thead>
     <tbody id="cal"></tbody>
   </table></div></div>
-  <p class="small">Each season is priced using earlier seasons only. This tests the chances, not whether any bet makes money.</p>
+  <p class="small">Each season is priced using earlier seasons only. <span id="cal-worst"></span> This tests the chances, not whether any bet makes money.</p>
 
   <p class="small" id="retired"></p>
   </main>
@@ -308,7 +317,7 @@ tr.here td{background:var(--accent-soft)}
   }
   // A Kalshi contract pays $1, so its cost is its break-even chance. Taker fee
   // per contract: 0.07 x p x (1 - p), before Kalshi rounds the order's fee up.
-  var KALSHI_FEE = 0.07, MAX_GAP = 8, THIN = 2;   // points of win chance
+  var KALSHI_FEE = 0.07, MAX_GAP = 8, THIN = 4;   // points of win chance
   function kalshiCost(p) { return p + KALSHI_FEE * p * (1 - p); }
   // The contract price whose cost after the fee equals `chance`.
   function kalshiPrice(chance) {
@@ -337,20 +346,10 @@ tr.here td{background:var(--accent-soft)}
     return row ? row[side === "home" ? 1 : 2] : null;
   }
   function edge(c, p) { return 100 * (c[0] / (c[0] + c[2]) - kalshiCost(p)); }
-  // Best Kalshi price within 3 points of the market line, the range the chances were tested on.
+  function bestText(g, b) { return esc(team(g, b.side)) + " " + spread(own(g, b.side, b.line)) + " at " + cents(b.price); }
   function bestKalshi(g) {
-    var best = null;
-    (g.kalshi || []).forEach(function (r) {
-      if (Math.abs(r[0] - g.line) > 3) return;
-      ["home", "away"].forEach(function (side) {
-        var points = own(g, side, r[0]), p = listed(g, side, points), c = chances(g, side, points);
-        if (p === null || !c) return;
-        var e = edge(c, p);
-        if (Math.abs(e) <= MAX_GAP && (!best || e > best.e)) best = {e: e, text: esc(team(g, side)) + " " + spread(points) + " at " + cents(p)};
-      });
-    });
-    if (!best) return "—";
-    return best.text + ' <span class="' + (best.e >= THIN ? "pill pick" : "small") + '">' + edgeText(best.e) + "</span>";
+    var b = g.kalshi_best;
+    return b ? bestText(g, b) + ' <span class="' + (b.edge >= THIN ? "pill pick" : "small") + '">' + edgeText(b.edge) + "</span>" : "—";
   }
   function edgeText(e) { return (e < 0 ? "−" : "+") + Math.abs(e).toFixed(1); }
 
@@ -434,7 +433,7 @@ tr.here td{background:var(--accent-soft)}
       (kalshi() ? '<p class="small">Buy ' + (points < 0 ? "Yes on “" + name : "No on “" + esc(team(g, side === "home" ? "away" : "home"))) +
         " wins by over " + Math.abs(points) + " points”. Cost is " + cents(odds) + " plus a fee of about " + cents(kalshiCost(odds) - odds) +
         " per contract, for an order that fills right away.</p>" : "") +
-      (ev > 0 && gap < THIN ? '<p class="small">Thin: ' + gap.toFixed(1) + " points above break-even, inside this method’s own error of about 2 points.</p>" : "");
+      (ev > 0 && gap < THIN ? '<p class="small">Thin: ' + gap.toFixed(1) + " points above break-even, inside this method’s own error of up to " + THIN + " points.</p>" : "");
   }
   function drawLadder(g, side, points) {
     var at = own(g, side, g.line), rows = [], cols, k = kalshi();
@@ -470,6 +469,24 @@ tr.here td{background:var(--accent-soft)}
       td("Best on Kalshi", bestKalshi(g)) + td("Call", call) + "</tr>";
   }
 
+  function drawResults(rows) {
+    rows = rows.filter(function (r) { return r.kalshi_best.result; });
+    var weeks = {};
+    rows.forEach(function (r) { (weeks[r.week] = weeks[r.week] || []).push(r); });
+    el("results").hidden = !rows.length;
+    el("weeks").innerHTML = Object.keys(weeks).sort(function (a, b) { return b - a; }).map(function (n) {
+      var won = weeks[n].filter(function (r) { return r.kalshi_best.result === "W"; }).length;
+      var kinds = {}; weeks[n].forEach(function (r) { kinds[r.source] = 1; });
+      return '<details class="card week"><summary>Week ' + n + ' <span class="pill replay">' + Object.keys(kinds).sort().join(" + ") + '</span> <span class="note">' +
+        won + "-" + (weeks[n].length - won) + '</span></summary><div class="scroll"><table class="tnum"><thead><tr><th>Game</th><th>Best on Kalshi</th><th class="num">Edge</th><th>Won by</th><th>Result</th></tr></thead><tbody>' +
+        weeks[n].map(function (r) {
+          var b = r.kalshi_best, m = r.home_margin;
+          return "<tr><td><b>" + esc(r.away + " @ " + r.home) + "</b></td><td>" + bestText(r, b) + '</td><td class="num">' + edgeText(b.edge) + "</td><td>" +
+            (m ? esc(m > 0 ? r.home : r.away) + " " + Math.abs(m) : "Tie") + '</td><td><span class="pill ' + b.result + '">' + (b.result === "W" ? "Won" : "Lost") + "</span></td></tr>";
+        }).join("") + "</tbody></table></div></details>";
+    }).join("");
+  }
+
   function fail(text) {
     el("dot").style.background = "var(--warn)";
     el("status-text").textContent = text;
@@ -487,14 +504,16 @@ tr.here td{background:var(--accent-soft)}
     el("csv").hidden = false;
     el("status-text").innerHTML = (d.week ? "<strong>Week " + d.week + ", " + d.season + '</strong> <span class="sep">·</span> ' : "") +
       "updated " + new Date(d.generated_utc).toLocaleString() + ' <span class="sep">·</span> lines from nflverse';
-    var w = d.method.weight, r = d.pick_record, open = d.games.filter(function (g) { return num(g.line); });
-    var picks = open.filter(function (g) { return g.pick; }).length;
-    el("stats").innerHTML = [
-      ["Picks this week", String(picks), "of " + open.length + " games, at the market line and price"],
-      ["Model weight", w.used.toFixed(2), num(w.estimate) ? "estimate " + w.estimate.toFixed(2).replace("-", "−") + ", 99% range " +
-        w.low.toFixed(2).replace("-", "−") + " to " + w.high.toFixed(2).replace("-", "−") : "no model data"],
-      ["Pick record", r.wins + r.losses + r.pushes ? r.wins + "-" + r.losses + "-" + r.pushes : "None yet", r.games_priced + " games frozen before kickoff"]
-    ].map(function (c) { return '<div class="stat"><div class="k">' + c[0] + '</div><div class="v">' + c[1] + '</div><div class="n">' + c[2] + "</div></div>"; }).join("");
+    var w = d.method.weight, open = d.games.filter(function (g) { return num(g.line); });
+    THIN = d.method.error_points || THIN;
+    var live = d.kalshi_record, replay = d.kalshi_replay_record;
+    function wl(k) { return k && k.wins + k.losses ? k.wins + "-" + k.losses : "None yet"; }
+    function paid(k) { return "needed " + k.needed.toFixed(1) + " wins to break even; return " + signedPct(k["return"]) + " after fees"; }
+    var cards = [["Best on Kalshi record", wl(live), live && live.wins + live.losses ? paid(live) : "starts with the next kickoff; one contract per game"]];
+    if (replay && replay.wins + replay.losses) cards.push(["Replay, earlier this season", wl(replay), paid(replay)]);
+    el("stats").innerHTML = cards.map(function (c) {
+      return '<div class="stat"><div class="k">' + c[0] + '</div><div class="v">' + c[1] + '</div><div class="n">' + c[2] + "</div></div>"; }).join("");
+    drawResults(d.kalshi_results || []);
 
     el("week-note").textContent = "“Pick at −110 from” is the worst spread that still beats the price; Kalshi edges are in points of win chance, after the fee";
     el("games").innerHTML = d.games.length ? d.games.map(slateRow).join("") : '<tr><td colspan="7">No regular-season games waiting.</td></tr>';
@@ -507,8 +526,10 @@ tr.here td{background:var(--accent-soft)}
     var cal = d.calibration;
     if (cal) {
       el("cal-note").textContent = cal.rows[0].games.toLocaleString() + " games since " + cal.first_season;
+      if (cal.worst) el("cal-worst").textContent = "The biggest miss by size of spread: favourites of " + cal.worst.spreads + " laying " +
+        Math.abs(cal.worst.move) + (cal.worst.move > 0 ? " more" : " less") + " covered " + Math.abs(cal.worst.miss).toFixed(1) + " points " + (cal.worst.miss > 0 ? "less" : "more") + " often than predicted.";
       el("cal").innerHTML = cal.rows.map(function (x) {
-        return "<tr><td>" + (x.move ? spread(x.move) : "Closing line") + '</td><td class="num">' + pct(x.cover_predicted) + '</td><td class="num">' + pct(x.cover_actual) +
+        return "<tr><td>" + (x.move ? Math.abs(x.move) + (x.move > 0 ? " more" : " less") : "Closing line") + '</td><td class="num">' + pct(x.cover_predicted) + '</td><td class="num">' + pct(x.cover_actual) +
           '</td><td class="num">' + pct(x.push_predicted) + '</td><td class="num">' + pct(x.push_actual) + "</td></tr>"; }).join("");
     }
     var o = d.retired_record;

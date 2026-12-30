@@ -24,6 +24,7 @@ SERIES = "KXNFLSPREAD"
 PAGE_SIZE = 1000
 MAX_PAGES = 5
 TEAM_ALIASES = {"JAC": "JAX", "LA": "LAR", "WSH": "WAS"}
+FEE = 0.07                 # standard taker fee: FEE * p * (1 - p) per contract
 EVENT = re.compile(rf"^{SERIES}-(\d{{2}}[A-Z]{{3}}\d{{2}})([A-Z]+)$")
 
 
@@ -48,6 +49,12 @@ def fetch_markets(timeout: float = 20, attempts: int = 3) -> list[dict]:
         if not cursor:
             break
     return markets
+
+
+def cost(price: float) -> float:
+    """What a $1 contract costs with the taker fee, before Kalshi rounds the
+    order's fee up. Also the win chance needed to break even."""
+    return price + FEE * price * (1 - price)
 
 
 def _price(value) -> float | None:
