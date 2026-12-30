@@ -197,7 +197,9 @@ betting advice**; it does not claim to beat the market. Code:
 3. **Price.** A side is a pick only if its expected value at the offered price
    is above zero. At the market's own line and price that cannot happen while
    `w` is 0, so "no pick" is normal. **Check a line** prices another book's
-   number, and "Pick at -110 from" gives the worst spread that would qualify.
+   number in American odds or Kalshi cents. A Kalshi contract pays $1, so its
+   break-even is its price plus the standard taker fee, `0.07 * p * (1 - p)`
+   (before Kalshi rounds an order's fee up). "Pick at -110 from" gives the worst spread that would qualify.
    nflverse does not say when a line was set, so a stale line can look like value.
 
 Each game freezes at the last publish before kickoff and is appended once to

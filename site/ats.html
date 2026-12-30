@@ -162,7 +162,7 @@ details summary{cursor:pointer; color:var(--ink-2); font-size:14px; padding:12px
 .small{font-size:13px; color:var(--ink-2)}
 .tnum{font-variant-numeric:tabular-nums}
 .check{padding:16px 18px}
-.fields{display:grid; gap:12px; grid-template-columns:2fr 1fr 1fr 1fr}
+.fields{display:grid; gap:12px; grid-template-columns:2fr 1fr 1fr 1.6fr 1fr}
 .fields label{display:block; font-size:12.5px; font-weight:600; color:var(--ink-2)}
 .fields select,.fields input{
   display:block; width:100%; height:42px; margin-top:4px; padding:0 10px; font:inherit; font-size:16px;
@@ -223,8 +223,9 @@ tr.here td{background:var(--accent-soft)}
   <div class="card check">
     <div class="fields">
       <label class="wide">Game<select id="c-game"></select></label>
-      <label class="wide">Side<select id="c-side"></select></label>
+      <label>Side<select id="c-side"></select></label>
       <label>Spread<input id="c-line" type="text" inputmode="text" autocomplete="off"></label>
+      <label>Price type<select id="c-type"><option value="american">American (−110)</option><option value="kalshi">Kalshi cents (55¢)</option></select></label>
       <label>Price<input id="c-odds" type="text" inputmode="text" autocomplete="off"></label>
     </div>
     <div class="answer" id="answer" aria-live="polite"></div>
@@ -232,7 +233,7 @@ tr.here td{background:var(--accent-soft)}
 
   <h2 id="ladder-head">Same game at other numbers</h2>
   <div class="card"><div class="scroll"><table class="tnum">
-    <thead><tr><th>Spread</th><th class="num">Cover</th><th class="num">Push</th><th class="num">Miss</th><th class="num">Fair price</th></tr></thead>
+    <thead><tr><th>Spread</th><th class="num">Cover</th><th class="num">Push</th><th class="num">Miss</th><th class="num" id="fair-head">Fair price</th></tr></thead>
     <tbody id="ladder"></tbody>
   </table></div></div>
 
@@ -248,7 +249,7 @@ tr.here td{background:var(--accent-soft)}
     <ol>
       <li><b>Margin from the line.</b> Each game starts at the margin that makes the market line fair at its own two prices, with the bookmaker’s cut removed. <span id="weight-note"></span></li>
       <li><b>Key numbers.</b> NFL games end on some margins far more than others. <span id="key-note"></span> Those frequencies turn the margin into cover and push chances at any spread.</li>
-      <li><b>Price.</b> A side is a pick only when its chance beats the break-even point of the price offered. Pushes are refunded.</li>
+      <li><b>Price.</b> A side is a pick only when its chance beats the break-even point of the price offered. Pushes are refunded. Kalshi prices include its standard trading fee, 7% × price × (1 − price).</li>
     </ol>
     <p>Each game freezes at the last update before kickoff. Lines and prices come from <a href="https://github.com/nflverse/nflverse-data">nflverse</a>, which does not say when they were set. If the market has moved since, a line can look like value here when it is not.</p>
   </div>
@@ -303,7 +304,19 @@ tr.here td{background:var(--accent-soft)}
     var row = g.ladder.filter(function (r) { return Math.abs(r[0] - line) < 1e-6; })[0];
     return row ? (side === "home" ? [row[1], row[2], row[3]] : [row[3], row[2], row[1]]) : null;
   }
-  function value(c, odds) { return c[0] * (dec(odds) - 1) - c[2]; }
+  // A Kalshi contract pays $1, so its cost is its break-even chance. Taker fee
+  // per contract: 0.07 x p x (1 - p), before Kalshi rounds the order's fee up.
+  var KALSHI_FEE = 0.07;
+  function kalshiCost(p) { return p + KALSHI_FEE * p * (1 - p); }
+  // The contract price whose cost after the fee equals `chance`.
+  function kalshiPrice(chance) {
+    var f = KALSHI_FEE;
+    return ((1 + f) - Math.sqrt((1 + f) * (1 + f) - 4 * f * chance)) / (2 * f);
+  }
+  function cents(p) { return (100 * p).toFixed(1).replace(/\.0$/, "") + "¢"; }
+  function kalshi() { return el("c-type").value === "kalshi"; }
+  function valueAt(c, d) { return c[0] * (d - 1) - c[2]; }
+  function value(c, odds) { return valueAt(c, dec(odds)); }
   // Worst spread at which this side is a pick at -110.
   function starts(g, side) {
     var at = own(g, side, g.line);
@@ -319,7 +332,8 @@ tr.here td{background:var(--accent-soft)}
   function setMarket() {
     var g = games[el("c-game").value], side = el("c-side").value;
     el("c-line").value = spread(own(g, side, g.line)).replace("−", "-");
-    el("c-odds").value = price(side === "home" ? g.home_odds : g.away_odds).replace("−", "-");
+    var odds = side === "home" ? g.home_odds : g.away_odds;
+    el("c-odds").value = kalshi() ? String(Math.round(100 / dec(odds))) : price(odds).replace("−", "-");
   }
   function setSides() {
     var g = games[el("c-game").value];
@@ -330,35 +344,54 @@ tr.here td{background:var(--accent-soft)}
     if (/^(pk|pick|even)$/i.test(t)) return 0;
     return /^[+-]?\d+(\.\d+)?$/.test(t) ? Number(t) : NaN;
   }
+  // 55, 55¢, .55 and $0.55 all mean 55 cents.
+  function parseCents(text) {
+    var t = text.trim().replace(/^\$/, "").replace(/\s*[¢c]$/i, "");
+    if (!/^(\d+(\.\d+)?|\.\d+)$/.test(t)) return NaN;
+    var v = Number(t) < 1 ? Number(t) : Number(t) / 100;
+    return v > 0 && v < 1 ? v : NaN;
+  }
+  function setType() {
+    var old = kalshi() ? parse(el("c-odds").value) : parseCents(el("c-odds").value);
+    if (kalshi()) el("c-odds").value = Math.abs(old) >= 100 ? String(Math.round(100 / dec(old))) : "";
+    else el("c-odds").value = old > 0 ? price(american(1 / old)).replace("−", "-") : "";
+  }
   function check() {
     var g = games[el("c-game").value], side = el("c-side").value, name = esc(team(g, side));
-    var points = parse(el("c-line").value), odds = parse(el("c-odds").value), out = el("answer");
+    var points = parse(el("c-line").value), odds = kalshi() ? parseCents(el("c-odds").value) : parse(el("c-odds").value), out = el("answer");
     drawLadder(g, side, points);
     if (!isFinite(points) || points * 2 % 1) { out.innerHTML = "<p>Enter a spread in half points, such as +3.5 or -7.</p>"; return; }
-    if (!isFinite(odds) || Math.abs(odds) < 100) { out.innerHTML = "<p>Enter an American price, such as -110 or +105.</p>"; return; }
+    if (kalshi() && points % 1 === 0) { out.innerHTML = "<p>Kalshi spreads are half points. Try " + spread(points - 0.5) + " or " + spread(points + 0.5) + ".</p>"; return; }
+    if (kalshi() && !isFinite(odds)) { out.innerHTML = "<p>Enter a price from 1 to 99 cents, such as 55 or .55.</p>"; return; }
+    if (!kalshi() && (!isFinite(odds) || Math.abs(odds) < 100)) { out.innerHTML = "<p>Enter an American price, such as -110 or +105.</p>"; return; }
     var c = chances(g, side, points);
     if (!c) { out.innerHTML = "<p>That is more than 7 points from the market line (" + name + " " +
       spread(own(g, side, g.line)) + "). Check the side and the sign.</p>"; return; }
-    var ev = value(c, odds), need = 1 / dec(odds), win = c[0] / (c[0] + c[2]);
+    var d = kalshi() ? 1 / kalshiCost(odds) : dec(odds);
+    var ev = valueAt(c, d), need = 1 / d, win = c[0] / (c[0] + c[2]);
     var gap = 100 * (win - need);
     out.innerHTML = '<p class="head">' + (ev > 0 ? '<span class="pill pick">Pick</span> ' : '<span class="pill none">No pick</span> ') +
-      name + " " + spread(points) + " at " + price(odds) + "</p>" +
+      name + " " + spread(points) + " at " + (kalshi() ? cents(odds) : price(odds)) + "</p>" +
       '<div class="split" aria-hidden="true"><i class="c" style="flex:' + c[0] + '"></i>' +
       (c[1] > 0 ? '<i class="p" style="flex:' + c[1] + '"></i>' : "") + '<i class="m" style="flex:' + c[2] + '"></i></div>' +
       '<p class="tnum">Covers ' + pct(c[0]) + (c[1] > 0 ? " · pushes " + pct(c[1]) : "") + " · misses " + pct(c[2]) + "</p>" +
       '<p class="tnum">Wins ' + pct(win) + " of decided bets and needs " + pct(need) + ". Expected value " + signedPct(ev) + " per bet.</p>" +
+      (kalshi() ? '<p class="small">Buy ' + (points < 0 ? "Yes on “" + name : "No on “" + esc(team(g, side === "home" ? "away" : "home"))) +
+        " wins by over " + Math.abs(points) + " points”. Cost is " + cents(odds) + " plus a fee of about " + cents(kalshiCost(odds) - odds) +
+        " per contract, for an order that fills right away.</p>" : "") +
       (ev > 0 && gap < 2 ? '<p class="small">Thin: ' + gap.toFixed(1) + " points above break-even, inside this method’s own error of about 2 points.</p>" : "");
   }
   function drawLadder(g, side, points) {
     var at = own(g, side, g.line);
     el("ladder-head").textContent = team(g, side) + " at other numbers";
+    el("fair-head").textContent = kalshi() ? "Fair price after fee" : "Fair price";
     var rows = [];
     for (var p = at - 3; p <= at + 3; p += 0.5) {
       var c = chances(g, side, p);
       if (!c) continue;
       rows.push("<tr" + (p === points ? ' class="here"' : "") + "><td><b>" + spread(p) + "</b>" + (p === at ? ' <span class="small">market</span>' : "") +
         '</td><td class="num">' + pct(c[0]) + '</td><td class="num">' + (c[1] > 0 ? pct(c[1]) : "—") + '</td><td class="num">' + pct(c[2]) +
-        '</td><td class="num">' + price(american(1 + c[2] / c[0])) + "</td></tr>");
+        '</td><td class="num">' + (!kalshi() ? price(american(1 + c[2] / c[0])) : p % 1 ? cents(kalshiPrice(c[0])) : "—") + "</td></tr>");
     }
     el("ladder").innerHTML = rows.join("");
   }
@@ -428,13 +461,14 @@ tr.here td{background:var(--accent-soft)}
       '<a href="data/ats/ledger.jsonl">Its picks</a> stay published, plus <a href="data/ats/ledger_recovered.jsonl">one loss</a> the old page had dropped from its record.';
 
     games = open.filter(function (g) { return !g.locked; });
-    if (!games.length) { el("c-game").disabled = el("c-side").disabled = el("c-line").disabled = el("c-odds").disabled = true;
+    if (!games.length) { el("c-game").disabled = el("c-side").disabled = el("c-line").disabled = el("c-type").disabled = el("c-odds").disabled = true;
       el("answer").innerHTML = "<p>No open games to check.</p>"; return; }
     el("c-game").innerHTML = games.map(function (g, i) { return '<option value="' + i + '">' + esc(g.away + " @ " + g.home) + "</option>"; }).join("");
     setSides(); setMarket(); check();
     el("c-game").addEventListener("change", function () { setSides(); setMarket(); check(); });
     el("c-side").addEventListener("change", function () { setMarket(); check(); });
     el("c-line").addEventListener("input", check);
+    el("c-type").addEventListener("change", function () { setType(); check(); });
     el("c-odds").addEventListener("input", check);
   }
 })();
