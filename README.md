@@ -192,8 +192,11 @@ betting advice**; it does not claim to beat the market. Code:
    each absolute margin occurred in finished games since 2001. Priced from
    earlier seasons only (2006-2026, 5,439 games), this beat the plain normal
    curve on log loss at the closing line and at every tested line up to 3 points
-   either side. Predicted cover rates were within 2 points of actual ones; the
-   page prints that table on every build.
+   either side. The page prints predicted against actual rates, from the
+   favourite's side, on every build. They miss most for 3-4 point favourites
+   laying 3 more points, who covered 3.9 points less often than predicted, so an
+   edge under 4 points counts as thin. Counting favourite and underdog margins
+   separately did not improve log loss (0.0000 +/- 0.0001), so it is not used.
 3. **Price.** A side is a pick only if its expected value at the offered price
    is above zero. At the market's own line and price that cannot happen while
    `w` is 0, so "no pick" is normal. **Check a line** prices another book's
@@ -210,6 +213,14 @@ betting advice**; it does not claim to beat the market. Code:
 Each game freezes at the last publish before kickoff and is appended once to
 `site/data/ats/pricing_ledger.jsonl`, even if the page has moved to the next
 week. A failure in this step leaves only this page stale.
+
+**Best on Kalshi record.** Each frozen game keeps its best Kalshi price: the
+largest edge after the fee within 3 points of the line, even if negative. The
+record is one contract per game, read against the wins needed to pay for them,
+because prices differ. `tools/build_kalshi_replay.py` replays finished games
+from Kalshi's archive (last hourly quote before kickoff, key numbers from
+earlier seasons) into `site/data/ats/kalshi_replay_2026.jsonl`; the page keeps
+that apart from the live record.
 
 **Retired.** Until this version the page compared the box-score composite's
 margin, through a fixed 3/5/7/13 map, with the line. The map was dropped because

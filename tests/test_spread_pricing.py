@@ -110,8 +110,39 @@ class KalshiTests(unittest.TestCase):
         self.assertIsNotNone(first["kalshi_captured_utc"])
         _, new = sp.build_payload(schedule(monday_final=True), previous=first, now="2026-12-15T11:32:00Z")
         self.assertNotIn("kalshi", new[0])
+        self.assertEqual(new[0]["kalshi_best"], first["games"][0]["kalshi_best"])
         without, _ = sp.build_payload(schedule(), now="2026-12-14T11:00:00Z")
         self.assertIsNone(without["kalshi_captured_utc"])
+
+
+class KalshiRecordTests(unittest.TestCase):
+    def row(self, lines):
+        row = dict(sp.price_game(3.0, -110, -110, FIT), kalshi=lines)
+        return row, {at: (home, away) for at, home, _, away in row["ladder"]}
+
+    def test_best_is_the_largest_edge_after_the_fee(self):
+        row, ladder = self.row([[2.5, 0.60, 0.49], [3.5, 0.50, 0.57]])
+        best = sp.best_kalshi(row)
+        edges = {(side, line): 100 * (ladder[line][i] - kalshi.cost(price))
+                 for line, *prices in row["kalshi"] for i, (side, price) in enumerate(zip(("home", "away"), prices))}
+        self.assertEqual((best["side"], best["line"]), max(edges, key=edges.get))
+        self.assertAlmostEqual(best["edge"], max(edges.values()), places=1)
+
+    def test_far_lines_missing_and_impossible_prices_are_left_out(self):
+        self.assertIsNone(sp.best_kalshi(self.row([[6.5, 0.20, 0.20], [3.5, 0.10, None]])[0]))
+        self.assertIsNone(sp.best_kalshi(dict(line=3.0)))
+
+    def test_record_counts_a_losing_best_and_what_it_cost(self):
+        rows = [dict(game_id="mon", season=2026, week=14, home="JAX", away="PIT", line=3.0,
+                     kalshi_best=dict(side=side, line=3.5, price=price, chance=.5, edge=-1.0))
+                for side, price in (("home", .45), ("away", .57))]
+        graded = sp.grade_kalshi(rows, schedule(monday_final=True))      # JAX won by 18
+        self.assertEqual([r["kalshi_best"]["result"] for r in graded], ["W", "L"])
+        rec = sp.kalshi_record(graded)
+        cost = kalshi.cost(.45) + kalshi.cost(.57)
+        self.assertEqual((rec["wins"], rec["losses"]), (1, 1))
+        self.assertAlmostEqual(rec["return"], (1 - cost) / cost, places=4)
+        self.assertIsNone(sp.kalshi_record(sp.grade_kalshi(rows, schedule()))["return"])   # not final
 
 
 class PayloadTests(unittest.TestCase):
