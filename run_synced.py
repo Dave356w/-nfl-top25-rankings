@@ -22,7 +22,7 @@ import lineup_optimizer as lo
 from pipeline import notebook as nb
 from pipeline import showdown
 from pipeline import projection_archive
-from pipeline import ats_research, spread_pricing
+from pipeline import ats_research, kalshi, spread_pricing
 import run_daily
 import run_lineup
 import run_showdown
@@ -347,12 +347,18 @@ def _publish_spread_pricing(built: dict, directory: Path) -> None:
             composite = ats_research.load_composite()
         except (OSError, ValueError):  # only the model weight needs it
             composite = None
+        try:
+            markets = kalshi.fetch_markets()
+        except (OSError, ValueError) as error:  # the page works without them
+            print(f"Kalshi prices unavailable: {error}", file=sys.stderr)
+            markets = None
         payload, logged = spread_pricing.publish(
             directory,
             ats_research.load_schedule(range(spread_pricing.FIRST_SEASON, last + 1)),
             composite,
             now=built["generated_at"],
             snapshot_id=built["snapshot_id"],
+            kalshi_markets=markets,
         )
         print(f"Spread pricing page: {len(payload['games'])} game(s), "
               f"{logged} newly locked row(s) logged.")

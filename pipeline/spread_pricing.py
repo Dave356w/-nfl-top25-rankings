@@ -28,6 +28,7 @@ import numpy as np
 import pandas as pd
 from scipy.special import ndtr
 
+from pipeline import kalshi
 from pipeline.ats_research import (
     MARGIN_WP, MODEL_NAME as RETIRED_MODEL, _finite, _grade_ledger, append_ledger,
     grade, implied_margin, kickoff_utc, read_ledger, record,
@@ -224,7 +225,7 @@ def current_week(schedule: pd.DataFrame, now) -> tuple[int, int] | None:
 
 # ---------------------------------------------------------------- payload
 def _ledger_row(row: dict) -> dict:
-    return {k: v for k, v in row.items() if k not in ("locked", "ladder", "result", "home_margin")}
+    return {k: v for k, v in row.items() if k not in ("locked", "ladder", "kalshi", "result", "home_margin")}
 
 
 def retired_rows(previous: dict | None, ledger, now) -> list[dict]:
@@ -237,7 +238,8 @@ def retired_rows(previous: dict | None, ledger, now) -> list[dict]:
             and pd.Timestamp(r["kickoff_utc"]) <= now and str(r["game_id"]) not in logged]
 
 
-def build_payload(schedule, composite=None, previous=None, ledger=(), retired=(), now=None, snapshot_id=None):
+def build_payload(schedule, composite=None, previous=None, ledger=(), retired=(), now=None, snapshot_id=None,
+                  kalshi_markets=None):
     """Return (payload, new ledger rows).
 
     A row freezes at the last publish before its kickoff. Every frozen row not
@@ -273,6 +275,8 @@ def build_payload(schedule, composite=None, previous=None, ledger=(), retired=()
             wp = models.get(game_id)
             row.update(price_game(line, g.get("home_spread_odds"), g.get("away_spread_odds"), fit,
                                   weight["used"], implied_margin(wp) if wp is not None else None))
+            if kalshi_markets:
+                row["kalshi"] = kalshi.spreads(kalshi_markets, row["home"], row["away"], kickoff)
         rows[game_id] = row
 
     current = sorted((r for r in rows.values() if week and (r["season"], r["week"]) == week),
@@ -291,6 +295,7 @@ def build_payload(schedule, composite=None, previous=None, ledger=(), retired=()
             "key_numbers": [{"margin": k, "share": round(float(fit["share"][k]), 4)} for k in sorted(top)],
             "line_source": "nflverse schedules spread_line and spread odds; no capture time from source",
         },
+        "kalshi_captured_utc": now.isoformat() if any(r.get("kalshi") for r in current if not r["locked"]) else None,
         "calibration": calibration(history),
         "games": current,
         "pick_record": dict(record(r.get("result") for r in graded if r.get("result")),
@@ -314,7 +319,7 @@ def write_outputs(payload, new_rows, directory) -> None:
         writer.writerows(payload["games"])
 
 
-def publish(directory, schedule, composite=None, now=None, snapshot_id=None) -> tuple[dict, int]:
+def publish(directory, schedule, composite=None, now=None, snapshot_id=None, kalshi_markets=None) -> tuple[dict, int]:
     """Rebuild the page's files in `directory` from what it last published."""
     directory = Path(directory)
     path = directory / "latest.json"
@@ -324,7 +329,7 @@ def publish(directory, schedule, composite=None, now=None, snapshot_id=None) -> 
     late = retired_rows(previous, retired, stamp)
     payload, new_rows = build_payload(
         schedule, composite, previous, read_ledger(directory / "pricing_ledger.jsonl"),
-        retired + late, stamp, snapshot_id)
+        retired + late, stamp, snapshot_id, kalshi_markets)
     append_ledger(directory / "ledger.jsonl", late)
     write_outputs(payload, new_rows, directory)
     return payload, len(new_rows)
