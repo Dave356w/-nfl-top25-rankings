@@ -237,6 +237,8 @@ tr.here td{background:var(--accent-soft)}
     <tbody id="ladder"></tbody>
   </table></div></div>
 
+  <p class="small" id="fair-note" hidden>* The most to pay before the fee for the bet to break even.</p>
+
   <h2>This week <span class="note" id="week-note"></span></h2>
   <div class="card"><table class="tnum" id="slate">
     <thead><tr><th>Kickoff</th><th>Game</th><th>Market line</th><th>Favourite covers · push</th>
@@ -306,7 +308,7 @@ tr.here td{background:var(--accent-soft)}
   }
   // A Kalshi contract pays $1, so its cost is its break-even chance. Taker fee
   // per contract: 0.07 x p x (1 - p), before Kalshi rounds the order's fee up.
-  var KALSHI_FEE = 0.07;
+  var KALSHI_FEE = 0.07, MAX_GAP = 8;   // MAX_GAP: points of win chance
   function kalshiCost(p) { return p + KALSHI_FEE * p * (1 - p); }
   // The contract price whose cost after the fee equals `chance`.
   function kalshiPrice(chance) {
@@ -370,6 +372,13 @@ tr.here td{background:var(--accent-soft)}
     var d = kalshi() ? 1 / kalshiCost(odds) : dec(odds);
     var ev = valueAt(c, d), need = 1 / d, win = c[0] / (c[0] + c[2]);
     var gap = 100 * (win - need);
+    // No real spread price sits this far from the market; it is another market's price or a typo.
+    if (Math.abs(gap) > MAX_GAP) {
+      out.innerHTML = '<p class="head"><span class="pill L">Check the price</span> ' + name + " " + spread(points) + " at " + (kalshi() ? cents(odds) : price(odds)) + "</p>" +
+        "<p>This spread should cost about " + (kalshi() ? cents(kalshiPrice(win)) : price(american(1 / win))) + ", so that price is probably for a different bet.</p>" +
+        (kalshi() ? "<p>The prices beside the team names on a Kalshi game card are for winning the game. Open the spread market and use its price for " + name + " " + spread(points) + ".</p>" : "");
+      return;
+    }
     out.innerHTML = '<p class="head">' + (ev > 0 ? '<span class="pill pick">Pick</span> ' : '<span class="pill none">No pick</span> ') +
       name + " " + spread(points) + " at " + (kalshi() ? cents(odds) : price(odds)) + "</p>" +
       '<div class="split" aria-hidden="true"><i class="c" style="flex:' + c[0] + '"></i>' +
@@ -384,7 +393,8 @@ tr.here td{background:var(--accent-soft)}
   function drawLadder(g, side, points) {
     var at = own(g, side, g.line);
     el("ladder-head").textContent = team(g, side) + " at other numbers";
-    el("fair-head").textContent = kalshi() ? "Fair price after fee" : "Fair price";
+    el("fair-head").textContent = kalshi() ? "Fair*" : "Fair price";
+    el("fair-note").hidden = !kalshi();
     var rows = [];
     for (var p = at - 3; p <= at + 3; p += 0.5) {
       var c = chances(g, side, p);
