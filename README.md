@@ -356,6 +356,12 @@ their respective inputs. Every workflow runs `run_synced.py`, preparing the
 feeds once and publishing Rankings, My lineup and Showdown with one
 `snapshot_id`. Scheduled refreshes are centralized to avoid duplicate runs.
 
+`.github/workflows/kalshi_refresh.yml` runs `run_kalshi.py` every 30 minutes to
+refresh only `ats.html`. It acts only when a game starts within 6 hours and the
+prices are at least 20 minutes old, so each game freezes close to kickoff even
+when GitHub starts jobs hours late. If Kalshi or nflverse is down, it leaves
+the page alone. Run it by hand to refresh at any time.
+
 ## Layout
 
 ```

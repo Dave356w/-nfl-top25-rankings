@@ -1,0 +1,77 @@
+name: Kalshi prices
+
+on:
+  schedule:
+    # GitHub starts scheduled runs here 3-6 hours late, so aiming at a kickoff
+    # does not work. This runs all day instead; run_kalshi.py refreshes only
+    # when a game starts within 6 hours, and otherwise ends in seconds.
+    - cron: "11,41 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write      # starts daily.yml's Pages-only publish
+
+concurrency:
+  group: kalshi-prices
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      FLAGS: ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Is a refresh due?
+        id: gate
+        run: |
+          code=0
+          python3 run_kalshi.py --check $FLAGS || code=$?
+          case "$code" in
+            0) echo "due=true" >> "$GITHUB_OUTPUT" ;;
+            3) echo "due=false" >> "$GITHUB_OUTPUT" ;;
+            *) exit "$code" ;;
+          esac
+
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.due == 'true'
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - if: steps.gate.outputs.due == 'true'
+        run: pip install -r requirements.txt
+
+      # If another publisher lands first, start again from its data rather
+      # than merge two versions of the page.
+      - name: Refresh, commit and publish
+        if: steps.gate.outputs.due == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch -q --depth=1 origin main
+            git reset -q --hard FETCH_HEAD
+            python run_kalshi.py $FLAGS
+            git add site/data/ats
+            if git diff --cached --quiet; then
+              echo "Nothing to publish."
+              exit 0
+            fi
+            git commit -q -m "data: Kalshi prices $(date -u +%Y-%m-%dT%H:%MZ)"
+            if git push -q origin HEAD:main; then
+              gh workflow run daily.yml --ref main -f pages_only=true
+              exit 0
+            fi
+            echo "push attempt $attempt failed; starting again from main"
+            sleep $((attempt * 5))
+          done
+          echo "::error::Could not push the Kalshi prices after 3 attempts"
+          exit 1
