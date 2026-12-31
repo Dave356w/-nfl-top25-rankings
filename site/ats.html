@@ -501,7 +501,7 @@ tr.here td{background:var(--accent-soft)}
           // Past rates alone picked losers in the replay, so green needs the priced chance to agree.
           var on = p !== null && past.games >= FEW && edge(chances(g, s, own(g, s, r.line)), p) >= THIN &&
             rate - kalshiCost(p) > 2 * Math.sqrt(rate * (1 - rate) / past.games) ? " value" : "";
-          return '<td class="num' + on + (past.games < FEW ? " few" : "") + '">' + (past.games < FEW ? won + " of " + past.games : Math.round(100 * rate) + "%<small>" + won + " of " + past.games + "</small>") +
+          return '<td class="num' + on + (past.games < FEW ? " few" : "") + '">' + (past.games < FEW ? won + " of " + past.games + (past.games ? "<small>" + Math.round(100 * rate) + "%</small>" : "") : Math.round(100 * rate) + "%<small>" + won + " of " + past.games + "</small>") +
             '</td><td class="num' + on + '">' + (p === null ? "—" : cents(kalshiCost(p)) + "<small>price " + cents(p) + "</small>") + "</td>";
         }).join("") + "</tr>";
     }).join("");
