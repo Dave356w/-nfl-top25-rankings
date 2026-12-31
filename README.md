@@ -219,8 +219,9 @@ often teams in the same spot covered it: exactly the same closing line, as favou
 underdog, since 2001. Home and away are pooled because the line already prices
 the venue, and splitting them predicted worse (log loss 0.690 against 0.686). Lines with under 50 such games are
 marked too few and lead with the count. These rates are for comparison, not picks.
-Blue marks each side's biggest positive gap of past rate over cost, with twice
-its standard error; in the replay those won 27 of 73 with 36.3 needed. Predicting 2012-2026
+The heat map shades past rate minus cost, blue above and red below, reaching
+full color at two standard errors. Bold marks each side's biggest positive gap;
+in the replay those won 27 of 73 with 36.3 needed. Predicting 2012-2026
 covers from earlier seasons, they had a higher log loss than the priced chance
 (0.686 against 0.680). In the 2026 week 10-16 replay, taking each
 game's best price by past rate won 41 of 103 with 51.3 needed. A cell turns green only when the
