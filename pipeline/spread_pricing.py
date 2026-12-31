@@ -241,11 +241,12 @@ def cover_history(history: pd.DataFrame) -> list[dict]:
 
 
 def same_line_history(history: pd.DataFrame, line: float) -> dict:
-    """Past games at exactly this closing line with the favourite at the same
-    venue: how many there were, and in how many the favourite covered each
-    half point. Shown as counts because many lines have few games."""
-    games = history[history["spread_line"] == line]
-    won_by = (games["margin"] * (1 if line >= 0 else -1)).to_numpy()
+    """Past games at exactly this closing line: how many there were, and in how
+    many the favourite covered each half point. Home and away favourites are
+    pooled, since the line already prices the venue and splitting them
+    predicted worse. In a pick'em the home team stands in for the favourite."""
+    games = history[history["spread_line"].abs() == abs(line)]
+    won_by = (games["margin"] * np.where(games["spread_line"] >= 0, 1, -1)).to_numpy()
     start = np.floor(abs(line)) + 0.5
     return {"games": len(games), "covered": [[float(at), int((won_by > at).sum())] for at in np.arange(start - 8, start + 8)]}
 
