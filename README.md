@@ -217,8 +217,8 @@ week. A failure in this step leaves only this page stale.
 **Past covers vs Kalshi cost.** Every Kalshi spread for each game beside how
 often teams in the same spot covered it: exactly the same closing line, as favourite or
 underdog, since 2001. Home and away are pooled because the line already prices
-the venue, and splitting them predicted worse (log loss 0.690 against 0.686). Lines with under 50 such games show
-counts only. These rates are for comparison, not picks. Predicting 2012-2026
+the venue, and splitting them predicted worse (log loss 0.690 against 0.686). Lines with under 50 such games are
+marked too few and lead with the count. These rates are for comparison, not picks. Predicting 2012-2026
 covers from earlier seasons, they had a higher log loss than the priced chance
 (0.686 against 0.680). In the 2026 week 10-16 replay, taking each
 game's best price by past rate won 41 of 103 with 51.3 needed. A cell turns green only when the
