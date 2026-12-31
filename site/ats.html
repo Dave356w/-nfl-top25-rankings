@@ -235,7 +235,7 @@ tr.here td{background:var(--accent-soft)}
   <section id="compare" hidden>
   <h2>Past covers vs Kalshi cost</h2>
   <p class="small">How often teams in the same spot covered: same closing line, favourite or underdog, since 2001. Cost includes the fee. A past rate above the cost is not a pick; <span class="pill pick">green</span> means it clears the margin of error and this page’s own chance agrees.</p>
-  <p class="small">Recent win prob. is each team’s average in-game win probability this season, weighted to recent games. It is context, not a signal: the team with the better number covered 50.1% of 4,427 games since 2006.</p>
+  <p class="small">Context, not signals; both cover this season, weighted to recent games. <b>Recent win prob.</b> is average in-game win probability; the better team covered 50.1% of past games. <b>Recent vs spread</b> is points above or below the closing spread; the better team covered 49.7%.</p>
   <div id="compare-games"></div>
   </section>
 
@@ -507,14 +507,14 @@ tr.here td{background:var(--accent-soft)}
     }).join("");
     return '<details class="card week"' + (i ? "" : " open") + "><summary>" + esc(g.away + " @ " + g.home) + ' <span class="note">' + esc(team(g, fav)) + " " + spread(own(g, fav, g.line)) +
       '</span> <span class="' + (past.games < FEW ? "pill L" : "note") + '">' + past.games + " past game" + (past.games === 1 ? "" : "s") + (past.games < FEW ? ", too few" : "") + "</span>" +
-      recentWp(g, sides) + '</summary><div class="scroll"><table class="tnum ladder"><thead><tr><th>Kalshi line</th>' +
+      form(g, sides, "Recent win prob.", g.recent_wp, function (v) { return Math.round(100 * v) + "%"; }) +
+      form(g, sides, "Recent vs spread", g.recent_ats, edgeText) + '</summary><div class="scroll"><table class="tnum ladder"><thead><tr><th>Kalshi line</th>' +
       sides.map(function (s) { return '<th class="num">' + esc(team(g, s)) + ' covered</th><th class="num">' + esc(team(g, s)) + " cost</th>"; }).join("") +
       "</tr></thead><tbody>" + body + "</tbody></table></div></details>";
   }
-  function recentWp(g, sides) {
-    var wp = g.recent_wp;
-    return wp && num(wp.home) && num(wp.away) ? '<span class="note">Recent win prob. ' + sides.map(function (s) {
-      return esc(team(g, s)) + " " + Math.round(100 * wp[s]) + "%"; }).join(" · ") + "</span>" : "";
+  function form(g, sides, label, values, show) {
+    return values && num(values.home) && num(values.away) ? '<span class="note">' + label + " " + sides.map(function (s) {
+      return esc(team(g, s)) + " " + show(values[s]); }).join(" · ") + "</span>" : "";
   }
   function drawCompare(open, history) {
     var listedGames = open.filter(function (g) { return (g.kalshi || []).length && g.same_line; });

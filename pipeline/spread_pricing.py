@@ -28,7 +28,7 @@ import numpy as np
 import pandas as pd
 from scipy.special import ndtr
 
-from pipeline import kalshi
+from pipeline import kalshi, team_form
 from pipeline.ats_research import (
     MARGIN_WP, MODEL_NAME as RETIRED_MODEL, _finite, _grade_ledger, append_ledger,
     grade, implied_margin, kickoff_utc, read_ledger, record,
@@ -344,6 +344,7 @@ def build_payload(schedule, composite=None, previous=None, ledger=(), retired=()
     new_rows = [_ledger_row(r) for r in rows.values() if r["game_id"] not in logged and r.get("line") is not None]
 
     week = current_week(schedule, now)
+    team_ats = team_form.recent_ats(history, week[0]) if week else {}
     games = schedule[schedule["season"].eq(week[0]) & schedule["week"].eq(week[1])] if week else schedule.iloc[:0]
     for g in games.to_dict("records"):
         game_id, kickoff = str(g["game_id"]), kickoff_utc(g.get("gameday"), g.get("gametime"))
@@ -355,6 +356,7 @@ def build_payload(schedule, composite=None, previous=None, ledger=(), retired=()
                "captured_utc": now.isoformat(), "snapshot_id": snapshot_id, "locked": False}
         row["recent_wp"] = ({"home": team_wp.get(row["home"]), "away": team_wp.get(row["away"])}
                             if team_wp else shown_wp.get(game_id))
+        row["recent_ats"] = {"home": team_ats.get(row["home"]), "away": team_ats.get(row["away"])}
         line = _finite(g.get("spread_line"))
         if line is not None:
             wp = models.get(game_id)

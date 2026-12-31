@@ -170,6 +170,14 @@ class RecentWinProbabilityTests(unittest.TestCase):
         self.assertEqual(list(wp), ["LAR"])
         self.assertAlmostEqual(wp["LAR"], (.3 * w[0] + .6 * w[1] + .9) / sum(w), places=3)
 
+    def test_against_the_spread_uses_only_this_season(self):
+        games = pd.DataFrame({"season": [2025, 2026, 2026, 2026], "week": [1, 1, 2, 3], "home_team": ["SF", "SF", "LAR", "SF"],
+                              "away_team": ["LAR"] * 2 + ["SF", "LAR"], "margin": [50, 10, 3, -4], "spread_line": [0, 7.0, -2.0, 2.0]})
+        ats = team_form.recent_ats(games, 2026)                     # 49ers: +3, -5, -6
+        w = [0.5 ** (2 / team_form.HALF_LIFE), 0.5 ** (1 / team_form.HALF_LIFE), 1]
+        self.assertAlmostEqual(ats["SF"], (3 * w[0] - 5 * w[1] - 6) / sum(w), places=1)
+        self.assertEqual(ats["LAR"], -ats["SF"])
+
     def test_figures_survive_a_refresh_and_never_move_the_price(self):
         before = sp.build_payload(schedule(), now="2026-12-13T12:00:00+00:00")[0]
         teams = {t: .5 for g in before["games"] for t in (g["home"], g["away"])}
