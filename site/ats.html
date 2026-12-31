@@ -235,7 +235,7 @@ tr.here td{background:var(--accent-soft)}
   <section id="compare" hidden>
   <h2>Past covers vs Kalshi cost</h2>
   <p class="small">How often all past favourites and underdogs at the same closing line covered, since 2001; not these two teams’ own records. Cost includes the fee. A past rate above the cost is not a pick; <span class="pill pick">green</span> means it clears the margin of error and this page’s own chance agrees.</p>
-  <p class="small">Context, not signals; both cover this season, weighted to recent games. <b>Recent win prob.</b> is average in-game win probability; the better team covered 50.1% of past games. <b>Recent vs spread</b> is points above or below the closing spread; the better team covered 49.7%.</p>
+  <p class="small">Context, not signals; both cover this season, weighted to recent games. <b>Recent win prob.</b> is average in-game win probability; the better team covered 50.1% of past games. <b>Beating or missing the spread</b> is the average points better or worse than the closing spread; the better team covered 49.7%.</p>
   <div id="compare-games"></div>
   </section>
 
@@ -508,7 +508,8 @@ tr.here td{background:var(--accent-soft)}
     return '<details class="card week"' + (i ? "" : " open") + "><summary>" + esc(g.away + " @ " + g.home) + ' <span class="note">' + esc(team(g, fav)) + " " + spread(own(g, fav, g.line)) +
       '</span> <span class="' + (past.games < FEW ? "pill L" : "note") + '">' + past.games + " past game" + (past.games === 1 ? "" : "s") + (past.games < FEW ? ", too few" : "") + "</span>" +
       form(g, sides, "Recent win prob.", g.recent_wp, function (v) { return Math.round(100 * v) + "%"; }) +
-      form(g, sides, "Recent vs spread", g.recent_ats, edgeText) + '</summary><div class="scroll"><table class="tnum ladder"><thead><tr><th>Kalshi line</th>' +
+      form(g, sides, "Recently", g.recent_ats, function (v) {
+        return Math.abs(v) < 0.05 ? "matching the spread" : (v > 0 ? "beating" : "missing") + " spread by " + Math.abs(v).toFixed(1); }) + '</summary><div class="scroll"><table class="tnum ladder"><thead><tr><th>Kalshi line</th>' +
       sides.map(function (s, n) { return '<th class="num">' + (g.line ? ["Fav", "Dog"] : ["Home", "Away"])[n] + ' covered</th><th class="num">' + esc(team(g, s)) + " cost</th>"; }).join("") +
       "</tr></thead><tbody>" + body + "</tbody></table></div></details>";
   }
