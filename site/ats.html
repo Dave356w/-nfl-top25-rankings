@@ -181,6 +181,7 @@ tr.here td{background:var(--accent-soft)}
 .ladder th{padding:8px; white-space:normal; vertical-align:bottom}
 .ladder small{display:block; font-size:11.5px; font-weight:400; color:var(--ink-3)}
 .ladder td.value{font-weight:700; background:var(--good-soft); color:var(--good)}
+.ladder td.gap{font-weight:700; background:var(--accent-soft)}
 .ladder td.few{color:var(--ink-3)}
 .ladder tr.near td{border-top:2px solid var(--ink-3)}
 #weeks .card{margin-bottom:8px}
@@ -234,7 +235,7 @@ tr.here td{background:var(--accent-soft)}
 
   <section id="compare" hidden>
   <h2>Past covers vs Kalshi cost</h2>
-  <p class="small">How often all past favourites and underdogs at the same closing line covered, since 2001; not these two teams’ own records. Cost includes the fee. A past rate above the cost is not a pick; <span class="pill pick">green</span> means it clears the margin of error and this page’s own chance agrees.</p>
+  <p class="small">How often all past favourites and underdogs at the same closing line covered, since 2001; not these two teams’ own records. Cost includes the fee. <b>Blue</b> is each side’s biggest gap of past rate over cost, with its margin of error (±). A gap smaller than its ± can easily be chance, so it is not a pick. <span class="pill pick">green</span> means it clears the margin of error and this page’s own chance agrees.</p>
   <p class="small">Context, not signals; both cover this season, weighted to recent games. <b>Recent win prob.</b> is average in-game win probability; the better team covered 50.1% of past games. <b>Beating or missing the spread</b> is the average points better or worse than the closing spread; the better team covered 49.7%.</p>
   <div id="compare-games"></div>
   </section>
@@ -491,18 +492,28 @@ tr.here td{background:var(--accent-soft)}
     var hits = {}; past.covered.forEach(function (r) { hits[r[0]] = r[1]; });
     var rows = g.kalshi.map(function (r) { return {line: r[0], laid: -own(g, fav, r[0])}; })
       .filter(function (r) { return r.laid in hits && chances(g, fav, -r.laid); }).sort(function (a, b) { return a.laid - b.laid; });
+    // Past rate minus cost, in points; the best positive one on each side is highlighted.
+    function rate(n, r) { return (n ? past.games - hits[r.laid] : hits[r.laid]) / past.games; }
+    var top = sides.map(function (s, n) {
+      if (past.games < FEW) return null;
+      return rows.reduce(function (best, r) {
+        var p = listed(g, s, own(g, s, r.line)), gap = p === null ? 0 : 100 * (rate(n, r) - kalshiCost(p));
+        return gap > (best ? best.gap : 0) ? {line: r.line, gap: gap, margin: 200 * Math.sqrt(rate(n, r) * (1 - rate(n, r)) / past.games)} : best;
+      }, null);
+    });
     var body = rows.map(function (r) {
       var near = !atLine && r.laid >= Math.abs(g.line);
       if (near) atLine = true;
       return "<tr" + (near ? ' class="near"' : "") + "><td>" + sides.map(function (s, n) {
         return (n ? "<small>" : "<b>") + esc(team(g, s)) + " " + spread(own(g, s, r.line)) + (n ? "</small>" : "</b>"); }).join("") + "</td>" +
         sides.map(function (s, n) {
-          var won = n ? past.games - hits[r.laid] : hits[r.laid], p = listed(g, s, own(g, s, r.line)), rate = won / past.games;
+          var won = n ? past.games - hits[r.laid] : hits[r.laid], p = listed(g, s, own(g, s, r.line)), share = rate(n, r);
+          var gap = top[n] && top[n].line === r.line ? top[n] : null;
           // Past rates alone picked losers in the replay, so green needs the priced chance to agree.
           var on = p !== null && past.games >= FEW && edge(chances(g, s, own(g, s, r.line)), p) >= THIN &&
-            rate - kalshiCost(p) > 2 * Math.sqrt(rate * (1 - rate) / past.games) ? " value" : "";
-          return '<td class="num' + on + (past.games < FEW ? " few" : "") + '">' + (past.games < FEW ? won + " of " + past.games + (past.games ? "<small>" + Math.round(100 * rate) + "%</small>" : "") : Math.round(100 * rate) + "%<small>" + won + " of " + past.games + "</small>") +
-            '</td><td class="num' + on + '">' + (p === null ? "—" : cents(kalshiCost(p)) + "<small>price " + cents(p) + "</small>") + "</td>";
+            share - kalshiCost(p) > 2 * Math.sqrt(share * (1 - share) / past.games) ? " value" : gap ? " gap" : "";
+          return '<td class="num' + on + (past.games < FEW ? " few" : "") + '">' + (past.games < FEW ? won + " of " + past.games + (past.games ? "<small>" + Math.round(100 * share) + "%</small>" : "") : Math.round(100 * share) + "%<small>" + won + " of " + past.games + "</small>") +
+            '</td><td class="num' + on + '">' + (p === null ? "—" : cents(kalshiCost(p)) + "<small>price " + cents(p) + "</small>" + (gap ? "<small>" + edgeText(gap.gap) + " ±" + Math.round(gap.margin) + "</small>" : "")) + "</td>";
         }).join("") + "</tr>";
     }).join("");
     return '<details class="card week"' + (i ? "" : " open") + "><summary>" + esc(g.away + " @ " + g.home) + ' <span class="note">' + esc(team(g, fav)) + " " + spread(own(g, fav, g.line)) +
