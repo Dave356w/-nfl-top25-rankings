@@ -240,7 +240,17 @@ def cover_history(history: pd.DataFrame) -> list[dict]:
     return out
 
 
-def best_kalshi(row: dict, sides=("home", "away")) -> dict | None:
+def same_line_history(history: pd.DataFrame, line: float) -> dict:
+    """Past games at exactly this closing line with the favourite at the same
+    venue: how many there were, and in how many the favourite covered each
+    half point. Shown as counts because many lines have few games."""
+    games = history[history["spread_line"] == line]
+    won_by = (games["margin"] * (1 if line >= 0 else -1)).to_numpy()
+    start = np.floor(abs(line)) + 0.5
+    return {"games": len(games), "covered": [[float(at), int((won_by > at).sum())] for at in np.arange(start - 8, start + 8)]}
+
+
+def best_kalshi(row: dict) -> dict | None:
     """The Kalshi price with the largest edge for one game: win chance minus the
     break-even chance after the fee. It is the best one there is, so it can be
     negative, and picking the best of about ten prices favours our own errors."""
@@ -250,7 +260,7 @@ def best_kalshi(row: dict, sides=("home", "away")) -> dict | None:
         if abs(line - row["line"]) > BEST_REACH or line not in ladder:
             continue
         for side, price, chance in (("home", home_price, ladder[line][0]), ("away", away_price, ladder[line][1])):
-            if price is None or side not in sides:
+            if price is None:
                 continue
             edge = 100 * (chance - kalshi.cost(price))
             if abs(edge) <= MAX_EDGE and (best is None or edge > best["edge"]):
@@ -295,7 +305,7 @@ def current_week(schedule: pd.DataFrame, now) -> tuple[int, int] | None:
 
 # ---------------------------------------------------------------- payload
 def _ledger_row(row: dict) -> dict:
-    return {k: v for k, v in row.items() if k not in ("locked", "ladder", "kalshi", "kalshi_team_best", "result", "home_margin")}
+    return {k: v for k, v in row.items() if k not in ("locked", "ladder", "kalshi", "same_line", "result", "home_margin")}
 
 
 def retired_rows(previous: dict | None, ledger, now) -> list[dict]:
@@ -348,7 +358,7 @@ def build_payload(schedule, composite=None, previous=None, ledger=(), retired=()
             if kalshi_markets:
                 row["kalshi"] = kalshi.spreads(kalshi_markets, row["home"], row["away"], kickoff)
                 row["kalshi_best"] = best_kalshi(row)
-                row["kalshi_team_best"] = {side: best_kalshi(row, (side,)) for side in ("home", "away")}
+                row["same_line"] = same_line_history(history, line)
         rows[game_id] = row
 
     current = sorted((r for r in rows.values() if week and (r["season"], r["week"]) == week),

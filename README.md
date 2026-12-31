@@ -214,12 +214,15 @@ Each game freezes at the last publish before kickoff and is appended once to
 `site/data/ats/pricing_ledger.jsonl`, even if the page has moved to the next
 week. A failure in this step leaves only this page stale.
 
-**Cover chance vs Kalshi cost.** Every Kalshi spread for each game, with both
-teams' chance beside the cost after the fee. The small "past" figure is the raw
-cover rate for favourites of that size since 2001 (`cover_history`), also shown
-as its own table. Edges use the priced chance, not the raw rate: predicting
-2012-2026 covers from earlier seasons only, it had the lower log loss (0.680
-against 0.683).
+**Past covers vs Kalshi cost.** Every Kalshi spread for each game beside how
+often teams in the same spot covered it: exactly the same closing line, with the
+favourite at the same venue, since 2001. Lines with under 50 such games show
+counts only. These rates are for comparison, not picks. Predicting 2012-2026
+covers from earlier seasons, they had a higher log loss than the priced chance
+(0.690 against 0.680). In the 2026 week 10-16 replay, best prices they rated 4+
+points too cheap won 8 of 28 with 13.3 needed. A cell turns green only when the
+rate clears twice its standard error and the priced chance also has a 4 point
+edge.
 
 **Best on Kalshi record.** Each frozen game keeps its best Kalshi price: the
 largest edge after the fee within 3 points of the line, even if negative. The
