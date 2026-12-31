@@ -320,12 +320,13 @@ def retired_rows(previous: dict | None, ledger, now) -> list[dict]:
 
 
 def build_payload(schedule, composite=None, previous=None, ledger=(), retired=(), now=None, snapshot_id=None,
-                  kalshi_markets=None, kalshi_replay=()):
+                  kalshi_markets=None, kalshi_replay=(), team_wp=None):
     """Return (payload, new ledger rows).
 
     A row freezes at the last publish before its kickoff. Every frozen row not
     yet in the ledger is logged, including one from a week the page has already
-    left, and a game first seen after kickoff never gets a row.
+    left, and a game first seen after kickoff never gets a row. `team_wp` is
+    context only; without it, a game keeps the figures it last had.
     """
     now = pd.Timestamp(now or datetime.now(timezone.utc))
     now = now.tz_localize("UTC") if now.tzinfo is None else now.tz_convert("UTC")
@@ -338,6 +339,7 @@ def build_payload(schedule, composite=None, previous=None, ledger=(), retired=()
 
     rows = {r["game_id"]: dict(r, locked=True) for r in (previous or {}).get("games", [])
             if r.get("model") == MODEL_NAME and pd.Timestamp(r["kickoff_utc"]) <= now}
+    shown_wp = {r["game_id"]: r.get("recent_wp") for r in (previous or {}).get("games", [])}
     logged = {r["game_id"] for r in ledger}
     new_rows = [_ledger_row(r) for r in rows.values() if r["game_id"] not in logged and r.get("line") is not None]
 
@@ -351,6 +353,8 @@ def build_payload(schedule, composite=None, previous=None, ledger=(), retired=()
                "season": int(g["season"]), "week": int(g["week"]), "kickoff_utc": kickoff.isoformat(),
                "home": g["home_team"], "away": g["away_team"], "line": None, "pick": None,
                "captured_utc": now.isoformat(), "snapshot_id": snapshot_id, "locked": False}
+        row["recent_wp"] = ({"home": team_wp.get(row["home"]), "away": team_wp.get(row["away"])}
+                            if team_wp else shown_wp.get(game_id))
         line = _finite(g.get("spread_line"))
         if line is not None:
             wp = models.get(game_id)
@@ -409,7 +413,8 @@ def write_outputs(payload, new_rows, directory) -> None:
         writer.writerows(payload["games"])
 
 
-def publish(directory, schedule, composite=None, now=None, snapshot_id=None, kalshi_markets=None) -> tuple[dict, int]:
+def publish(directory, schedule, composite=None, now=None, snapshot_id=None, kalshi_markets=None,
+            team_wp=None) -> tuple[dict, int]:
     """Rebuild the page's files in `directory` from what it last published."""
     directory = Path(directory)
     path = directory / "latest.json"
@@ -420,7 +425,7 @@ def publish(directory, schedule, composite=None, now=None, snapshot_id=None, kal
     payload, new_rows = build_payload(
         schedule, composite, previous, read_ledger(directory / "pricing_ledger.jsonl"),
         retired + late, stamp, snapshot_id, kalshi_markets,
-        read_ledger(directory / "kalshi_replay_2026.jsonl"))
+        read_ledger(directory / "kalshi_replay_2026.jsonl"), team_wp)
     append_ledger(directory / "ledger.jsonl", late)
     write_outputs(payload, new_rows, directory)
     return payload, len(new_rows)

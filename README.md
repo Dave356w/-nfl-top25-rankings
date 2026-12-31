@@ -225,6 +225,12 @@ game's best price by past rate won 41 of 103 with 51.3 needed. A cell turns gree
 rate clears twice its standard error and the priced chance also has a 4 point
 edge.
 
+**Recent win probability.** `pipeline/team_form.py` averages each team's in-game
+win probability over the season to date (nflverse play-by-play, half-life four
+games, at least three games). It is context and never changes a price: over
+2006-2026 the team with the better figure covered 50.1% of 4,427 games, and 48.3%
+when the difference was in the largest third.
+
 **Best on Kalshi record.** Each frozen game keeps its best Kalshi price: the
 largest edge after the fee within 3 points of the line, even if negative. The
 record is one contract per game, read against the wins needed to pay for them,

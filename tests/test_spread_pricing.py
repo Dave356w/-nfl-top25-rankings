@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from pipeline import kalshi, spread_pricing as sp  # noqa: E402
+from pipeline import kalshi, spread_pricing as sp, team_form  # noqa: E402
 
 
 def history(n=3000):
@@ -159,6 +159,25 @@ class KalshiRecordTests(unittest.TestCase):
         self.assertEqual((rec["wins"], rec["losses"]), (1, 1))
         self.assertAlmostEqual(rec["return"], (1 - cost) / cost, places=4)
         self.assertIsNone(sp.kalshi_record(sp.grade_kalshi(rows, schedule()))["return"])   # not final
+
+
+class RecentWinProbabilityTests(unittest.TestCase):
+    def test_weights_recent_games_and_needs_three(self):
+        games = pd.DataFrame({"week": [3, 1, 2], "home_team": ["LA", "LA", "SF"], "away_team": ["SF", "ARI", "LA"],
+                              "home_wp": [0.9, 0.3, 0.4]})        # Rams: .3, .6, .9
+        wp = team_form.recent_wp(games)
+        w = [0.5 ** (2 / team_form.HALF_LIFE), 0.5 ** (1 / team_form.HALF_LIFE), 1]
+        self.assertEqual(list(wp), ["LAR"])
+        self.assertAlmostEqual(wp["LAR"], (.3 * w[0] + .6 * w[1] + .9) / sum(w), places=3)
+
+    def test_figures_survive_a_refresh_and_never_move_the_price(self):
+        before = sp.build_payload(schedule(), now="2026-12-13T12:00:00+00:00")[0]
+        teams = {t: .5 for g in before["games"] for t in (g["home"], g["away"])}
+        first = sp.build_payload(schedule(), now="2026-12-13T12:00:00+00:00", team_wp=teams)[0]
+        again = sp.build_payload(schedule(), previous=first, now="2026-12-13T12:00:00+00:00")[0]
+        self.assertEqual(again["games"][0]["recent_wp"], {"home": .5, "away": .5})
+        for key in ("margin", "pick", "ladder"):
+            self.assertEqual(first["games"][0].get(key), before["games"][0].get(key))
 
 
 class PayloadTests(unittest.TestCase):
