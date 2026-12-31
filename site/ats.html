@@ -176,6 +176,15 @@ details summary{cursor:pointer; color:var(--ink-2); font-size:14px; padding:12px
 .split i{display:block; border-radius:3px; min-width:0}
 .split .c{background:var(--accent)} .split .p{background:var(--ink-3)} .split .m{background:var(--line)}
 tr.here td{background:var(--accent-soft)}
+.ladder{table-layout:fixed}
+.ladder td{padding:7px 8px; white-space:nowrap}
+.ladder th{padding:8px; white-space:normal; vertical-align:bottom}
+.ladder small{display:block; font-size:11.5px; font-weight:400; color:var(--ink-3)}
+.ladder td.best{font-weight:700; background:var(--accent-soft)}
+.ladder td.best.value{background:var(--good-soft); color:var(--good)}
+.ladder tr.far td{color:var(--ink-3)}
+.ladder tr.near td{border-top:2px solid var(--ink-3)}
+#compare-games summary b{white-space:nowrap; color:var(--ink)}
 #weeks .card{margin-bottom:8px}
 #weeks td{white-space:nowrap}
 @media (max-width:640px){
@@ -183,6 +192,9 @@ tr.here td{background:var(--accent-soft)}
   .fields .wide{grid-column:1 / -1}
   #weeks td, #weeks th{padding:8px 6px; font-size:13px; letter-spacing:0}
   #weeks th{font-size:11px}
+  .ladder td, .ladder th{padding:7px 5px; font-size:13px; letter-spacing:0}
+  .ladder th{font-size:11px}
+  #history td, #history th{padding:8px 6px; font-size:13px; letter-spacing:0}
   #slate thead{display:none}
   #slate, #slate tbody, #slate tr{display:block}
   #slate tr{padding:12px 14px; border-bottom:1px solid var(--line)}
@@ -222,6 +234,21 @@ tr.here td{background:var(--accent-soft)}
   <main id="main" hidden>
   <section class="stats" id="stats"></section>
 
+  <section id="compare" hidden>
+  <h2>Cover chance vs Kalshi cost <span class="note" id="compare-note"></span></h2>
+  <p class="small"><b>Bold</b> is each team’s best value within 3 points of the line; <span class="pill pick">green</span> beats its cost by <span id="compare-thin"></span>+ points. Cost includes the fee.</p>
+  <div id="compare-games"></div>
+  </section>
+
+  <section id="history" hidden>
+  <h2>How often favourites cover <span class="note" id="history-note"></span></h2>
+  <div class="card"><div class="scroll"><table class="tnum">
+    <thead id="history-cols"></thead>
+    <tbody id="history-rows"></tbody>
+  </table></div></div>
+  <p class="small">By closing line. For the underdog, subtract from 100.</p>
+  </section>
+
   <h2>Check a line <span class="note" id="check-note">enter what your book offers</span></h2>
   <div class="card check">
     <div class="fields">
@@ -251,7 +278,7 @@ tr.here td{background:var(--accent-soft)}
 
   <section id="results" hidden>
   <h2>Best on Kalshi, game by game</h2>
-  <p class="small">The best Kalshi price for each game at the last update before kickoff, win or lose, even when its edge was negative. Replay rows use Kalshi’s last hourly price before kickoff and were worked out after the games, so they are a check, not a track record.</p>
+  <p class="small">One best price per game, win or lose, even with a negative edge. Replay rows were worked out after the games, so they are not a track record.</p>
   <div id="weeks"></div>
   </section>
 
@@ -452,6 +479,50 @@ tr.here td{background:var(--accent-soft)}
     el("ladder").innerHTML = rows.join("");
   }
 
+  function favourite(g) { return g.line >= 0 ? "home" : "away"; }
+  function band(history, size) { return history.filter(function (b) { return size >= b.from && size <= b.to; })[0]; }
+  function covered(b, laid) {
+    var row = b && b.covers.filter(function (r) { return r[0] === laid; })[0];
+    return row ? row[1] : null;
+  }
+  // One game: every Kalshi spread, with each team's chance beside what it costs.
+  function compareGame(g, i, history) {
+    var fav = favourite(g), sides = [fav, fav === "home" ? "away" : "home"], best = g.kalshi_team_best || {};
+    var past = band(history, Math.abs(g.line)), atLine = false;
+    var rows = g.kalshi.map(function (r) { return {line: r[0], laid: -own(g, fav, r[0])}; })
+      .filter(function (r) { return chances(g, fav, -r.laid); }).sort(function (a, b) { return a.laid - b.laid; });
+    var body = rows.map(function (r) {
+      var cls = Math.abs(r.line - g.line) > 3 ? "far" : "";
+      if (!atLine && r.laid >= Math.abs(g.line)) { atLine = true; cls += " near"; }
+      return '<tr class="' + cls + '"><td>' + sides.map(function (s, n) {
+        return (n ? "<small>" : "<b>") + esc(team(g, s)) + " " + spread(own(g, s, r.line)) + (n ? "</small>" : "</b>"); }).join("") + "</td>" +
+        sides.map(function (s, n) {
+          var c = chances(g, s, own(g, s, r.line)), p = listed(g, s, own(g, s, r.line)), h = covered(past, r.laid), b = best[s];
+          var on = b && b.line === r.line ? " best" + (b.edge >= THIN ? " value" : "") : "";
+          return '<td class="num' + on + '">' + pct(c[0]) + (h === null ? "" : "<small>past " + Math.round(100 * (n ? 1 - h : h)) + "%</small>") +
+            '</td><td class="num' + on + '">' + (p === null ? "—" : cents(kalshiCost(p)) + "<small>price " + cents(p) + "</small>") + "</td>";
+        }).join("") + "</tr>";
+    }).join("");
+    var top = sides.map(function (s) { return best[s] ? "<span class=\"note\"><b>" + esc(team(g, s)) + " " + spread(own(g, s, best[s].line)) + "</b> " + edgeText(best[s].edge) + "</span>" : ""; }).join("");
+    return '<details class="card week"' + (i ? "" : " open") + "><summary>" + esc(g.away + " @ " + g.home) + ' <span class="note">' + esc(team(g, fav)) + " " + spread(own(g, fav, g.line)) + "</span>" + top +
+      '</summary><div class="scroll"><table class="tnum ladder"><thead><tr><th>Kalshi line</th>' +
+      sides.map(function (s) { return '<th class="num">' + esc(team(g, s)) + ' covers</th><th class="num">' + esc(team(g, s)) + " cost</th>"; }).join("") +
+      "</tr></thead><tbody>" + body + "</tbody></table></div></details>";
+  }
+  function drawCompare(open, history) {
+    var listedGames = open.filter(function (g) { return (g.kalshi || []).length; });
+    el("compare").hidden = !listedGames.length;
+    el("compare-thin").textContent = THIN;
+    el("compare-note").textContent = "numbers beside each team are its best edge, in points";
+    el("compare-games").innerHTML = listedGames.map(function (g, i) { return compareGame(g, i, history); }).join("");
+    el("history").hidden = !history.length;
+    var lines = [2.5, 3.5, 6.5, 7.5, 10.5];
+    el("history-cols").innerHTML = "<tr><th>Line</th>" + lines.map(function (l) { return '<th class="num">' + spread(-l) + "</th>"; }).join("") + '<th class="num">Games</th></tr>';
+    el("history-rows").innerHTML = history.map(function (b) {
+      return "<tr><td><b>" + spread(-b.from) + (b.to === b.from ? "" : b.to > 50 ? " or more" : " to " + spread(-b.to)) + "</b></td>" + lines.map(function (l) {
+        return '<td class="num">' + Math.round(100 * covered(b, l)) + "%</td>"; }).join("") + '<td class="num">' + b.games.toLocaleString() + "</td></tr>"; }).join("");
+  }
+
   function slateRow(g) {
     function td(k, v) { return '<td data-k="' + k + '"><span>' + v + "</span></td>"; }
     var name = "<b>" + esc(g.away) + " @ " + esc(g.home) + "</b>";
@@ -514,6 +585,8 @@ tr.here td{background:var(--accent-soft)}
     el("stats").innerHTML = cards.map(function (c) {
       return '<div class="stat"><div class="k">' + c[0] + '</div><div class="v">' + c[1] + '</div><div class="n">' + c[2] + "</div></div>"; }).join("");
     drawResults(d.kalshi_results || []);
+    drawCompare(open, d.cover_history || []);
+    el("history-note").textContent = "every game since " + d.method.first_season;
 
     el("week-note").textContent = "“Pick at −110 from” is the worst spread that still beats the price; Kalshi edges are in points of win chance, after the fee";
     el("games").innerHTML = d.games.length ? d.games.map(slateRow).join("") : '<tr><td colspan="7">No regular-season games waiting.</td></tr>';

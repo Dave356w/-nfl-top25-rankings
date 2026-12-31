@@ -111,6 +111,7 @@ class KalshiTests(unittest.TestCase):
         _, new = sp.build_payload(schedule(monday_final=True), previous=first, now="2026-12-15T11:32:00Z")
         self.assertNotIn("kalshi", new[0])
         self.assertEqual(new[0]["kalshi_best"], first["games"][0]["kalshi_best"])
+        self.assertNotIn("kalshi_team_best", new[0])
         without, _ = sp.build_payload(schedule(), now="2026-12-14T11:00:00Z")
         self.assertIsNone(without["kalshi_captured_utc"])
 
@@ -127,6 +128,19 @@ class KalshiRecordTests(unittest.TestCase):
                  for line, *prices in row["kalshi"] for i, (side, price) in enumerate(zip(("home", "away"), prices))}
         self.assertEqual((best["side"], best["line"]), max(edges, key=edges.get))
         self.assertAlmostEqual(best["edge"], max(edges.values()), places=1)
+
+    def test_each_team_has_its_own_best(self):
+        row, _ = self.row([[2.5, 0.60, 0.49], [3.5, 0.50, 0.57]])
+        teams = [sp.best_kalshi(row, (side,)) for side in ("home", "away")]
+        self.assertEqual([b["side"] for b in teams], ["home", "away"])
+        self.assertIn(sp.best_kalshi(row), teams)
+
+    def test_cover_history_is_from_the_favourites_side(self):
+        games = pd.DataFrame({"spread_line": [7.0, -7.0, 7.0, -7.0, 0.0], "margin": [10, -4, -3, -7, 9]})
+        band, = sp.cover_history(games)                 # favourites won by 10, 4, -3 and 7
+        covers = dict(map(tuple, band["covers"]))
+        self.assertEqual((band["from"], band["games"]), (7, 4))
+        self.assertEqual([covers[at] for at in (-3.5, 3.5, 6.5, 7.5)], [1.0, .75, .5, .25])
 
     def test_far_lines_missing_and_impossible_prices_are_left_out(self):
         self.assertIsNone(sp.best_kalshi(self.row([[6.5, 0.20, 0.20], [3.5, 0.10, None]])[0]))
