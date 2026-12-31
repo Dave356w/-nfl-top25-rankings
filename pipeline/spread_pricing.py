@@ -47,6 +47,8 @@ MAX_EDGE = 8.0             # a bigger edge, in points of win chance, is a stale 
 ERROR_POINTS = 4.0         # the largest miss of step 2 for favourites or underdogs in `calibration`
 LADDER_REACH = 7.0         # points either side of the market line
 CALIBRATION_MOVES = (-3.0, -2.0, -1.0, -0.5, 0.0, 0.5, 1.0, 2.0, 3.0)
+HISTORY_BANDS = ((0.5, 2.5), (3, 3), (3.5, 3.5), (4, 5.5), (6, 6.5), (7, 7), (7.5, 9.5), (10, 10), (10.5, 13.5), (14, 99))
+HISTORY_LINES = np.arange(-6.5, 24.5)   # points the favourite lays; Kalshi spreads are half points
 STALE_GAME = timedelta(days=3)
 MAX_MARGIN = 80
 MARGINS = np.arange(-MAX_MARGIN, MAX_MARGIN + 1)
@@ -223,7 +225,22 @@ def price_game(line, home_odds, away_odds, fit, weight=0.0, model=None) -> dict:
     }
 
 
-def best_kalshi(row: dict) -> dict | None:
+def cover_history(history: pd.DataFrame) -> list[dict]:
+    """How often favourites of each size covered each half-point line. Raw
+    counts, shown beside the priced chance rather than used for it."""
+    games = history[history["spread_line"] != 0]
+    size = games["spread_line"].abs().to_numpy()
+    won_by = (np.sign(games["spread_line"]) * games["margin"]).to_numpy()
+    out = []
+    for low, high in HISTORY_BANDS:
+        band = won_by[(size >= low) & (size <= high)]
+        if len(band):
+            out.append({"from": low, "to": high, "games": len(band),
+                        "covers": [[float(line), round(float((band > line).mean()), 4)] for line in HISTORY_LINES]})
+    return out
+
+
+def best_kalshi(row: dict, sides=("home", "away")) -> dict | None:
     """The Kalshi price with the largest edge for one game: win chance minus the
     break-even chance after the fee. It is the best one there is, so it can be
     negative, and picking the best of about ten prices favours our own errors."""
@@ -233,7 +250,7 @@ def best_kalshi(row: dict) -> dict | None:
         if abs(line - row["line"]) > BEST_REACH or line not in ladder:
             continue
         for side, price, chance in (("home", home_price, ladder[line][0]), ("away", away_price, ladder[line][1])):
-            if price is None:
+            if price is None or side not in sides:
                 continue
             edge = 100 * (chance - kalshi.cost(price))
             if abs(edge) <= MAX_EDGE and (best is None or edge > best["edge"]):
@@ -278,7 +295,7 @@ def current_week(schedule: pd.DataFrame, now) -> tuple[int, int] | None:
 
 # ---------------------------------------------------------------- payload
 def _ledger_row(row: dict) -> dict:
-    return {k: v for k, v in row.items() if k not in ("locked", "ladder", "kalshi", "result", "home_margin")}
+    return {k: v for k, v in row.items() if k not in ("locked", "ladder", "kalshi", "kalshi_team_best", "result", "home_margin")}
 
 
 def retired_rows(previous: dict | None, ledger, now) -> list[dict]:
@@ -331,6 +348,7 @@ def build_payload(schedule, composite=None, previous=None, ledger=(), retired=()
             if kalshi_markets:
                 row["kalshi"] = kalshi.spreads(kalshi_markets, row["home"], row["away"], kickoff)
                 row["kalshi_best"] = best_kalshi(row)
+                row["kalshi_team_best"] = {side: best_kalshi(row, (side,)) for side in ("home", "away")}
         rows[game_id] = row
 
     current = sorted((r for r in rows.values() if week and (r["season"], r["week"]) == week),
@@ -354,6 +372,7 @@ def build_payload(schedule, composite=None, previous=None, ledger=(), retired=()
         },
         "kalshi_captured_utc": now.isoformat() if any(r.get("kalshi") for r in current if not r["locked"]) else None,
         "calibration": calibration(history),
+        "cover_history": cover_history(history),
         "games": current,
         "pick_record": dict(record(r.get("result") for r in graded if r.get("result")),
                             games_priced=len(graded)),
