@@ -214,12 +214,24 @@ Each game freezes at the last publish before kickoff and is appended once to
 `site/data/ats/pricing_ledger.jsonl`, even if the page has moved to the next
 week. A failure in this step leaves only this page stale.
 
-**Cover chance vs Kalshi cost.** Every Kalshi spread for each game, with both
-teams' chance beside the cost after the fee. The small "past" figure is the raw
-cover rate for favourites of that size since 2001 (`cover_history`), also shown
-as its own table. Edges use the priced chance, not the raw rate: predicting
-2012-2026 covers from earlier seasons only, it had the lower log loss (0.680
-against 0.683).
+**Past covers vs Kalshi cost.** Every Kalshi spread for each game beside how
+often teams in the same spot covered it: exactly the same closing line, as favourite or
+underdog, since 2001. Home and away are pooled because the line already prices
+the venue, and splitting them predicted worse (log loss 0.690 against 0.686). Lines with under 50 such games show
+counts only. These rates are for comparison, not picks. Predicting 2012-2026
+covers from earlier seasons, they had a higher log loss than the priced chance
+(0.686 against 0.680). In the 2026 week 10-16 replay, taking each
+game's best price by past rate won 41 of 103 with 51.3 needed. A cell turns green only when the
+rate clears twice its standard error and the priced chance also has a 4 point
+edge.
+
+**Recent form.** `pipeline/team_form.py` averages each team's in-game
+win probability over the season to date (nflverse play-by-play, half-life four
+games, at least three games). It is context and never changes a price: over
+2006-2026 the team with the better figure covered 50.1% of 4,427 games, and 48.3%
+when the difference was in the largest third. The same average of final margin
+minus closing spread is shown too: over 2001-2026 the better team covered 49.7%
+of about 5,450 games, and 47.5% (+/- 2.3) in the largest third.
 
 **Best on Kalshi record.** Each frozen game keeps its best Kalshi price: the
 largest edge after the fee within 3 points of the line, even if negative. The
@@ -355,6 +367,12 @@ these times are approximate. This workflow also runs on relevant code pushes.
 their respective inputs. Every workflow runs `run_synced.py`, preparing the
 feeds once and publishing Rankings, My lineup and Showdown with one
 `snapshot_id`. Scheduled refreshes are centralized to avoid duplicate runs.
+
+`.github/workflows/kalshi_refresh.yml` runs `run_kalshi.py` every 30 minutes to
+refresh only `ats.html`. It acts only when a game starts within 6 hours and the
+prices are at least 20 minutes old, so each game freezes close to kickoff even
+when GitHub starts jobs hours late. If Kalshi or nflverse is down, it leaves
+the page alone. Run it by hand to refresh at any time.
 
 ## Layout
 

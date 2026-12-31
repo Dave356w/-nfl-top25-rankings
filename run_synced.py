@@ -23,6 +23,7 @@ from pipeline import notebook as nb
 from pipeline import showdown
 from pipeline import projection_archive
 from pipeline import ats_research, kalshi, spread_pricing
+from pipeline import team_form
 import run_daily
 import run_lineup
 import run_showdown
@@ -352,6 +353,11 @@ def _publish_spread_pricing(built: dict, directory: Path) -> None:
         except (OSError, ValueError) as error:  # the page works without them
             print(f"Kalshi prices unavailable: {error}", file=sys.stderr)
             markets = None
+        try:
+            team_wp = team_form.recent_wp(team_form.load_games(last))
+        except Exception as error:  # context only; the page keeps the last figures
+            print(f"Recent win probability unavailable: {error}", file=sys.stderr)
+            team_wp = None
         payload, logged = spread_pricing.publish(
             directory,
             ats_research.load_schedule(range(spread_pricing.FIRST_SEASON, last + 1)),
@@ -359,6 +365,7 @@ def _publish_spread_pricing(built: dict, directory: Path) -> None:
             now=built["generated_at"],
             snapshot_id=built["snapshot_id"],
             kalshi_markets=markets,
+            team_wp=team_wp,
         )
         print(f"Spread pricing page: {len(payload['games'])} game(s), "
               f"{logged} newly locked row(s) logged.")

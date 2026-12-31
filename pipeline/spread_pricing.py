@@ -28,7 +28,7 @@ import numpy as np
 import pandas as pd
 from scipy.special import ndtr
 
-from pipeline import kalshi
+from pipeline import kalshi, team_form
 from pipeline.ats_research import (
     MARGIN_WP, MODEL_NAME as RETIRED_MODEL, _finite, _grade_ledger, append_ledger,
     grade, implied_margin, kickoff_utc, read_ledger, record,
@@ -240,7 +240,18 @@ def cover_history(history: pd.DataFrame) -> list[dict]:
     return out
 
 
-def best_kalshi(row: dict, sides=("home", "away")) -> dict | None:
+def same_line_history(history: pd.DataFrame, line: float) -> dict:
+    """Past games at exactly this closing line: how many there were, and in how
+    many the favourite covered each half point. Home and away favourites are
+    pooled, since the line already prices the venue and splitting them
+    predicted worse. In a pick'em the home team stands in for the favourite."""
+    games = history[history["spread_line"].abs() == abs(line)]
+    won_by = (games["margin"] * np.where(games["spread_line"] >= 0, 1, -1)).to_numpy()
+    start = np.floor(abs(line)) + 0.5
+    return {"games": len(games), "covered": [[float(at), int((won_by > at).sum())] for at in np.arange(start - 8, start + 8)]}
+
+
+def best_kalshi(row: dict) -> dict | None:
     """The Kalshi price with the largest edge for one game: win chance minus the
     break-even chance after the fee. It is the best one there is, so it can be
     negative, and picking the best of about ten prices favours our own errors."""
@@ -250,7 +261,7 @@ def best_kalshi(row: dict, sides=("home", "away")) -> dict | None:
         if abs(line - row["line"]) > BEST_REACH or line not in ladder:
             continue
         for side, price, chance in (("home", home_price, ladder[line][0]), ("away", away_price, ladder[line][1])):
-            if price is None or side not in sides:
+            if price is None:
                 continue
             edge = 100 * (chance - kalshi.cost(price))
             if abs(edge) <= MAX_EDGE and (best is None or edge > best["edge"]):
@@ -295,7 +306,7 @@ def current_week(schedule: pd.DataFrame, now) -> tuple[int, int] | None:
 
 # ---------------------------------------------------------------- payload
 def _ledger_row(row: dict) -> dict:
-    return {k: v for k, v in row.items() if k not in ("locked", "ladder", "kalshi", "kalshi_team_best", "result", "home_margin")}
+    return {k: v for k, v in row.items() if k not in ("locked", "ladder", "kalshi", "same_line", "result", "home_margin")}
 
 
 def retired_rows(previous: dict | None, ledger, now) -> list[dict]:
@@ -309,12 +320,13 @@ def retired_rows(previous: dict | None, ledger, now) -> list[dict]:
 
 
 def build_payload(schedule, composite=None, previous=None, ledger=(), retired=(), now=None, snapshot_id=None,
-                  kalshi_markets=None, kalshi_replay=()):
+                  kalshi_markets=None, kalshi_replay=(), team_wp=None):
     """Return (payload, new ledger rows).
 
     A row freezes at the last publish before its kickoff. Every frozen row not
     yet in the ledger is logged, including one from a week the page has already
-    left, and a game first seen after kickoff never gets a row.
+    left, and a game first seen after kickoff never gets a row. `team_wp` is
+    context only; without it, a game keeps the figures it last had.
     """
     now = pd.Timestamp(now or datetime.now(timezone.utc))
     now = now.tz_localize("UTC") if now.tzinfo is None else now.tz_convert("UTC")
@@ -327,10 +339,12 @@ def build_payload(schedule, composite=None, previous=None, ledger=(), retired=()
 
     rows = {r["game_id"]: dict(r, locked=True) for r in (previous or {}).get("games", [])
             if r.get("model") == MODEL_NAME and pd.Timestamp(r["kickoff_utc"]) <= now}
+    shown_wp = {r["game_id"]: r.get("recent_wp") for r in (previous or {}).get("games", [])}
     logged = {r["game_id"] for r in ledger}
     new_rows = [_ledger_row(r) for r in rows.values() if r["game_id"] not in logged and r.get("line") is not None]
 
     week = current_week(schedule, now)
+    team_ats = team_form.recent_ats(history, week[0]) if week else {}
     games = schedule[schedule["season"].eq(week[0]) & schedule["week"].eq(week[1])] if week else schedule.iloc[:0]
     for g in games.to_dict("records"):
         game_id, kickoff = str(g["game_id"]), kickoff_utc(g.get("gameday"), g.get("gametime"))
@@ -340,6 +354,9 @@ def build_payload(schedule, composite=None, previous=None, ledger=(), retired=()
                "season": int(g["season"]), "week": int(g["week"]), "kickoff_utc": kickoff.isoformat(),
                "home": g["home_team"], "away": g["away_team"], "line": None, "pick": None,
                "captured_utc": now.isoformat(), "snapshot_id": snapshot_id, "locked": False}
+        row["recent_wp"] = ({"home": team_wp.get(row["home"]), "away": team_wp.get(row["away"])}
+                            if team_wp else shown_wp.get(game_id))
+        row["recent_ats"] = {"home": team_ats.get(row["home"]), "away": team_ats.get(row["away"])}
         line = _finite(g.get("spread_line"))
         if line is not None:
             wp = models.get(game_id)
@@ -348,7 +365,7 @@ def build_payload(schedule, composite=None, previous=None, ledger=(), retired=()
             if kalshi_markets:
                 row["kalshi"] = kalshi.spreads(kalshi_markets, row["home"], row["away"], kickoff)
                 row["kalshi_best"] = best_kalshi(row)
-                row["kalshi_team_best"] = {side: best_kalshi(row, (side,)) for side in ("home", "away")}
+                row["same_line"] = same_line_history(history, line)
         rows[game_id] = row
 
     current = sorted((r for r in rows.values() if week and (r["season"], r["week"]) == week),
@@ -398,7 +415,8 @@ def write_outputs(payload, new_rows, directory) -> None:
         writer.writerows(payload["games"])
 
 
-def publish(directory, schedule, composite=None, now=None, snapshot_id=None, kalshi_markets=None) -> tuple[dict, int]:
+def publish(directory, schedule, composite=None, now=None, snapshot_id=None, kalshi_markets=None,
+            team_wp=None) -> tuple[dict, int]:
     """Rebuild the page's files in `directory` from what it last published."""
     directory = Path(directory)
     path = directory / "latest.json"
@@ -409,7 +427,7 @@ def publish(directory, schedule, composite=None, now=None, snapshot_id=None, kal
     payload, new_rows = build_payload(
         schedule, composite, previous, read_ledger(directory / "pricing_ledger.jsonl"),
         retired + late, stamp, snapshot_id, kalshi_markets,
-        read_ledger(directory / "kalshi_replay_2026.jsonl"))
+        read_ledger(directory / "kalshi_replay_2026.jsonl"), team_wp)
     append_ledger(directory / "ledger.jsonl", late)
     write_outputs(payload, new_rows, directory)
     return payload, len(new_rows)

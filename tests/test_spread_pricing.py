@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from pipeline import kalshi, spread_pricing as sp  # noqa: E402
+from pipeline import kalshi, spread_pricing as sp, team_form  # noqa: E402
 
 
 def history(n=3000):
@@ -111,7 +111,7 @@ class KalshiTests(unittest.TestCase):
         _, new = sp.build_payload(schedule(monday_final=True), previous=first, now="2026-12-15T11:32:00Z")
         self.assertNotIn("kalshi", new[0])
         self.assertEqual(new[0]["kalshi_best"], first["games"][0]["kalshi_best"])
-        self.assertNotIn("kalshi_team_best", new[0])
+        self.assertNotIn("same_line", new[0])
         without, _ = sp.build_payload(schedule(), now="2026-12-14T11:00:00Z")
         self.assertIsNone(without["kalshi_captured_utc"])
 
@@ -129,11 +129,13 @@ class KalshiRecordTests(unittest.TestCase):
         self.assertEqual((best["side"], best["line"]), max(edges, key=edges.get))
         self.assertAlmostEqual(best["edge"], max(edges.values()), places=1)
 
-    def test_each_team_has_its_own_best(self):
-        row, _ = self.row([[2.5, 0.60, 0.49], [3.5, 0.50, 0.57]])
-        teams = [sp.best_kalshi(row, (side,)) for side in ("home", "away")]
-        self.assertEqual([b["side"] for b in teams], ["home", "away"])
-        self.assertIn(sp.best_kalshi(row), teams)
+    def test_same_line_history_pools_venues_but_not_lines(self):
+        games = pd.DataFrame({"spread_line": [7.0, 7.0, -7.0, 6.5, 7.0], "margin": [10, 7, -20, 30, -3]})
+        past = sp.same_line_history(games, 7.0)         # favourites won by 10, 7, 20 and -3
+        self.assertEqual(past, sp.same_line_history(games, -7.0))
+        self.assertEqual(past["games"], 4)
+        self.assertEqual([dict(past["covered"])[at] for at in (3.5, 6.5, 7.5, 10.5)], [3, 3, 2, 1])
+        self.assertEqual(sp.same_line_history(games, 3.0)["games"], 0)
 
     def test_cover_history_is_from_the_favourites_side(self):
         games = pd.DataFrame({"spread_line": [7.0, -7.0, 7.0, -7.0, 0.0], "margin": [10, -4, -3, -7, 9]})
@@ -157,6 +159,33 @@ class KalshiRecordTests(unittest.TestCase):
         self.assertEqual((rec["wins"], rec["losses"]), (1, 1))
         self.assertAlmostEqual(rec["return"], (1 - cost) / cost, places=4)
         self.assertIsNone(sp.kalshi_record(sp.grade_kalshi(rows, schedule()))["return"])   # not final
+
+
+class RecentWinProbabilityTests(unittest.TestCase):
+    def test_weights_recent_games_and_needs_three(self):
+        games = pd.DataFrame({"week": [3, 1, 2], "home_team": ["LA", "LA", "SF"], "away_team": ["SF", "ARI", "LA"],
+                              "home_wp": [0.9, 0.3, 0.4]})        # Rams: .3, .6, .9
+        wp = team_form.recent_wp(games)
+        w = [0.5 ** (2 / team_form.HALF_LIFE), 0.5 ** (1 / team_form.HALF_LIFE), 1]
+        self.assertEqual(list(wp), ["LAR"])
+        self.assertAlmostEqual(wp["LAR"], (.3 * w[0] + .6 * w[1] + .9) / sum(w), places=3)
+
+    def test_against_the_spread_uses_only_this_season(self):
+        games = pd.DataFrame({"season": [2025, 2026, 2026, 2026], "week": [1, 1, 2, 3], "home_team": ["SF", "SF", "LAR", "SF"],
+                              "away_team": ["LAR"] * 2 + ["SF", "LAR"], "margin": [50, 10, 3, -4], "spread_line": [0, 7.0, -2.0, 2.0]})
+        ats = team_form.recent_ats(games, 2026)                     # 49ers: +3, -5, -6
+        w = [0.5 ** (2 / team_form.HALF_LIFE), 0.5 ** (1 / team_form.HALF_LIFE), 1]
+        self.assertAlmostEqual(ats["SF"], (3 * w[0] - 5 * w[1] - 6) / sum(w), places=1)
+        self.assertEqual(ats["LAR"], -ats["SF"])
+
+    def test_figures_survive_a_refresh_and_never_move_the_price(self):
+        before = sp.build_payload(schedule(), now="2026-12-13T12:00:00+00:00")[0]
+        teams = {t: .5 for g in before["games"] for t in (g["home"], g["away"])}
+        first = sp.build_payload(schedule(), now="2026-12-13T12:00:00+00:00", team_wp=teams)[0]
+        again = sp.build_payload(schedule(), previous=first, now="2026-12-13T12:00:00+00:00")[0]
+        self.assertEqual(again["games"][0]["recent_wp"], {"home": .5, "away": .5})
+        for key in ("margin", "pick", "ladder"):
+            self.assertEqual(first["games"][0].get(key), before["games"][0].get(key))
 
 
 class PayloadTests(unittest.TestCase):
