@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "status": "ok",
-  "generated_utc": "2026-12-31T23:09:18Z",
-  "snapshot_id": "2026-12-31T23:09:18Z",
+  "generated_utc": "2026-12-31T23:26:50Z",
+  "snapshot_id": "2026-12-31T23:26:50Z",
   "run_date": "2026-12-31",
   "top_n": 50,
   "positions": [
@@ -163,9 +163,9 @@
         "depth": 1,
         "kickoff_utc": "2027-01-01 01:15",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
-        "market_fp": 24.66,
+        "market_fp": 24.8,
         "market_quality": "good",
-        "market_props": "Pa 281 \u00b7 PaTD 2.5 \u00b7 INT 0.5 \u00b7 Ru 8 \u00b7 TD 23%"
+        "market_props": "Pa 281.5 \u00b7 PaTD 2.5 \u00b7 INT 0.5 \u00b7 Ru 7.5 \u00b7 TD 25%"
       },
       {
         "rank": 3,
@@ -180,7 +180,7 @@
         "depth": 1,
         "kickoff_utc": "2027-01-03 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
-        "market_fp": 20.99,
+        "market_fp": 20.98,
         "market_quality": "good",
         "market_props": "Pa 255 \u00b7 PaTD 1.5 \u00b7 INT 0.5 \u00b7 Ru 8.5 \u00b7 TD 29%"
       },
@@ -197,7 +197,7 @@
         "depth": 1,
         "kickoff_utc": "2027-01-03 21:25",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
-        "market_fp": 20.33,
+        "market_fp": 19.91,
         "market_quality": "good",
         "market_props": "Pa 246 \u00b7 PaTD 1.5 \u00b7 INT 0.5 \u00b7 Ru 14 \u00b7 TD 17%"
       },
@@ -282,7 +282,7 @@
         "depth": 1,
         "kickoff_utc": "2027-01-03 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
-        "market_fp": 19.88,
+        "market_fp": 19.87,
         "market_quality": "good",
         "market_props": "Pa 228 \u00b7 PaTD 1.5 \u00b7 INT 0.5 \u00b7 Ru 9 \u00b7 TD 36%"
       },
@@ -469,9 +469,9 @@
         "depth": 1,
         "kickoff_utc": "2027-01-01 01:15",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
-        "market_fp": 16.89,
+        "market_fp": 16.88,
         "market_quality": "good",
-        "market_props": "Pa 237 \u00b7 PaTD 1.5 \u00b7 INT 0.5 \u00b7 Ru 9.5 \u00b7 TD 18%"
+        "market_props": "Pa 237 \u00b7 PaTD 1.5 \u00b7 INT 0.5 \u00b7 Ru 9 \u00b7 TD 18%"
       },
       {
         "rank": 21,
@@ -554,7 +554,7 @@
         "depth": 1,
         "kickoff_utc": "2027-01-03 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
-        "market_fp": 14.8,
+        "market_fp": 14.77,
         "market_quality": "good",
         "market_props": "Pa 231 \u00b7 PaTD 1.5 \u00b7 INT 0.5 \u00b7 Ru 0.5 \u00b7 TD 17%"
       },
@@ -658,7 +658,7 @@
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
         "market_fp": 9.11,
         "market_quality": "good",
-        "market_props": "Pa 153 \u00b7 PaTD 0.5 \u00b7 INT 0.5 \u00b7 Ru 5.5 \u00b7 TD 9%"
+        "market_props": "Pa 153 \u00b7 PaTD 0.5 \u00b7 INT 0.5 \u00b7 Ru 5.5 \u00b7 TD 8%"
       },
       {
         "rank": 32,
@@ -673,7 +673,7 @@
         "depth": 1,
         "kickoff_utc": "2027-01-03 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
-        "market_fp": 6.07,
+        "market_fp": 6.05,
         "market_quality": "td-estimate",
         "market_props": "TD 21%"
       }
@@ -845,7 +845,7 @@
         "depth": 1,
         "kickoff_utc": "2027-01-03 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
-        "market_fp": 14.0,
+        "market_fp": 14.01,
         "market_quality": "good",
         "market_props": "Ru 57.5 \u00b7 Rec 2.5 \u00b7 RecYd 9.5 \u00b7 TD 59%"
       },
@@ -913,9 +913,9 @@
         "depth": 1,
         "kickoff_utc": "2027-01-05 01:15",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
-        "market_fp": 14.28,
+        "market_fp": 14.23,
         "market_quality": "good",
-        "market_props": "Ru 63.5 \u00b7 Rec 2.5 \u00b7 RecYd 13 \u00b7 TD 48%"
+        "market_props": "Ru 63 \u00b7 Rec 2.5 \u00b7 RecYd 13 \u00b7 TD 48%"
       },
       {
         "rank": 15,
@@ -1015,7 +1015,7 @@
         "depth": 1,
         "kickoff_utc": "2027-01-01 01:15",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
-        "market_fp": 13.59,
+        "market_fp": 13.62,
         "market_quality": "good",
         "market_props": "Ru 44 \u00b7 Rec 3.5 \u00b7 RecYd 20.5 \u00b7 TD 47%"
       },
@@ -1032,9 +1032,9 @@
         "depth": 1,
         "kickoff_utc": "2027-01-01 01:15",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
-        "market_fp": 10.11,
+        "market_fp": 9.99,
         "market_quality": "good",
-        "market_props": "Ru 43 \u00b7 Rec 1.5 \u00b7 RecYd 8.5 \u00b7 TD 43%"
+        "market_props": "Ru 43 \u00b7 Rec 1.5 \u00b7 RecYd 8 \u00b7 TD 43%"
       },
       {
         "rank": 22,
@@ -1049,9 +1049,9 @@
         "depth": 2,
         "kickoff_utc": "2027-01-01 01:15",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
-        "market_fp": 11.16,
+        "market_fp": 11.13,
         "market_quality": "good",
-        "market_props": "Ru 38 \u00b7 Rec 2.5 \u00b7 RecYd 19.5 \u00b7 TD 31%"
+        "market_props": "Ru 37.5 \u00b7 Rec 2.5 \u00b7 RecYd 19 \u00b7 TD 31%"
       },
       {
         "rank": 23,
@@ -1134,7 +1134,7 @@
         "depth": 2,
         "kickoff_utc": "2027-01-03 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
-        "market_fp": 10.77,
+        "market_fp": 10.74,
         "market_quality": "good",
         "market_props": "Ru 41 \u00b7 Rec 2 \u00b7 RecYd 15 \u00b7 TD 34%"
       },
@@ -1202,9 +1202,9 @@
         "depth": 1,
         "kickoff_utc": "2027-01-03 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
-        "market_fp": 10.88,
+        "market_fp": 10.82,
         "market_quality": "good",
-        "market_props": "Ru 55.5 \u00b7 Rec 1.5 \u00b7 RecYd 6 \u00b7 TD 34%"
+        "market_props": "Ru 55 \u00b7 Rec 1.5 \u00b7 RecYd 6 \u00b7 TD 34%"
       },
       {
         "rank": 32,
@@ -1304,9 +1304,9 @@
         "depth": 2,
         "kickoff_utc": "2027-01-03 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
-        "market_fp": 9.95,
+        "market_fp": 11.16,
         "market_quality": "good",
-        "market_props": "Ru 43 \u00b7 Rec 1.5 \u00b7 RecYd 11.5 \u00b7 TD 35%"
+        "market_props": "Ru 43 \u00b7 Rec 1.5 \u00b7 RecYd 11 \u00b7 TD 35%"
       },
       {
         "rank": 38,
@@ -1338,7 +1338,7 @@
         "depth": 2,
         "kickoff_utc": "2027-01-01 01:15",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
-        "market_fp": 8.98,
+        "market_fp": 9.01,
         "market_quality": "good",
         "market_props": "Ru 30 \u00b7 Rec 1.5 \u00b7 RecYd 8.5 \u00b7 TD 44%"
       },
@@ -1406,7 +1406,7 @@
         "depth": 2,
         "kickoff_utc": "2027-01-03 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
-        "market_fp": 8.77,
+        "market_fp": 8.79,
         "market_quality": "td-estimate",
         "market_props": "TD 32%"
       },
@@ -1423,9 +1423,9 @@
         "depth": 1,
         "kickoff_utc": "2027-01-03 21:25",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
-        "market_fp": 6.77,
+        "market_fp": 6.67,
         "market_quality": "td-estimate",
-        "market_props": "TD 25%"
+        "market_props": "TD 24%"
       },
       {
         "rank": 45,
@@ -1457,7 +1457,7 @@
         "depth": 2,
         "kickoff_utc": "2027-01-05 01:15",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
-        "market_fp": 7.8,
+        "market_fp": 7.82,
         "market_quality": "td-estimate",
         "market_props": "TD 29%"
       },
@@ -1508,9 +1508,9 @@
         "depth": 2,
         "kickoff_utc": "2027-01-03 21:25",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
-        "market_fp": null,
-        "market_quality": "partial",
-        "market_props": "Ru 36.5 \u00b7 TD 71%"
+        "market_fp": 23.31,
+        "market_quality": "td-estimate",
+        "market_props": "TD 71%"
       },
       {
         "rank": 50,
@@ -1525,7 +1525,7 @@
         "depth": 2,
         "kickoff_utc": "2027-01-03 21:05",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
-        "market_fp": 9.55,
+        "market_fp": 9.58,
         "market_quality": "td-estimate",
         "market_props": "TD 35%"
       }
@@ -1561,9 +1561,9 @@
         "depth": 1,
         "kickoff_utc": "2027-01-01 01:15",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
-        "market_fp": 17.76,
+        "market_fp": 17.81,
         "market_quality": "good",
-        "market_props": "Rec 6.5 \u00b7 RecYd 85 \u00b7 TD 54%"
+        "market_props": "Rec 6.5 \u00b7 RecYd 85.5 \u00b7 TD 54%"
       },
       {
         "rank": 3,
@@ -1578,7 +1578,7 @@
         "depth": 1,
         "kickoff_utc": "2027-01-03 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
-        "market_fp": 20.33,
+        "market_fp": 20.41,
         "market_quality": "td-estimate",
         "market_props": "TD 55%"
       },
@@ -1612,7 +1612,7 @@
         "depth": 1,
         "kickoff_utc": "2027-01-03 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
-        "market_fp": 16.04,
+        "market_fp": 16.07,
         "market_quality": "good",
         "market_props": "Rec 6.5 \u00b7 RecYd 80.5 \u00b7 TD 44%"
       },
@@ -1629,7 +1629,7 @@
         "depth": 2,
         "kickoff_utc": "2027-01-03 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
-        "market_fp": 21.05,
+        "market_fp": 21.14,
         "market_quality": "td-estimate",
         "market_props": "TD 56%"
       },
@@ -1646,9 +1646,9 @@
         "depth": 2,
         "kickoff_utc": "2027-01-01 01:15",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
-        "market_fp": 14.29,
+        "market_fp": 14.19,
         "market_quality": "good",
-        "market_props": "Rec 4.5 \u00b7 RecYd 69 \u00b7 TD 49%"
+        "market_props": "Rec 4.5 \u00b7 RecYd 68.5 \u00b7 TD 48%"
       },
       {
         "rank": 8,
@@ -1663,9 +1663,9 @@
         "depth": 1,
         "kickoff_utc": "2027-01-03 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
-        "market_fp": 15.36,
+        "market_fp": 15.26,
         "market_quality": "good",
-        "market_props": "Rec 6 \u00b7 RecYd 77 \u00b7 TD 43%"
+        "market_props": "Rec 6 \u00b7 RecYd 76.5 \u00b7 TD 43%"
       },
       {
         "rank": 9,
@@ -1680,9 +1680,9 @@
         "depth": 1,
         "kickoff_utc": "2027-01-01 01:15",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
-        "market_fp": 14.15,
+        "market_fp": 14.21,
         "market_quality": "good",
-        "market_props": "Rec 6 \u00b7 RecYd 77.5 \u00b7 TD 31%"
+        "market_props": "Rec 6 \u00b7 RecYd 77.5 \u00b7 TD 32%"
       },
       {
         "rank": 10,
@@ -1816,7 +1816,7 @@
         "depth": 1,
         "kickoff_utc": "2027-01-03 21:25",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
-        "market_fp": 9.17,
+        "market_fp": 9.11,
         "market_quality": "good",
         "market_props": "Rec 4.5 \u00b7 RecYd 51.5 \u00b7 TD 21%"
       },
@@ -1952,7 +1952,7 @@
         "depth": 1,
         "kickoff_utc": "2027-01-03 21:25",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
-        "market_fp": 8.68,
+        "market_fp": 8.66,
         "market_quality": "td-estimate",
         "market_props": "TD 28%"
       },
@@ -1986,7 +1986,7 @@
         "depth": 2,
         "kickoff_utc": "2027-01-03 21:25",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
-        "market_fp": 14.44,
+        "market_fp": 14.47,
         "market_quality": "td-estimate",
         "market_props": "TD 43%"
       },
@@ -2173,9 +2173,9 @@
         "depth": 1,
         "kickoff_utc": "2027-01-03 21:05",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
-        "market_fp": 6.85,
+        "market_fp": 6.95,
         "market_quality": "good",
-        "market_props": "Rec 2.5 \u00b7 RecYd 26.5 \u00b7 TD 27%"
+        "market_props": "Rec 2.5 \u00b7 RecYd 27.5 \u00b7 TD 27%"
       },
       {
         "rank": 39,
@@ -2241,9 +2241,9 @@
         "depth": 2,
         "kickoff_utc": "2027-01-01 01:15",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
-        "market_fp": 9.9,
+        "market_fp": 9.96,
         "market_quality": "good",
-        "market_props": "Rec 3.5 \u00b7 RecYd 49.5 \u00b7 TD 28%"
+        "market_props": "Rec 3.5 \u00b7 RecYd 50 \u00b7 TD 28%"
       },
       {
         "rank": 43,
@@ -2309,9 +2309,9 @@
         "depth": 3,
         "kickoff_utc": "2027-01-03 21:25",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
-        "market_fp": 9.73,
-        "market_quality": "td-estimate",
-        "market_props": "TD 31%"
+        "market_fp": 9.72,
+        "market_quality": "good",
+        "market_props": "Rec 4.5 \u00b7 RecYd 49.5 \u00b7 TD 31%"
       },
       {
         "rank": 47,
@@ -2430,7 +2430,7 @@
         "depth": 1,
         "kickoff_utc": "2027-01-03 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
-        "market_fp": 13.08,
+        "market_fp": 13.07,
         "market_quality": "good",
         "market_props": "Rec 5.5 \u00b7 RecYd 59 \u00b7 TD 46%"
       },
@@ -2447,9 +2447,9 @@
         "depth": 1,
         "kickoff_utc": "2027-01-03 21:25",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
-        "market_fp": 12.09,
+        "market_fp": 12.29,
         "market_quality": "good",
-        "market_props": "Rec 4.5 \u00b7 RecYd 57 \u00b7 TD 42%"
+        "market_props": "Rec 4.5 \u00b7 RecYd 57 \u00b7 TD 44%"
       },
       {
         "rank": 5,
@@ -2702,7 +2702,7 @@
         "depth": 1,
         "kickoff_utc": "2027-01-03 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
-        "market_fp": 8.28,
+        "market_fp": 8.25,
         "market_quality": "td-estimate",
         "market_props": "TD 29%"
       },
@@ -2736,7 +2736,7 @@
         "depth": 1,
         "kickoff_utc": "2027-01-03 21:25",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
-        "market_fp": 7.07,
+        "market_fp": 7.12,
         "market_quality": "good",
         "market_props": "Rec 3.5 \u00b7 RecYd 31 \u00b7 TD 16%"
       },
@@ -2787,7 +2787,7 @@
         "depth": 2,
         "kickoff_utc": "2027-01-03 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
-        "market_fp": 3.79,
+        "market_fp": 3.81,
         "market_quality": "td-estimate",
         "market_props": "TD 15%"
       },
@@ -2906,7 +2906,7 @@
         "depth": 1,
         "kickoff_utc": "2027-01-03 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
-        "market_fp": 5.1,
+        "market_fp": 5.11,
         "market_quality": "td-estimate",
         "market_props": "TD 19%"
       },
@@ -2957,7 +2957,7 @@
         "depth": 2,
         "kickoff_utc": "2027-01-03 18:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
-        "market_fp": 3.67,
+        "market_fp": 3.69,
         "market_quality": "td-estimate",
         "market_props": "TD 15%"
       },
@@ -3042,7 +3042,7 @@
         "depth": 3,
         "kickoff_utc": "2027-01-01 01:15",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
-        "market_fp": 3.13,
+        "market_fp": 3.14,
         "market_quality": "good",
         "market_props": "Rec 1.5 \u00b7 RecYd 13.5 \u00b7 TD 12%"
       },
@@ -3076,9 +3076,9 @@
         "depth": 2,
         "kickoff_utc": "2027-01-03 21:05",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
-        "market_fp": null,
-        "market_quality": null,
-        "market_props": null
+        "market_fp": 8.11,
+        "market_quality": "td-estimate",
+        "market_props": "TD 29%"
       },
       {
         "rank": 42,
@@ -3161,7 +3161,7 @@
         "depth": 2,
         "kickoff_utc": "2027-01-03 01:00",
         "method": "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
-        "market_fp": 4.61,
+        "market_fp": 4.62,
         "market_quality": "td-estimate",
         "market_props": "TD 18%"
       },
@@ -3794,13 +3794,14 @@
     "Sleeper + ESPN + CBS half-PPR mean (2026 week 17)": 458
   },
   "log": [
-    "Yahoo slate: 16 game(s), 657 priced player(s); publishing rankings, lineup and Showdown (snapshot 2026-12-31T23:09:18Z)",
+    "Yahoo slate: 16 game(s), 657 priced player(s); publishing rankings, lineup and Showdown (snapshot 2026-12-31T23:26:50Z)",
     "  Sleeper: 2026 regular week 17 projections; player dump fetched 2026-12-31T01:54:33.060168+00:00.",
     "  ESPN: matched 499 of 508 projected players; blend weight 0.50.",
+    "    ESPN only (starter out): 2 -- Kyle Juszczyk (SF) S=1.4 E=2.31, Jordan James (SF) S=0.46 E=0.02",
     "    ESPN: out: 4 -- TreVeyon Henderson (NE) S=2.74 E=0.0, Isaac Guerendo (SF) S=0.29 E=0.0, George Holani (SEA) S=0.64 E=0.0, Zavier Scott (CHI) S=0.05 E=0.0",
     "    ESPN only: 5 -- Cade Klubnik (NYJ) S=nan E=13.65, Deebo Samuel Sr. (SF) S=nan E=11.58, Mike Evans (SF) S=nan E=11.16, Ryan Izzo () S=nan E=0.85, Ke'Shawn Williams (ARI) S=nan E=0.1",
     "    sources disagree: 11 -- Geno Smith (NYJ) S=13.85 E=0.0, Savion Williams (GB) S=4.76 E=8.42, New England Patriots (NE) S=7.08 E=3.95, Chicago Bears (CHI) S=6.74 E=3.63, Arizona Cardinals (ARI) S=6.19 E=3.47, Ben Sauls (NYG) S=0.48 E=8.83, Jack Bech (LV) S=5.63 E=3.0, Chris Godwin Jr. (TB) S=2.59 E=5.7, Demarcus Robinson (SF) S=6.15 E=1.07, Darnell Mooney (NYG) S=1.29 E=5.26, Will Shipley (PHI) S=0.73 E=5.24",
-    "  Three-source mean: 501 projected players (361 on all three, 125 on two, 15 on one). CBS review: 15 flagged player(s), 11 found on CBS; CBS scaled to Sleeper DEF x0.67, K x0.93, QB x0.86, RB x1.03, TE x0.96, WR x1.00.",
+    "  Three-source mean: 501 projected players (361 on all three, 124 on two, 16 on one). CBS review: 17 flagged player(s), 12 found on CBS; CBS scaled to Sleeper DEF x0.67, K x0.93, QB x0.86, RB x1.03, TE x0.96, WR x1.00.",
     "    Geno Smith (NYJ QB): S=13.85 E=0.0 C=8.92 -> 7.59 [CBS sides with Sleeper]",
     "    Savion Williams (GB WR): S=4.76 E=8.42 C=5.0 -> 6.06 [CBS sides with Sleeper]",
     "    Chicago Bears (CHI DEF): S=6.74 E=3.63 C=5.97 -> 5.45 [CBS sides with Sleeper]",
@@ -3811,11 +3812,11 @@
     "    Darnell Mooney (NYG WR): S=1.29 E=5.26 C=4.85 -> 3.8 [CBS sides with ESPN]",
     "    Demarcus Robinson (SF WR): S=6.15 E=1.07 C=None -> 3.61 [not on CBS -- unconfirmed]",
     "    Ben Sauls (NYG K): S=0.48 E=8.83 C=0.93 -> 3.41 [CBS sides with Sleeper]",
+    "    Kyle Juszczyk (SF RB): S=1.4 E=2.31 C=3.82 -> 3.06 [CBS confirms the promotion]",
     "    Will Shipley (PHI RB): S=0.73 E=5.24 C=None -> 2.99 [not on CBS -- unconfirmed]",
+    "    Jordan James (SF RB): S=0.46 E=0.02 C=None -> 0.02 [not on CBS -- unconfirmed]",
     "    Isaac Guerendo (SF RB): S=0.29 E=0.0 C=1.86 -> 0.0 [CBS agrees: out]",
     "    TreVeyon Henderson (NE RB): S=2.74 E=0.0 C=3.2 -> 0.0 [CBS still projects him -- review]",
-    "    Zavier Scott (CHI RB): S=0.05 E=0.0 C=None -> 0.0 [not on CBS -- unconfirmed]",
-    "    George Holani (SEA RB): S=0.64 E=0.0 C=None -> 0.0 [not on CBS -- unconfirmed]",
     "  Removed 193 player(s): no Sleeper projection.",
     "  Removed 5 player(s): no Sleeper match.",
     "  Backup-QB filter removed 1 player(s).",
@@ -4049,6 +4050,6 @@
     "31    32  ...  Sleeper + ESPN + CBS half-PPR mean (2026 week 17)",
     "[32 rows x 12 columns]",
     "Ranking run time: 0.0s",
-    "Market (display only): 179 ranked player(s) priced by Bovada/Underdog props."
+    "Market (display only): 181 ranked player(s) priced by Bovada/Underdog props."
   ]
 }
