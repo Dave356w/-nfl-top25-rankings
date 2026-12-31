@@ -11,7 +11,7 @@
   color-scheme: light dark;
   --bg:#f6f7f9; --panel:#ffffff; --panel-2:#fbfbfd; --line:#e3e6ec; --line-soft:#eef0f4;
   --ink:#12151c; --ink-2:#525a6b; --ink-3:#858d9e;
-  --heat-down:#d6453d; --accent:#1f5fd8; --accent-soft:#e8f0ff; --accent-ink:#1a4fb4;
+  --accent:#1f5fd8; --accent-soft:#e8f0ff; --accent-ink:#1a4fb4;
   --good:#0f7a4f; --good-soft:#e3f5ec;
   --warn:#9a6207; --warn-soft:#fdf2dc;
   --mute-soft:#eef0f4;
@@ -25,7 +25,7 @@
   :root:not([data-theme="light"]){
     --bg:#0d1017; --panel:#151922; --panel-2:#1a1f2a; --line:#262c39; --line-soft:#1f2430;
     --ink:#eef1f6; --ink-2:#a3acbd; --ink-3:#79839a;
-    --heat-down:#f0786f; --accent:#6d9bff; --accent-soft:#1b2740; --accent-ink:#9dbcff;
+    --accent:#6d9bff; --accent-soft:#1b2740; --accent-ink:#9dbcff;
     --good:#4ecb8f; --good-soft:#12301f;
     --warn:#e6b662; --warn-soft:#332612;
     --mute-soft:#1f2430;
@@ -36,7 +36,7 @@
 :root[data-theme="dark"]{
   --bg:#0d1017; --panel:#151922; --panel-2:#1a1f2a; --line:#262c39; --line-soft:#1f2430;
   --ink:#eef1f6; --ink-2:#a3acbd; --ink-3:#79839a;
-  --heat-down:#f0786f; --accent:#6d9bff; --accent-soft:#1b2740; --accent-ink:#9dbcff;
+  --accent:#6d9bff; --accent-soft:#1b2740; --accent-ink:#9dbcff;
   --good:#4ecb8f; --good-soft:#12301f;
   --warn:#e6b662; --warn-soft:#332612;
   --mute-soft:#1f2430;
@@ -181,12 +181,9 @@ tr.here td{background:var(--accent-soft)}
 .ladder th{padding:8px; white-space:normal; vertical-align:bottom}
 .ladder small{display:block; font-size:11.5px; font-weight:400; color:var(--ink-3)}
 .ladder td.value{font-weight:700; background:var(--good-soft); color:var(--good)}
-.ladder td.up{background:color-mix(in srgb, var(--accent) var(--heat), transparent)}
-.ladder td.down{background:color-mix(in srgb, var(--heat-down) var(--heat), transparent)}
-.ladder td.up small, .ladder td.down small{color:var(--ink-2)}
+.ladder td.heat{background:color-mix(in srgb, var(--accent) var(--heat), transparent)}
+.ladder td.heat small{color:var(--ink-2)}
 .ladder td.best{font-weight:700}
-.heat-key{display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:-1px; background:color-mix(in srgb, var(--accent) 26%, transparent)}
-.heat-key.down{background:color-mix(in srgb, var(--heat-down) 26%, transparent)}
 .ladder td.few{color:var(--ink-3)}
 .ladder tr.near td{border-top:2px solid var(--ink-3)}
 #weeks .card{margin-bottom:8px}
@@ -242,7 +239,7 @@ tr.here td{background:var(--accent-soft)}
 
   <section id="compare" hidden>
   <h2>Past covers vs Kalshi cost</h2>
-  <p class="small">How often all past favourites and underdogs at the same closing line covered, since 2001; not these two teams’ own records. Cost includes the fee. <b>Gap</b> is past rate minus cost, in points: <i class="heat-key"></i> above cost, <i class="heat-key down"></i> below. Full color means the gap reaches its margin of error; pale gaps can easily be chance. Bold is each side’s biggest gap above cost, not a pick. <span class="pill pick">green</span> means it clears the margin of error and this page’s own chance agrees.</p>
+  <p class="small">How often all past favourites and underdogs at the same closing line covered, since 2001; not these two teams’ own records. Cost includes the fee. <b>Gap</b> is past rate minus cost, in points; the fee and Kalshi’s bid/ask spread make most gaps negative. Stronger blue is a better gap than that team’s other lines, not better than the other team’s. Bold is a team’s biggest gap above cost, not a pick; gaps inside the margin of error can easily be chance. <span class="pill pick">green</span> means it clears the margin of error and this page’s own chance agrees.</p>
   <p class="small">Context, not signals; both cover this season, weighted to recent games. <b>Recent win prob.</b> is average in-game win probability; the better team covered 50.1% of past games. <b>Beating or missing the spread</b> is the average points better or worse than the closing spread; the better team covered 49.7%.</p>
   <div id="compare-games"></div>
   </section>
@@ -494,6 +491,7 @@ tr.here td{background:var(--accent-soft)}
   // One game: every Kalshi spread, with how often past teams in the same spot
   // (same closing line, favourite or underdog) covered it, beside what it costs now.
   var FEW = 50;
+  var SHADE_SPAN = 4;  // points; a team whose gaps vary less than this gets less contrast
   function compareGame(g, i) {
     var fav = favourite(g), sides = [fav, fav === "home" ? "away" : "home"], past = g.same_line, atLine = false;
     var hits = {}; past.covered.forEach(function (r) { hits[r[0]] = r[1]; });
@@ -505,11 +503,13 @@ tr.here td{background:var(--accent-soft)}
       var p = listed(g, sides[n], own(g, sides[n], r.line));
       return p === null || past.games < FEW ? null : 100 * (rate(n, r) - kalshiCost(p));
     }
-    var top = sides.map(function (s, n) { return Math.max.apply(null, [0].concat(rows.map(function (r) { return gapOf(n, r); }))); });
-    // Shading reaches full strength at the margin of error (two standard errors), so noise stays pale.
-    function heat(n, r, gap) {
-      var se = 100 * Math.sqrt(rate(n, r) * (1 - rate(n, r)) / past.games);
-      return Math.round(26 * Math.min(1, Math.abs(gap) / Math.max(2 * se, 0.1)));
+    // Each team is shaded against its own lines: its best gap strongest, its worst palest.
+    var span = sides.map(function (s, n) {
+      var gaps = rows.map(function (r) { return gapOf(n, r); }).filter(function (v) { return v !== null; });
+      return {best: Math.max.apply(null, gaps), worst: Math.min.apply(null, gaps)};
+    });
+    function heat(n, gap) {
+      return Math.round(27 - 24 * (span[n].best - gap) / Math.max(span[n].best - span[n].worst, SHADE_SPAN));
     }
     var body = rows.map(function (r) {
       var near = !atLine && r.laid >= Math.abs(g.line);
@@ -521,8 +521,8 @@ tr.here td{background:var(--accent-soft)}
           var gap = gapOf(n, r);
           // Past rates alone picked losers in the replay, so green needs the priced chance to agree.
           var on = p !== null && past.games >= FEW && edge(chances(g, s, own(g, s, r.line)), p) >= THIN &&
-            share - kalshiCost(p) > 2 * Math.sqrt(share * (1 - share) / past.games) ? " value" : gap === null ? "" : (gap > 0 ? " up" : " down") + (gap > 0 && gap === top[n] ? " best" : "");
-          var tint = gap === null ? "" : '" style="--heat:' + heat(n, r, gap) + "%";
+            share - kalshiCost(p) > 2 * Math.sqrt(share * (1 - share) / past.games) ? " value" : gap === null ? "" : " heat" + (gap > 0 && gap === span[n].best ? " best" : "");
+          var tint = gap === null ? "" : '" style="--heat:' + heat(n, gap) + "%";
           return '<td class="num' + on + (past.games < FEW ? " few" : "") + tint + '">' + (past.games < FEW ? won + " of " + past.games + (past.games ? "<small>" + Math.round(100 * share) + "%</small>" : "") : Math.round(100 * share) + "%<small>" + won + " of " + past.games + "</small>") +
             '</td><td class="num' + on + tint + '">' + (p === null ? "—" : cents(kalshiCost(p)) + "<small>price " + cents(p) + "</small>" + (gap === null ? "" : "<small>gap " + edgeText(gap) + "</small>")) + "</td>";
         }).join("") + "</tr>";
