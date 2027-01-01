@@ -17,16 +17,26 @@ def page(hours, age_minutes=600):
             "games": [{"kickoff_utc": (NOW + timedelta(hours=h)).isoformat()} for h in hours]}
 
 
-class DueTests(unittest.TestCase):
-    def test_only_while_a_game_starts_soon(self):
-        self.assertTrue(run_kalshi.due(page([4, 30]), NOW))
-        self.assertFalse(run_kalshi.due(page([7]), NOW))
-        self.assertFalse(run_kalshi.due(page([-1, 0]), NOW))       # started
-        self.assertFalse(run_kalshi.due(page([]), NOW))            # off-season
+class NextRefreshTests(unittest.TestCase):
+    def minutes(self, hours, age_minutes=600):
+        due = run_kalshi.next_refresh(page(hours, age_minutes), NOW)
+        return None if due is None else round((due - NOW).total_seconds() / 60)
 
-    def test_recent_prices_are_left_alone_and_missing_ones_are_not(self):
-        self.assertFalse(run_kalshi.due(page([4], age_minutes=5), NOW))
-        self.assertTrue(run_kalshi.due(page([4], age_minutes=None), NOW))
+    def test_starts_six_hours_before_the_next_kickoff(self):
+        self.assertEqual(self.minutes([4, 30]), 0)
+        self.assertEqual(self.minutes([8]), 120)
+        self.assertEqual(self.minutes([8], age_minutes=None), 120)
+        self.assertEqual(self.minutes([4], age_minutes=None), 0)
+
+    def test_stops_when_nothing_is_near(self):
+        for hours in ([13], [-1, 0], []):           # later, started, off-season
+            self.assertIsNone(self.minutes(hours))
+
+    def test_every_half_hour_and_just_before_each_kickoff(self):
+        self.assertEqual(self.minutes([4], age_minutes=5), 25)
+        self.assertEqual(self.minutes([0.5, 4], age_minutes=1), 23)     # last call first
+        self.assertEqual(self.minutes([0.25, 4], age_minutes=1), 29)    # prices are new enough
+        self.assertIsNone(self.minutes([0.1], age_minutes=1))           # nothing left to lock
 
 
 class RefreshTests(unittest.TestCase):

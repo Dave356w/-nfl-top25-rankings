@@ -183,7 +183,6 @@ tr.here td{background:var(--accent-soft)}
 .ladder td.value{font-weight:700; background:var(--good-soft); color:var(--good)}
 .ladder td.heat{background:color-mix(in srgb, var(--accent) var(--heat), transparent)}
 .ladder td.heat small{color:var(--ink-2)}
-.ladder td.best{font-weight:700}
 .margins{border-top:2px solid var(--ink-3)}
 .ladder td.few{color:var(--ink-3)}
 .ladder tr.near td{border-top:2px solid var(--ink-3)}
@@ -241,7 +240,7 @@ tr.here td{background:var(--accent-soft)}
 
   <section id="compare" hidden>
   <h2>Past covers vs Kalshi cost</h2>
-  <p class="small">How often all past favourites and underdogs at the same closing line covered, since 2001; not these two teams’ own records. Cost includes the fee. <b>Gap</b> is past rate minus cost, in points; the fee and Kalshi’s bid/ask spread make most gaps negative. Stronger blue is a better gap than that team’s other lines, not better than the other team’s. Bold is a team’s biggest gap above cost, not a pick; gaps inside the margin of error can easily be chance. <span class="pill pick">green</span> means it clears the margin of error and this page’s own chance agrees. <b>Winning margin</b> compares Kalshi’s ranges with the same past games. It is a comparison with no record yet, not a pick; Kalshi also sells a tie, which is left out.</p>
+  <p class="small">How often all past favourites and underdogs at the same closing line covered, since 2001; not these two teams’ own records. Cost includes the fee. <b>Stronger blue</b> means that side covered more often, on one scale for every game. Likelier lines also cost more, so a strong shade is not a good price. <b>Gap</b> is past rate minus cost, in points; the fee and Kalshi’s bid/ask spread make most negative, and gaps inside the margin of error can easily be chance. <span class="pill pick">green</span> means it clears the margin of error and this page’s own chance agrees. <b>Winning margin</b> compares Kalshi’s ranges with the same past games. It is a comparison with no record yet, not a pick; Kalshi also sells a tie, which is left out.</p>
   <p class="small">Context, not signals; both cover this season, weighted to recent games. <b>Recent win prob.</b> is average in-game win probability; the better team covered 50.1% of past games. <b>Beating or missing the spread</b> is the average points better or worse than the closing spread; the better team covered 49.7%.</p>
   <div id="compare-games"></div>
   </section>
@@ -493,7 +492,6 @@ tr.here td{background:var(--accent-soft)}
   // One game: every Kalshi spread, with how often past teams in the same spot
   // (same closing line, favourite or underdog) covered it, beside what it costs now.
   var FEW = 50;
-  var SHADE_SPAN = 4;  // points; a team whose gaps vary less than this gets less contrast
   function compareGame(g, i) {
     var fav = favourite(g), sides = [fav, fav === "home" ? "away" : "home"], past = g.same_line, atLine = false;
     var hits = {}; past.covered.forEach(function (r) { hits[r[0]] = r[1]; });
@@ -505,14 +503,8 @@ tr.here td{background:var(--accent-soft)}
       var p = listed(g, sides[n], own(g, sides[n], r.line));
       return p === null || past.games < FEW ? null : 100 * (rate(n, r) - kalshiCost(p));
     }
-    // Each team is shaded against its own lines: its best gap strongest, its worst palest.
-    var span = sides.map(function (s, n) {
-      var gaps = rows.map(function (r) { return gapOf(n, r); }).filter(function (v) { return v !== null; });
-      return {best: Math.max.apply(null, gaps), worst: Math.min.apply(null, gaps)};
-    });
-    function heat(n, gap) {
-      return Math.round(27 - 24 * (span[n].best - gap) / Math.max(span[n].best - span[n].worst, SHADE_SPAN));
-    }
+    // One scale for every game and team: 20% or less is palest, 80% or more strongest.
+    function heat(share) { return Math.round(3 + 24 * Math.min(1, Math.max(0, (share - 0.2) / 0.6))); }
     var body = rows.map(function (r) {
       var near = !atLine && r.laid >= Math.abs(g.line);
       if (near) atLine = true;
@@ -523,8 +515,8 @@ tr.here td{background:var(--accent-soft)}
           var gap = gapOf(n, r);
           // Past rates alone picked losers in the replay, so green needs the priced chance to agree.
           var on = p !== null && past.games >= FEW && edge(chances(g, s, own(g, s, r.line)), p) >= THIN &&
-            share - kalshiCost(p) > 2 * Math.sqrt(share * (1 - share) / past.games) ? " value" : gap === null ? "" : " heat" + (gap > 0 && gap === span[n].best ? " best" : "");
-          var tint = gap === null ? "" : '" style="--heat:' + heat(n, gap) + "%";
+            share - kalshiCost(p) > 2 * Math.sqrt(share * (1 - share) / past.games) ? " value" : past.games < FEW ? "" : " heat";
+          var tint = past.games < FEW ? "" : '" style="--heat:' + heat(share) + "%";
           return '<td class="num' + on + (past.games < FEW ? " few" : "") + tint + '">' + (past.games < FEW ? won + " of " + past.games + (past.games ? "<small>" + Math.round(100 * share) + "%</small>" : "") : Math.round(100 * share) + "%<small>" + won + " of " + past.games + "</small>") +
             '</td><td class="num' + on + tint + '">' + (p === null ? "—" : cents(kalshiCost(p)) + "<small>price " + cents(p) + "</small>" + (gap === null ? "" : "<small>gap " + edgeText(gap) + "</small>")) + "</td>";
         }).join("") + "</tr>";

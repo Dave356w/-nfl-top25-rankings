@@ -219,9 +219,11 @@ often teams in the same spot covered it: exactly the same closing line, as favou
 underdog, since 2001. Home and away are pooled because the line already prices
 the venue, and splitting them predicted worse (log loss 0.690 against 0.686). Lines with under 50 such games are
 marked too few and lead with the count. These rates are for comparison, not picks.
-The heat map shades past rate minus cost, strongest at each team's own best gap,
-so shades do not compare across teams. Bold marks each side's biggest positive gap;
-in the replay those won 27 of 73 with 36.3 needed. Predicting 2012-2026
+The heat map shades the past cover rate itself, palest at 20% and strongest at
+80%, on one scale for every game. It shows which lines were likeliest, not which
+are well priced: in the replay, betting each game's likeliest line won 58 of 95
+with 60.0 needed, and each side's biggest positive gap won 27 of 73 with 36.3
+needed. Predicting 2012-2026
 covers from earlier seasons, they had a higher log loss than the priced chance
 (0.686 against 0.680). In the 2026 week 10-16 replay, taking each
 game's best price by past rate won 41 of 103 with 51.3 needed. A cell turns green only when the
@@ -376,11 +378,13 @@ their respective inputs. Every workflow runs `run_synced.py`, preparing the
 feeds once and publishing Rankings, My lineup and Showdown with one
 `snapshot_id`. Scheduled refreshes are centralized to avoid duplicate runs.
 
-`.github/workflows/kalshi_refresh.yml` runs `run_kalshi.py` every 30 minutes to
-refresh only `ats.html`. It acts only when a game starts within 6 hours and the
-prices are at least 20 minutes old, so each game freezes close to kickoff even
-when GitHub starts jobs hours late. If Kalshi or nflverse is down, it leaves
-the page alone. Run it by hand to refresh at any time.
+`.github/workflows/kalshi_refresh.yml` keeps only `ats.html` fresh on game days.
+GitHub skipped most half-hourly starts (3 in the first 23 hours), so one start
+now covers many refreshes: a run that finds a kickoff within 12 hours stays on
+watch (`tools/kalshi_watch.sh`), refreshes every 30 minutes from 6 hours out and
+again 7 minutes before each kickoff, and starts its successor before GitHub's 6
+hour limit. If Kalshi or nflverse is down, it leaves the page alone and tries
+again. Run it by hand to refresh once at any time.
 
 ## Layout
 
