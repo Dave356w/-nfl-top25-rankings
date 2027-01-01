@@ -1,38 +1,51 @@
 #!/usr/bin/env python3
 """Refresh only the spread pricing page (ats.html) with current Kalshi prices.
 
-kalshi_refresh.yml runs this every 30 minutes. It does nothing unless a game
-kicks off soon and the published prices have aged, and it writes nothing if a
-feed is down, so the last good page stays live. Rankings, lineup and Showdown
-files are never touched.
+tools/kalshi_watch.sh runs this through a game day. It writes nothing if a feed
+is down, so the last good page stays live. Rankings, lineup and Showdown files
+are never touched.
 
-    python run_kalshi.py            # refresh if due
-    python run_kalshi.py --check    # exit 0 if due, 3 if not (standard library only)
-    python run_kalshi.py --force    # refresh now
+    python run_kalshi.py            # refresh now
+    python run_kalshi.py --wait     # print the seconds until the next refresh is
+                                    # due; exit 3 if no game is near
+                                    # (standard library only)
 """
 from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 # ------------------------------------------------------------------ settings
 DIRECTORY = Path(__file__).resolve().parent / "site" / "data" / "ats"
-BEFORE_KICKOFF = timedelta(hours=6)     # refresh while a game starts within this
-MIN_AGE = timedelta(minutes=20)         # late scheduled runs can land together
-NOT_DUE = 3
+WATCH = timedelta(hours=12)             # stay on watch while a game starts within this
+BEFORE_KICKOFF = timedelta(hours=6)     # refresh from this long before the next kickoff
+EVERY = timedelta(minutes=30)
+LAST_CALL = timedelta(minutes=7)        # and once more this long before each kickoff
+LAST_CALL_GAP = timedelta(minutes=10)   # unless prices are newer than this by then
+NOTHING_NEAR = 3
 
 
 def _time(value) -> datetime:
     return datetime.fromisoformat(str(value).replace("Z", "+00:00"))
 
 
-def due(payload: dict, now: datetime) -> bool:
-    soon = any(now < _time(g["kickoff_utc"]) <= now + BEFORE_KICKOFF for g in payload.get("games", []))
-    captured = payload.get("kalshi_captured_utc")
-    return soon and (captured is None or now - _time(captured) >= MIN_AGE)
+def next_refresh(payload: dict, now: datetime) -> datetime | None:
+    """When to refresh next, or None if no remaining game needs it. A game
+    locks the prices it has at kickoff, so each one gets a last call."""
+    kickoffs = sorted(k for k in (_time(g["kickoff_utc"]) for g in payload.get("games", [])) if now < k <= now + WATCH)
+    if not kickoffs:
+        return None
+    opens = max(now, kickoffs[0] - BEFORE_KICKOFF)
+    if not payload.get("kalshi_captured_utc"):
+        return opens
+    captured = _time(payload["kalshi_captured_utc"])
+    last_calls = [k - LAST_CALL for k in kickoffs if k - LAST_CALL >= captured + LAST_CALL_GAP]
+    due = max(opens, min([captured + EVERY] + last_calls))
+    return due if due < kickoffs[-1] else None
 
 
 def refresh(directory: Path, now: datetime) -> bool:
@@ -63,17 +76,16 @@ def refresh(directory: Path, now: datetime) -> bool:
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--check", action="store_true")
-    parser.add_argument("--force", action="store_true")
+    parser.add_argument("--wait", action="store_true")
     args = parser.parse_args(argv)
     now = datetime.now(timezone.utc)
-    path = DIRECTORY / "latest.json"
-    ready = path.exists() and (args.force or due(json.loads(path.read_text()), now))
-    if args.check:
-        print("Refresh due." if ready else "No game starting soon, or prices are recent.")
-        return 0 if ready else NOT_DUE
-    if ready:
-        refresh(DIRECTORY, now)
+    if args.wait:
+        due = next_refresh(json.loads((DIRECTORY / "latest.json").read_text()), now)
+        if due is None:
+            return NOTHING_NEAR
+        print(math.ceil((due - now).total_seconds()))
+        return 0
+    refresh(DIRECTORY, now)
     return 0
 
 

@@ -2,76 +2,60 @@ name: Kalshi prices
 
 on:
   schedule:
-    # GitHub starts scheduled runs here 3-6 hours late, so aiming at a kickoff
-    # does not work. This runs all day instead; run_kalshi.py refreshes only
-    # when a game starts within 6 hours, and otherwise ends in seconds.
+    # GitHub starts these hours late and skips most of them, so one start has
+    # to cover a game day: a run that finds a kickoff within 12 hours stays,
+    # refreshes every 30 minutes and just before each kickoff, and hands over
+    # to a new run before the 6 hour limit. Otherwise it ends in seconds.
     - cron: "11,41 * * * *"
   workflow_dispatch:
+    inputs:
+      watch:
+        description: "Stay and refresh through the day's games, not just once now"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
-  actions: write      # starts daily.yml's Pages-only publish
+  actions: write      # starts daily.yml's Pages-only publish and the next watch
 
+# One watch at a time. A single refresh by hand does not wait for it.
 concurrency:
-  group: kalshi-prices
+  group: ${{ github.event_name == 'workflow_dispatch' && !inputs.watch && 'kalshi-once' || 'kalshi-prices' }}
   cancel-in-progress: false
 
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 355
     env:
-      FLAGS: ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }}
+      MODE: ${{ github.event_name == 'workflow_dispatch' && !inputs.watch && 'once' || 'watch' }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
 
-      - name: Is a refresh due?
+      - name: Is a game near?
         id: gate
         run: |
           code=0
-          python3 run_kalshi.py --check $FLAGS || code=$?
+          if [ "$MODE" = watch ]; then python3 run_kalshi.py --wait || code=$?; fi
           case "$code" in
-            0) echo "due=true" >> "$GITHUB_OUTPUT" ;;
-            3) echo "due=false" >> "$GITHUB_OUTPUT" ;;
+            0) echo "near=true" >> "$GITHUB_OUTPUT" ;;
+            3) echo "near=false" >> "$GITHUB_OUTPUT" ;;
             *) exit "$code" ;;
           esac
 
       - uses: actions/setup-python@v5
-        if: steps.gate.outputs.due == 'true'
+        if: steps.gate.outputs.near == 'true'
         with:
           python-version: "3.11"
           cache: pip
 
-      - if: steps.gate.outputs.due == 'true'
+      - if: steps.gate.outputs.near == 'true'
         run: pip install -r requirements.txt
 
-      # If another publisher lands first, start again from its data rather
-      # than merge two versions of the page.
       - name: Refresh, commit and publish
-        if: steps.gate.outputs.due == 'true'
+        if: steps.gate.outputs.near == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          git config user.name  "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for attempt in 1 2 3; do
-            git fetch -q --depth=1 origin main
-            git reset -q --hard FETCH_HEAD
-            python run_kalshi.py $FLAGS
-            git add site/data/ats
-            if git diff --cached --quiet; then
-              echo "Nothing to publish."
-              exit 0
-            fi
-            git commit -q -m "data: Kalshi prices $(date -u +%Y-%m-%dT%H:%MZ)"
-            if git push -q origin HEAD:main; then
-              gh workflow run daily.yml --ref main -f pages_only=true
-              exit 0
-            fi
-            echo "push attempt $attempt failed; starting again from main"
-            sleep $((attempt * 5))
-          done
-          echo "::error::Could not push the Kalshi prices after 3 attempts"
-          exit 1
+        run: tools/kalshi_watch.sh "$MODE"
