@@ -180,8 +180,8 @@ reserve, unconfirmed backup QBs) cannot be changed or brought back there.
 
 A reference for the current week: each game's Kalshi prices beside how often past
 games at the same line covered. **Research, not betting advice**; it does not
-claim to beat the market. Code: `pipeline/spread_pricing.py`. The week table also
-prices each line from the market, in three steps:
+claim to beat the market. A game leaves the page at kickoff. Code:
+`pipeline/spread_pricing.py`, which also prices each line from the market:
 
 1. **Margin.** The margin at which nflverse's `spread_line` is fair at its own
    two prices with the bookmaker's cut removed (-110 both ways if unlisted). A
@@ -193,8 +193,8 @@ prices each line from the market, in three steps:
    each absolute margin occurred in finished games since 2001. Priced from
    earlier seasons only (2006-2026, 5,439 games), this beat the plain normal
    curve on log loss at the closing line and at every tested line up to 3 points
-   either side. The page prints predicted against actual rates, from the
-   favourite's side, on every build. They miss most for 3-4 point favourites
+   either side. Every build saves predicted against actual rates, from the
+   favourite's side, in `latest.json` (`calibration`). They miss most for 3-4 point favourites
    laying 3 more points, who covered 3.9 points less often than predicted, so an
    edge under 4 points counts as thin. Counting favourite and underdog margins
    separately did not improve log loss (0.0000 +/- 0.0001), so it is not used.
@@ -204,8 +204,8 @@ prices each line from the market, in three steps:
    break-even is its price plus the standard taker fee, `0.07 * p * (1 - p)`
    (before Kalshi rounds an order's fee up). `pipeline/kalshi.py` saves Kalshi's open
    spread prices at each build (its API refuses requests from other sites' pages,
-   so the browser cannot load them live). "Best on Kalshi" shows the best edge
-   within 3 points of the line. "Pick at -110 from" gives the worst spread that would qualify.
+   so the browser cannot load them live). The ledger
+   keeps each game's best edge within 3 points of the line. Picks go to the ledger and CSV, not the page.
    nflverse does not say when a line was set, so a stale line can look like value.
 
 Each game freezes at the last publish before kickoff and is appended once to

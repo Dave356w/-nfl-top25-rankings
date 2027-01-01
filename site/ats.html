@@ -163,7 +163,6 @@ details summary{cursor:pointer; color:var(--ink-2); font-size:14px; padding:12px
   #slate tr{padding:12px 14px; border-bottom:1px solid var(--line)}
   #slate tbody tr:last-child{border-bottom:0}
   #slate td{display:flex; justify-content:space-between; gap:14px; padding:3px 0; border:0; text-align:right}
-  #slate td[data-k="Favourite covers"]{display:none}
   #slate td::before{content:attr(data-k); color:var(--ink-3); font-size:13px; text-align:left; flex:none}
   .wrap{padding:18px 16px 56px}
   tbody td, thead th{padding:9px 10px}
@@ -209,31 +208,19 @@ details summary{cursor:pointer; color:var(--ink-2); font-size:14px; padding:12px
   <p class="small">By closing line. For the underdog, subtract from 100.</p>
   </section>
 
-  <h2>This week <span class="note" id="week-note"></span></h2>
+  <h2>Coming up</h2>
   <div class="card scroll"><table class="tnum" id="slate">
-    <thead><tr><th>Kickoff</th><th>Game</th><th>Market line</th><th>Covers · push</th>
-      <th>Pick at −110 from</th><th>Best on Kalshi</th><th>Call</th></tr></thead>
+    <thead><tr><th>Kickoff</th><th>Game</th><th>Market line</th><th>Favourite covers · push</th></tr></thead>
     <tbody id="games"></tbody>
   </table></div>
 
   <h2>How it works</h2>
   <div class="card method">
-    <ol>
-      <li><b>Margin from the line.</b> Each game starts at the margin that makes the market line fair at its own two prices, with the bookmaker’s cut removed. <span id="weight-note"></span></li>
-      <li><b>Key numbers.</b> NFL games end on some margins far more than others. <span id="key-note"></span> Those frequencies turn the margin into cover and push chances at any spread.</li>
-      <li><b>Price.</b> A side is a pick only when its chance beats the break-even point of the price offered. Pushes are refunded. Kalshi prices include its standard trading fee, 7% × price × (1 − price).</li>
-    </ol>
-    <p>Each game freezes at the last update before kickoff. Lines and prices come from <a href="https://github.com/nflverse/nflverse-data">nflverse</a>, which does not say when they were set. Kalshi prices are what it cost to buy at this page’s last update. If the market has moved since, a line can look like value here when it is not.</p>
+    <p><b>Past covers</b> count finished games with the same closing line, home and away together. <b>Cost</b> is Kalshi’s price at this page’s last update plus its standard trading fee, 7% × price × (1 − price).</p>
+    <p><b>This page’s own chance</b> starts at the margin that makes the market line fair, then allows for the margins NFL games land on most. <span id="key-note"></span> <span id="weight-note"></span></p>
+    <p>Lines come from <a href="https://github.com/nflverse/nflverse-data">nflverse</a>, which does not say when they were set. Games leave this page at kickoff.</p>
   </div>
 
-  <h2>Does step 2 hold up? <span class="note" id="cal-note"></span></h2>
-  <div class="card"><div class="scroll"><table class="tnum">
-    <thead><tr><th>Favourite lays</th><th class="num">Cover, predicted</th><th class="num">Actual</th><th class="num">Push, predicted</th><th class="num">Actual</th></tr></thead>
-    <tbody id="cal"></tbody>
-  </table></div></div>
-  <p class="small">Each season is priced using earlier seasons only. <span id="cal-worst"></span> This tests the chances, not whether any bet makes money.</p>
-
-  <p class="small" id="retired"></p>
   </main>
 
 </div>
@@ -262,7 +249,6 @@ details summary{cursor:pointer; color:var(--ink-2); font-size:14px; padding:12px
   function pct(v) { return num(v) ? (100 * v).toFixed(1) + "%" : "—"; }
   function spread(v) { return v === 0 ? "PK" : (v > 0 ? "+" : "−") + Math.abs(v); }
   function price(v) { return (v > 0 ? "+" : "−") + Math.abs(Math.round(v)); }
-  function dec(a) { return 1 + (a > 0 ? a / 100 : 100 / -a); }
   function kick(iso) { return new Date(iso).toLocaleString(undefined,
     {weekday: "short", hour: "numeric", minute: "2-digit"}); }
 
@@ -279,16 +265,6 @@ details summary{cursor:pointer; color:var(--ink-2); font-size:14px; padding:12px
   var KALSHI_FEE = 0.07, THIN = 4;   // points of win chance
   function kalshiCost(p) { return p + KALSHI_FEE * p * (1 - p); }
   function cents(p) { return (100 * p).toFixed(1).replace(/\.0$/, "") + "¢"; }
-  function value(c, odds) { return c[0] * (dec(odds) - 1) - c[2]; }
-  // Worst spread at which this side is a pick at -110.
-  function starts(g, side) {
-    var at = own(g, side, g.line);
-    for (var p = Math.ceil(at * 2) / 2 - 7; p <= at + 7; p += 0.5) {
-      var c = chances(g, side, p);
-      if (c && value(c, -110) > 0) return p;
-    }
-    return null;
-  }
   function team(g, side) { return side === "home" ? g.home : g.away; }
 
   // Kalshi's price for a side at its own spread, or null.
@@ -298,10 +274,6 @@ details summary{cursor:pointer; color:var(--ink-2); font-size:14px; padding:12px
     return row ? row[side === "home" ? 1 : 2] : null;
   }
   function edge(c, p) { return 100 * (c[0] / (c[0] + c[2]) - kalshiCost(p)); }
-  function bestKalshi(g) {
-    var b = g.kalshi_best;
-    return b ? esc(team(g, b.side)) + " " + spread(own(g, b.side, b.line)) + " at " + cents(b.price) + ' <span class="' + (b.edge >= THIN ? "pill pick" : "small") + '">' + edgeText(b.edge) + "</span>" : "—";
-  }
   function edgeText(e) { return (e < 0 ? "−" : "+") + Math.abs(e).toFixed(1); }
 
   function favourite(g) { return g.line >= 0 ? "home" : "away"; }
@@ -366,8 +338,8 @@ details summary{cursor:pointer; color:var(--ink-2); font-size:14px; padding:12px
     return values && num(values.home) && num(values.away) ? '<span class="note">' + label + " " + sides.map(function (s) {
       return esc(team(g, s)) + " " + show(values[s]); }).join(" · ") + "</span>" : "";
   }
-  function drawCompare(open, history) {
-    var listedGames = open.filter(function (g) { return (g.kalshi || []).length && g.same_line; });
+  function drawCompare(waiting, history) {
+    var listedGames = waiting.filter(function (g) { return (g.kalshi || []).length && g.same_line; });
     el("compare").hidden = !listedGames.length;
     el("compare-games").innerHTML = listedGames.map(function (g, i) { return compareGame(g, i); }).join("");
     el("history").hidden = !history.length;
@@ -382,17 +354,13 @@ details summary{cursor:pointer; color:var(--ink-2); font-size:14px; padding:12px
     function td(k, v) { return '<td data-k="' + k + '"><span>' + v + "</span></td>"; }
     var name = "<b>" + esc(g.away) + " @ " + esc(g.home) + "</b>";
     if (!num(g.line)) return "<tr>" + td("Kickoff", esc(kick(g.kickoff_utc))) + td("Game", name) +
-      td("Market line", "Not posted") + td("Favourite covers", "—") + td("Pick at −110 from", "—") + td("Best on Kalshi", "—") + td("Call", "—") + "</tr>";
-    var fav = g.line >= 0 ? "home" : "away", dog = fav === "home" ? "away" : "home";
-    var c = chances(g, fav, own(g, fav, g.line)), a = starts(g, fav), b = starts(g, dog);
+      td("Market line", "Not posted") + td("Favourite covers · push", "—") + "</tr>";
+    var fav = favourite(g);
+    var c = chances(g, fav, own(g, fav, g.line));
     var odds = fav === "home" ? g.home_odds : g.away_odds;
-    var call = g.pick ? '<span class="pill pick">' + esc(team(g, g.pick)) + " " + spread(own(g, g.pick, g.line)) + "</span>" : '<span class="pill none">No pick</span>';
-    return "<tr>" + td("Kickoff", esc(kick(g.kickoff_utc)) + (g.locked ? ' <span class="small">frozen</span>' : "")) + td("Game", name) +
+    return "<tr>" + td("Kickoff", esc(kick(g.kickoff_utc))) + td("Game", name) +
       td("Market line", esc(team(g, fav)) + " " + spread(own(g, fav, g.line)) + ' <span class="small">' + (g.odds_listed ? price(odds) : "assumed −110") + "</span>") +
-      td("Favourite covers", pct(c[0]) + (c[1] > 0 ? " · " + pct(c[1]) : "")) +
-      td("Pick at −110 from", [[fav, a], [dog, b]].map(function (x) {
-        return x[1] === null ? "" : esc(team(g, x[0])) + " " + spread(x[1]); }).filter(Boolean).join(" or ")) +
-      td("Best on Kalshi", bestKalshi(g)) + td("Call", call) + "</tr>";
+      td("Favourite covers · push", pct(c[0]) + (c[1] > 0 ? " · " + pct(c[1]) : "")) + "</tr>";
   }
 
   function fail(text) {
@@ -412,35 +380,20 @@ details summary{cursor:pointer; color:var(--ink-2); font-size:14px; padding:12px
     el("csv").hidden = false;
     el("status-text").innerHTML = (d.week ? "<strong>Week " + d.week + ", " + d.season + '</strong> <span class="sep">·</span> ' : "") +
       "updated " + new Date(d.generated_utc).toLocaleString() + ' <span class="sep">·</span> lines from nflverse';
-    var w = d.method.weight, open = d.games.filter(function (g) { return num(g.line); });
+    var w = d.method.weight, waiting = d.games.filter(function (g) { return new Date(g.kickoff_utc) > Date.now(); });
     THIN = d.method.error_points || THIN;
-    drawCompare(open, d.cover_history || []);
+    drawCompare(waiting, d.cover_history || []);
     if (d.kalshi_captured_utc) el("kalshi-note").textContent = "prices from " +
       new Date(d.kalshi_captured_utc).toLocaleString(undefined, {weekday: "short", hour: "numeric", minute: "2-digit"});
     el("history-note").textContent = "every game since " + d.method.first_season;
 
-    el("week-note").textContent = "“Pick at −110 from” is the worst spread that still beats the price; Kalshi edges are in points of win chance, after the fee";
-    el("games").innerHTML = d.games.length ? d.games.map(slateRow).join("") : '<tr><td colspan="7">No regular-season games waiting.</td></tr>';
+    el("games").innerHTML = waiting.length ? waiting.map(slateRow).join("") : '<tr><td colspan="4">No games left this week. The next ones appear after the next update.</td></tr>';
 
     el("weight-note").textContent = "A model may shift that margin only by the weight it has earned on finished games. " +
-      (w.used > 0 ? "The current weight is " + w.used.toFixed(2) + "." : "The box-score model has earned none so far (" + w.games.toLocaleString() + " games), so it changes nothing here.");
+      (w.used > 0 ? "The current weight is " + w.used.toFixed(2) + "." : "The box-score model has earned none so far (" + w.games.toLocaleString() + " games), so it changes nothing.");
     var keys = d.method.key_numbers.slice().sort(function (a, b) { return b.share - a.share; }).slice(0, 4);
     el("key-note").textContent = "Since " + d.method.first_season + ", " + keys.map(function (k) {
       return pct(k.share) + " were decided by " + k.margin; }).join(", ") + ".";
-    var cal = d.calibration;
-    if (cal) {
-      el("cal-note").textContent = cal.rows[0].games.toLocaleString() + " games since " + cal.first_season;
-      if (cal.worst) el("cal-worst").textContent = "The biggest miss by size of spread: favourites of " + cal.worst.spreads + " laying " +
-        Math.abs(cal.worst.move) + (cal.worst.move > 0 ? " more" : " less") + " covered " + Math.abs(cal.worst.miss).toFixed(1) + " points " + (cal.worst.miss > 0 ? "less" : "more") + " often than predicted.";
-      el("cal").innerHTML = cal.rows.map(function (x) {
-        return "<tr><td>" + (x.move ? Math.abs(x.move) + (x.move > 0 ? " more" : " less") : "Closing line") + '</td><td class="num">' + pct(x.cover_predicted) + '</td><td class="num">' + pct(x.cover_actual) +
-          '</td><td class="num">' + pct(x.push_predicted) + '</td><td class="num">' + pct(x.push_actual) + "</td></tr>"; }).join("");
-    }
-    var o = d.retired_record;
-    if (o && o.wins + o.losses) el("retired").innerHTML = "Retired: the box-score margin and 3/5/7/13 map this page showed until this version finished " +
-      o.wins + "-" + o.losses + "-" + o.pushes + " (" + pct(o.cover_rate) + ") on picks frozen before kickoff. " +
-      '<a href="data/ats/ledger.jsonl">Its picks</a> stay published, plus <a href="data/ats/ledger_recovered.jsonl">one loss</a> the old page had dropped from its record.';
-
   }
 })();
 </script>
