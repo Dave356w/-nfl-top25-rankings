@@ -184,6 +184,7 @@ tr.here td{background:var(--accent-soft)}
 .ladder td.heat{background:color-mix(in srgb, var(--accent) var(--heat), transparent)}
 .ladder td.heat small{color:var(--ink-2)}
 .ladder td.best{font-weight:700}
+.margins{border-top:2px solid var(--ink-3)}
 .ladder td.few{color:var(--ink-3)}
 .ladder tr.near td{border-top:2px solid var(--ink-3)}
 #weeks .card{margin-bottom:8px}
@@ -197,6 +198,7 @@ tr.here td{background:var(--accent-soft)}
   .ladder th{font-size:11px}
   .ladder small{font-size:11px}
   .ladder th:first-child{width:22%} .ladder th:nth-child(2n){width:21%} .ladder th:nth-child(2n+3){width:18%}
+  .margins th:first-child{width:40%} .margins th:nth-child(2){width:24%} .margins th:nth-child(3){width:36%}
   #history td, #history th{padding:8px 6px; font-size:13px; letter-spacing:0}
   #slate thead{display:none}
   #slate, #slate tbody, #slate tr{display:block}
@@ -239,7 +241,7 @@ tr.here td{background:var(--accent-soft)}
 
   <section id="compare" hidden>
   <h2>Past covers vs Kalshi cost</h2>
-  <p class="small">How often all past favourites and underdogs at the same closing line covered, since 2001; not these two teams’ own records. Cost includes the fee. <b>Gap</b> is past rate minus cost, in points; the fee and Kalshi’s bid/ask spread make most gaps negative. Stronger blue is a better gap than that team’s other lines, not better than the other team’s. Bold is a team’s biggest gap above cost, not a pick; gaps inside the margin of error can easily be chance. <span class="pill pick">green</span> means it clears the margin of error and this page’s own chance agrees.</p>
+  <p class="small">How often all past favourites and underdogs at the same closing line covered, since 2001; not these two teams’ own records. Cost includes the fee. <b>Gap</b> is past rate minus cost, in points; the fee and Kalshi’s bid/ask spread make most gaps negative. Stronger blue is a better gap than that team’s other lines, not better than the other team’s. Bold is a team’s biggest gap above cost, not a pick; gaps inside the margin of error can easily be chance. <span class="pill pick">green</span> means it clears the margin of error and this page’s own chance agrees. <b>Winning margin</b> compares Kalshi’s ranges with the same past games. It is a comparison with no record yet, not a pick; Kalshi also sells a tie, which is left out.</p>
   <p class="small">Context, not signals; both cover this season, weighted to recent games. <b>Recent win prob.</b> is average in-game win probability; the better team covered 50.1% of past games. <b>Beating or missing the spread</b> is the average points better or worse than the closing spread; the better team covered 49.7%.</p>
   <div id="compare-games"></div>
   </section>
@@ -533,7 +535,20 @@ tr.here td{background:var(--accent-soft)}
       form(g, sides, "Recently", g.recent_ats, function (v) {
         return Math.abs(v) < 0.05 ? "matching the spread" : (v > 0 ? "beating" : "missing") + " spread by " + Math.abs(v).toFixed(1); }) + '</summary><div class="scroll"><table class="tnum ladder"><thead><tr><th>Kalshi line</th>' +
       sides.map(function (s, n) { return '<th class="num">' + (g.line ? ["Fav", "Dog"] : ["Home", "Away"])[n] + ' covered</th><th class="num">' + esc(team(g, s)) + " cost</th>"; }).join("") +
-      "</tr></thead><tbody>" + body + "</tbody></table></div></details>";
+      "</tr></thead><tbody>" + body + "</tbody></table></div>" + margins(g, sides, past.games) + "</details>";
+  }
+  // Kalshi's "win by 7 to 14" ranges, from the favourite's biggest win to the underdog's.
+  function margins(g, sides, games) {
+    if (!(g.margins || []).length || !games) return "";
+    return '<div class="scroll"><table class="tnum ladder margins"><thead><tr><th>Winning margin</th><th class="num">Past games</th><th class="num">Cost</th></tr></thead><tbody>' +
+      sides.map(function (s, n) {
+        return g.margins.filter(function (r) { return r.side === s; }).sort(function (a, b) { return n ? a.from - b.from : b.from - a.from; }).map(function (r) {
+          var few = games < FEW, share = 100 * r.past / games, rate = Math.round(share) + "%", count = r.past + " of " + games, cost = kalshiCost(r.price);
+          return "<tr><td><b>" + esc(team(g, s)) + " by " + r.from + (r.to === null ? " or more" : " to " + r.to) + '</b></td><td class="num' + (few ? " few" : "") + '">' +
+            (few ? count + "<small>" + rate : rate + "<small>" + count) + '</small></td><td class="num">' + cents(cost) +
+            "<small>price " + cents(r.price) + (few ? "" : " · gap " + edgeText(share - 100 * cost)) + "</small></td></tr>";
+        }).join("");
+      }).join("") + "</tbody></table></div>";
   }
   function form(g, sides, label, values, show) {
     return values && num(values.home) && num(values.away) ? '<span class="note">' + label + " " + sides.map(function (s) {
