@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "status": "ok",
-  "generated_utc": "2027-01-01T03:46:33Z",
-  "snapshot_id": "2027-01-01T03:46:33Z",
+  "generated_utc": "2027-01-01T04:05:20Z",
+  "snapshot_id": "2027-01-01T04:05:20Z",
   "run_date": "2027-01-01",
   "season": 2026,
   "week": 17,
@@ -28,7 +28,7 @@
     "  Ben Sauls (NYG K): S=0.48 E=8.83 C=0.93 -> 3.41 [CBS sides with Sleeper]",
     "  Will Shipley (PHI RB): S=0.71 E=5.24 C=None -> 2.98 [not on CBS -- unconfirmed]",
     "  TreVeyon Henderson (NE RB): S=2.74 E=0.0 C=3.18 -> 0.0 [CBS still projects him -- review]",
-    "Market (display only): 398 player(s) priced; bovada: 381 player-market records; underdog: 411 player-market records"
+    "Market (display only): 396 player(s) priced; bovada: 411 player-market records; underdog: 400 player-market records"
   ],
   "objective": "FP",
   "auto_exclude_out": true,
@@ -138,9 +138,9 @@
       "sleeper_mean": 16.79,
       "espn_mean": 16.44,
       "cbs_mean": 17.29,
-      "market_mean": 17.83,
+      "market_mean": 17.69,
       "market_quality": "good",
-      "market_props": "Ru 88 \u00b7 Rec 1.5 \u00b7 RecYd 10 \u00b7 TD 58%",
+      "market_props": "Ru 87.5 \u00b7 Rec 1.5 \u00b7 RecYd 10 \u00b7 TD 58%",
       "injury": null,
       "unavailable": null,
       "locked": false,
@@ -219,7 +219,7 @@
       "sleeper_mean": 6.33,
       "espn_mean": 6.5,
       "cbs_mean": 6.55,
-      "market_mean": 7.27,
+      "market_mean": 7.26,
       "market_quality": "good",
       "market_props": "Rec 2.5 \u00b7 RecYd 21.5 \u00b7 TD 35%",
       "injury": null,
@@ -356,7 +356,7 @@
       "cbs_mean": 10.22,
       "market_mean": null,
       "market_quality": "partial",
-      "market_props": "TD 30%",
+      "market_props": "TD 31%",
       "injury": null,
       "unavailable": null,
       "locked": false,
@@ -484,7 +484,7 @@
       "sleeper_mean": 6.41,
       "espn_mean": 4.43,
       "cbs_mean": 6.16,
-      "market_mean": 5.75,
+      "market_mean": 5.74,
       "market_quality": "good",
       "market_props": "Ru 15.5 \u00b7 Rec 1.5 \u00b7 RecYd 11.5 \u00b7 TD 21%",
       "injury": null,
@@ -689,7 +689,7 @@
     "week": 17
   },
   "log": [
-    "Yahoo slate: 16 game(s), 657 priced player(s); publishing rankings, lineup and Showdown (snapshot 2027-01-01T03:46:33Z)",
+    "Yahoo slate: 16 game(s), 657 priced player(s); publishing rankings, lineup and Showdown (snapshot 2027-01-01T04:05:20Z)",
     "  Sleeper: 2026 regular week 17 projections; player dump fetched 2027-01-01T02:05:23.921664+00:00.",
     "  ESPN: matched 494 of 503 projected players; blend weight 0.50.",
     "    ESPN: out: 3 -- TreVeyon Henderson (NE) S=2.74 E=0.0, George Holani (SEA) S=0.64 E=0.0, Zavier Scott (CHI) S=0.05 E=0.0",
@@ -946,7 +946,7 @@
     "Ranking run time: 0.0s",
     "Market (display only): 163 ranked player(s) priced by Bovada/Underdog props.",
     "Roster: 16 player(s) from /home/runner/work/-nfl-top25-rankings/-nfl-top25-rankings/lineup_roster.json.",
-    "Projection snapshot: 2027-01-01T03:46:33Z (shared with position rankings).",
+    "Projection snapshot: 2027-01-01T04:05:20Z (shared with position rankings).",
     "Season 2026 week 17; Sleeper players fetched 2027-01-01T02:05:23.921664+00:00.",
     "ESPN: matched 494 of 503 projected players; blend weight 0.50.",
     "  ESPN: out: 3 -- TreVeyon Henderson (NE) S=2.74 E=0.0, George Holani (SEA) S=0.64 E=0.0, Zavier Scott (CHI) S=0.05 E=0.0",
@@ -970,6 +970,6 @@
     "  TreVeyon Henderson (NE RB): S=2.74 E=0.0 C=3.18 -> 0.0 [CBS still projects him -- review]",
     "Locked after kickoff: mike gesicki, tee higgins.",
     "Add pool: 417 player(s) resolved for the page's roster editor.",
-    "Market (display only): 398 player(s) priced; bovada: 381 player-market records; underdog: 411 player-market records"
+    "Market (display only): 396 player(s) priced; bovada: 411 player-market records; underdog: 400 player-market records"
   ]
 }
