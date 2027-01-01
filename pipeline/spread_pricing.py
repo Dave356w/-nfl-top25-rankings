@@ -286,28 +286,6 @@ def best_kalshi(row: dict) -> dict | None:
     return None if best is None else dict(best, edge=round(best["edge"], 1))
 
 
-def kalshi_record(rows) -> dict:
-    """One contract on each graded game's best Kalshi price. Prices differ, so
-    wins are read against `needed`, the wins that would have paid for them."""
-    done = [r["kalshi_best"] for r in rows if (r.get("kalshi_best") or {}).get("result")]
-    wins, needed = sum(b["result"] == "W" for b in done), sum(kalshi.cost(b["price"]) for b in done)
-    return {"wins": wins, "losses": len(done) - wins, "needed": round(needed, 1),
-            "return": round((wins - needed) / needed, 4) if done else None}
-
-
-def grade_kalshi(rows, schedule) -> list[dict]:
-    finals = {str(g.game_id): _finite(g.home_score) - _finite(g.away_score) for g in schedule.itertuples(index=False)
-              if _finite(g.home_score) is not None and _finite(g.away_score) is not None}
-    out = []
-    for row in rows:
-        best, margin = row.get("kalshi_best"), finals.get(str(row["game_id"]))
-        if best:
-            result = None if margin is None else grade(1 if best["side"] == "home" else -1, margin, best["line"])
-            out.append({k: row[k] for k in ("game_id", "season", "week", "home", "away", "line")}
-                       | {"home_margin": margin, "kalshi_best": dict(best, result=result)})
-    return out
-
-
 def current_week(schedule: pd.DataFrame, now) -> tuple[int, int] | None:
     """The earliest week with a game still to finish. A game without a score
     days after its kickoff (cancelled) does not hold the page back."""
@@ -337,7 +315,7 @@ def retired_rows(previous: dict | None, ledger, now) -> list[dict]:
 
 
 def build_payload(schedule, composite=None, previous=None, ledger=(), retired=(), now=None, snapshot_id=None,
-                  kalshi_markets=None, kalshi_replay=(), team_wp=None):
+                  kalshi_markets=None, team_wp=None):
     """Return (payload, new ledger rows).
 
     A row freezes at the last publish before its kickoff. Every frozen row not
@@ -391,9 +369,6 @@ def build_payload(schedule, composite=None, previous=None, ledger=(), retired=()
                      key=lambda r: (r["kickoff_utc"], r["home"]))
     graded = _grade_ledger(
         [dict(r, model_side_sign={"home": 1, "away": -1}.get(r.get("pick"))) for r in ledger + new_rows], schedule)
-    live, replay = grade_kalshi(ledger + new_rows, schedule), grade_kalshi(kalshi_replay, schedule)
-    seen = {r["game_id"] for r in live}
-    replay = [r for r in replay if r["game_id"] not in seen]
     old = [r for r in _grade_ledger(retired, schedule) if r.get("result")]
     top = sorted(range(1, 22), key=lambda k: -fit["share"][k])[:8]
     payload = {
@@ -412,9 +387,6 @@ def build_payload(schedule, composite=None, previous=None, ledger=(), retired=()
         "games": current,
         "pick_record": dict(record(r.get("result") for r in graded if r.get("result")),
                             games_priced=len(graded)),
-        "kalshi_record": kalshi_record(live),
-        "kalshi_replay_record": kalshi_record(replay),
-        "kalshi_results": [dict(r, source=source) for source, rows_ in (("live", live), ("replay", replay)) for r in rows_],
         "retired_record": record(r["result"] for r in old),
     }
     json.dumps(payload, allow_nan=False)
@@ -445,8 +417,7 @@ def publish(directory, schedule, composite=None, now=None, snapshot_id=None, kal
     late = retired_rows(previous, retired, stamp)
     payload, new_rows = build_payload(
         schedule, composite, previous, read_ledger(directory / "pricing_ledger.jsonl"),
-        retired + late, stamp, snapshot_id, kalshi_markets,
-        read_ledger(directory / "kalshi_replay_2026.jsonl"), team_wp)
+        retired + late, stamp, snapshot_id, kalshi_markets, team_wp)
     append_ledger(directory / "ledger.jsonl", late)
     write_outputs(payload, new_rows, directory)
     return payload, len(new_rows)

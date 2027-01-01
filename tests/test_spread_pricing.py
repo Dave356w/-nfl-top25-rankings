@@ -154,7 +154,7 @@ class KalshiTests(unittest.TestCase):
             self.assertEqual(kalshi.fetch_markets(), [])
 
 
-class KalshiRecordTests(unittest.TestCase):
+class BestKalshiTests(unittest.TestCase):
     def row(self, lines):
         row = dict(sp.price_game(3.0, -110, -110, FIT), kalshi=lines)
         return row, {at: (home, away) for at, home, _, away in row["ladder"]}
@@ -185,18 +185,6 @@ class KalshiRecordTests(unittest.TestCase):
     def test_far_lines_missing_and_impossible_prices_are_left_out(self):
         self.assertIsNone(sp.best_kalshi(self.row([[6.5, 0.20, 0.20], [3.5, 0.10, None]])[0]))
         self.assertIsNone(sp.best_kalshi(dict(line=3.0)))
-
-    def test_record_counts_a_losing_best_and_what_it_cost(self):
-        rows = [dict(game_id="mon", season=2026, week=14, home="JAX", away="PIT", line=3.0,
-                     kalshi_best=dict(side=side, line=3.5, price=price, chance=.5, edge=-1.0))
-                for side, price in (("home", .45), ("away", .57))]
-        graded = sp.grade_kalshi(rows, schedule(monday_final=True))      # JAX won by 18
-        self.assertEqual([r["kalshi_best"]["result"] for r in graded], ["W", "L"])
-        rec = sp.kalshi_record(graded)
-        cost = kalshi.cost(.45) + kalshi.cost(.57)
-        self.assertEqual((rec["wins"], rec["losses"]), (1, 1))
-        self.assertAlmostEqual(rec["return"], (1 - cost) / cost, places=4)
-        self.assertIsNone(sp.kalshi_record(sp.grade_kalshi(rows, schedule()))["return"])   # not final
 
 
 class RecentWinProbabilityTests(unittest.TestCase):
