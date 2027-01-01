@@ -178,9 +178,10 @@ reserve, unconfirmed backup QBs) cannot be changed or brought back there.
 
 ### Spread pricing page (`ats.html`)
 
-Prices each game's point spread at any number and price. **Research, not
-betting advice**; it does not claim to beat the market. Code:
-`pipeline/spread_pricing.py`.
+A reference for the current week: each game's Kalshi prices beside how often past
+games at the same line covered. **Research, not betting advice**; it does not
+claim to beat the market. Code: `pipeline/spread_pricing.py`. The week table also
+prices each line from the market, in three steps:
 
 1. **Margin.** The margin at which nflverse's `spread_line` is fair at its own
    two prices with the bookmaker's cut removed (-110 both ways if unlisted). A
@@ -199,15 +200,12 @@ betting advice**; it does not claim to beat the market. Code:
    separately did not improve log loss (0.0000 +/- 0.0001), so it is not used.
 3. **Price.** A side is a pick only if its expected value at the offered price
    is above zero. At the market's own line and price that cannot happen while
-   `w` is 0, so "no pick" is normal. **Check a line** prices another book's
-   number in American odds or Kalshi cents. A Kalshi contract pays $1, so its
+   `w` is 0, so "no pick" is normal. A Kalshi contract pays $1, so its
    break-even is its price plus the standard taker fee, `0.07 * p * (1 - p)`
-   (before Kalshi rounds an order's fee up). A price more than 8 points of win
-   chance from fair gets "Check the price", not a pick: it is usually the price of
-   winning the game. `pipeline/kalshi.py` saves Kalshi's open
+   (before Kalshi rounds an order's fee up). `pipeline/kalshi.py` saves Kalshi's open
    spread prices at each build (its API refuses requests from other sites' pages,
-   so the browser cannot load them live); the checker fills them in and "Best on
-   Kalshi" shows the best edge within 3 points of the line. "Pick at -110 from" gives the worst spread that would qualify.
+   so the browser cannot load them live). "Best on Kalshi" shows the best edge
+   within 3 points of the line. "Pick at -110 from" gives the worst spread that would qualify.
    nflverse does not say when a line was set, so a stale line can look like value.
 
 Each game freezes at the last publish before kickoff and is appended once to
@@ -243,13 +241,11 @@ when the difference was in the largest third. The same average of final margin
 minus closing spread is shown too: over 2001-2026 the better team covered 49.7%
 of about 5,450 games, and 47.5% (+/- 2.3) in the largest third.
 
-**Best on Kalshi record.** Each frozen game keeps its best Kalshi price: the
-largest edge after the fee within 3 points of the line, even if negative. The
-record is one contract per game, read against the wins needed to pay for them,
-because prices differ. `tools/build_kalshi_replay.py` replays finished games
-from Kalshi's archive (last hourly quote before kickoff, key numbers from
-earlier seasons) into `site/data/ats/kalshi_replay_2026.jsonl`; the page keeps
-that apart from the live record.
+**Kalshi replay (not on the page).** `tools/build_kalshi_replay.py` replays
+finished games from Kalshi's archive (last hourly quote before kickoff, key
+numbers from earlier seasons) into `site/data/ats/kalshi_replay_2026.jsonl`, the
+source of the replay figures above. Frozen games still keep their best Kalshi
+price in the ledger, but the page no longer shows a record of either.
 
 **Retired.** Until this version the page compared the box-score composite's
 margin, through a fixed 3/5/7/13 map, with the line. The map was dropped because

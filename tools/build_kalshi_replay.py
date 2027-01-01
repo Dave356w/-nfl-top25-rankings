@@ -3,8 +3,8 @@
 
 For each game: Kalshi's last hourly quote before kickoff, nflverse's closing
 line, and key numbers fitted on earlier seasons only. Yes costs the ask and No
-costs 1 - the Yes bid. Writes site/data/ats/kalshi_replay_2026.jsonl, which the
-page shows apart from its live record. Kalshi limits request rates, so the
+costs 1 - the Yes bid. Writes site/data/ats/kalshi_replay_2026.jsonl for
+research; the page does not show it. Kalshi limits request rates, so the
 prices are cached in kalshi_cache/ and a stopped run can be resumed.
 
     python tools/build_kalshi_replay.py --season 2026 --from-week 10
@@ -74,6 +74,18 @@ def quotes(game_id: str, tickers: list[str], kickoff: int) -> dict[str, tuple]:
     return out
 
 
+def record(rows, schedule) -> dict:
+    """One contract on each finished game's best price. Prices differ, so wins
+    are read against `needed`, the wins that would have paid for them."""
+    finals = {str(g.game_id): g.home_score - g.away_score
+              for g in schedule.dropna(subset=["home_score", "away_score"]).itertuples(index=False)}
+    done = [(r["kalshi_best"], finals[r["game_id"]]) for r in rows if r.get("kalshi_best") and r["game_id"] in finals]
+    wins = sum(sp.grade(1 if b["side"] == "home" else -1, margin, b["line"]) == "W" for b, margin in done)
+    needed = sum(kalshi.cost(b["price"]) for b, _ in done)
+    return {"wins": wins, "losses": len(done) - wins, "needed": round(needed, 1),
+            "return": round((wins - needed) / needed, 4) if done else None}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--season", type=int, default=2026)
@@ -111,7 +123,7 @@ def main() -> int:
     out = ROOT / "site" / "data" / "ats" / f"kalshi_replay_{args.season}.jsonl"
     out.write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in rows))
     print(f"{len(rows)} game(s) replayed to {out.relative_to(ROOT)}; no quotes for {missing or 'none'}")
-    print(sp.kalshi_record(sp.grade_kalshi(rows, schedule)))
+    print(record(rows, schedule))
     return 0
 
 
