@@ -3,6 +3,7 @@ import json
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 import numpy as np
 import pandas as pd
@@ -114,6 +115,43 @@ class KalshiTests(unittest.TestCase):
         self.assertNotIn("same_line", new[0])
         without, _ = sp.build_payload(schedule(), now="2026-12-14T11:00:00Z")
         self.assertIsNone(without["kalshi_captured_utc"])
+
+    @staticmethod
+    def margin(code, yes, event="26DEC14PITJAC"):
+        return dict(event_ticker=f"KXNFLWINMARGIN-{event}", ticker=f"KXNFLWINMARGIN-{event}-{code}",
+                    strike_type="custom", yes_ask_dollars=yes, no_ask_dollars="0.9000")
+
+    def test_winning_margins_read_ranges_and_skip_ties_and_other_games(self):
+        markets = self.MARKETS + [self.margin("JAC15PLUS", "0.2000"), self.margin("JAC7TO14", "0.2600"),
+                                  self.margin("PIT1TO6", "0.1900"), self.margin("PIT7TO14", "1.0000"),
+                                  self.margin("TIE", "0.0100"), self.margin("BUF1TO6", "0.2000", "26DEC14KCBUF")]
+        self.assertEqual(kalshi.winning_margins(markets, "JAX", "PIT", self.KICKOFF), [
+            {"side": "away", "from": 1, "to": 6, "price": 0.19},
+            {"side": "home", "from": 7, "to": 14, "price": 0.26},
+            {"side": "home", "from": 15, "to": None, "price": 0.20}])
+        self.assertEqual(len(kalshi.spreads(markets, "JAX", "PIT", self.KICKOFF)), 2)
+        page, _ = sp.build_payload(schedule(), now="2026-12-14T11:00:00Z", kalshi_markets=markets)
+        self.assertEqual(len(page["games"][0]["margins"]), 3)
+        _, new = sp.build_payload(schedule(monday_final=True), previous=page, now="2026-12-15T11:32:00Z")
+        self.assertNotIn("margins", new[0])
+
+    def test_margin_history_counts_both_ends_from_each_side(self):
+        games = pd.DataFrame({"spread_line": [7.0, -7.0, 7.0, -7.0, 7.0, 3.0], "margin": [7, -14, 15, 7, -6, 10]})
+        ranges = [{"side": s, "from": a, "to": b, "price": .2}
+                  for s in ("home", "away") for a, b in ((1, 6), (7, 14), (15, None))]
+        # Favourites won by 7, 14, 15, -7 and -6.
+        self.assertEqual([r["past"] for r in sp.margin_history(games, 7.0, ranges)], [0, 2, 1, 1, 1, 0])
+        self.assertEqual([r["past"] for r in sp.margin_history(games, -7.0, ranges)], [1, 1, 0, 0, 2, 1])
+
+    def test_missing_margins_leave_the_spreads(self):
+        def series(name):
+            if name == kalshi.MARGIN_SERIES:
+                raise OSError("rate limited")
+            return self.MARKETS
+        with mock.patch.object(kalshi, "fetch_series", series), mock.patch("sys.stderr"):
+            self.assertEqual(kalshi.fetch_markets(), self.MARKETS)
+        with mock.patch.object(kalshi, "fetch_series", lambda name: []):
+            self.assertEqual(kalshi.fetch_markets(), [])
 
 
 class KalshiRecordTests(unittest.TestCase):

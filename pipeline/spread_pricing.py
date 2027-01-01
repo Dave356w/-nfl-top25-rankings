@@ -240,13 +240,30 @@ def cover_history(history: pd.DataFrame) -> list[dict]:
     return out
 
 
+def _same_line(history: pd.DataFrame, line: float):
+    games = history[history["spread_line"].abs() == abs(line)]
+    return games, (games["margin"] * np.where(games["spread_line"] >= 0, 1, -1)).to_numpy()
+
+
+def margin_history(history: pd.DataFrame, line: float, ranges: list[dict]) -> list[dict]:
+    """Kalshi's winning-margin ranges, each with how many past games at this
+    closing line landed in it. Pooled as in `same_line_history`."""
+    _, won_by = _same_line(history, line)
+    favourite = "home" if line >= 0 else "away"
+    out = []
+    for r in ranges:
+        team = won_by if r["side"] == favourite else -won_by
+        top = np.inf if r["to"] is None else r["to"]
+        out.append(dict(r, past=int(((team >= r["from"]) & (team <= top)).sum())))
+    return out
+
+
 def same_line_history(history: pd.DataFrame, line: float) -> dict:
     """Past games at exactly this closing line: how many there were, and in how
     many the favourite covered each half point. Home and away favourites are
     pooled, since the line already prices the venue and splitting them
     predicted worse. In a pick'em the home team stands in for the favourite."""
-    games = history[history["spread_line"].abs() == abs(line)]
-    won_by = (games["margin"] * np.where(games["spread_line"] >= 0, 1, -1)).to_numpy()
+    games, won_by = _same_line(history, line)
     start = np.floor(abs(line)) + 0.5
     return {"games": len(games), "covered": [[float(at), int((won_by > at).sum())] for at in np.arange(start - 8, start + 8)]}
 
@@ -306,7 +323,7 @@ def current_week(schedule: pd.DataFrame, now) -> tuple[int, int] | None:
 
 # ---------------------------------------------------------------- payload
 def _ledger_row(row: dict) -> dict:
-    return {k: v for k, v in row.items() if k not in ("locked", "ladder", "kalshi", "same_line", "result", "home_margin")}
+    return {k: v for k, v in row.items() if k not in ("locked", "ladder", "kalshi", "same_line", "margins", "result", "home_margin")}
 
 
 def retired_rows(previous: dict | None, ledger, now) -> list[dict]:
@@ -366,6 +383,8 @@ def build_payload(schedule, composite=None, previous=None, ledger=(), retired=()
                 row["kalshi"] = kalshi.spreads(kalshi_markets, row["home"], row["away"], kickoff)
                 row["kalshi_best"] = best_kalshi(row)
                 row["same_line"] = same_line_history(history, line)
+                row["margins"] = margin_history(
+                    history, line, kalshi.winning_margins(kalshi_markets, row["home"], row["away"], kickoff))
         rows[game_id] = row
 
     current = sorted((r for r in rows.values() if week and (r["season"], r["week"]) == week),

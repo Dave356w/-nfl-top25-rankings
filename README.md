@@ -228,6 +228,11 @@ game's best price by past rate won 41 of 103 with 51.3 needed. A cell turns gree
 rate clears twice its standard error and the priced chance also has a 4 point
 edge.
 
+**Winning margins.** Under each ladder, Kalshi's ranges ("CIN by 7 to 14") beside
+how many past games at the same closing line landed in each. A comparison only:
+these have not been tested against old prices, are not saved to the ledger and
+never change a pick. If Kalshi has no ranges for a game, the table is left out.
+
 **Recent form.** `pipeline/team_form.py` averages each team's in-game
 win probability over the season to date (nflverse play-by-play, half-life four
 games, at least three games). It is context and never changes a price: over
