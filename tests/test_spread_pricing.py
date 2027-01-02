@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from pipeline import kalshi, spread_pricing as sp, team_form  # noqa: E402
+from pipeline import ats_research, kalshi, spread_pricing as sp, team_form  # noqa: E402
 
 
 def history(n=3000):
@@ -18,8 +18,8 @@ def history(n=3000):
     lines = rng.choice([-7.0, -3.0, -2.5, 2.5, 3.0, 6.5, 7.0], n)
     margins = np.round(lines + rng.normal(0, 13, n))
     margins[::8], margins[1::16] = 3 * np.sign(lines[::8]), 7 * np.sign(lines[1::16])
-    return [dict(game_id=f"h{i}", season=2005 + i % 3, week=1, home_team="AAA", away_team="BBB",
-                 gameday="2005-09-11", gametime="13:00", spread_line=l, home_score=40 + m, away_score=40.0,
+    return [dict(game_id=f"h{i}", season=2015 + i % 3, week=1, home_team="AAA", away_team="BBB",
+                 gameday="2015-09-13", gametime="13:00", spread_line=l, home_score=40 + m, away_score=40.0,
                  home_spread_odds=-110.0, away_spread_odds=-110.0) for i, (l, m) in enumerate(zip(lines, margins))]
 
 
@@ -132,6 +132,7 @@ class KalshiTests(unittest.TestCase):
         self.assertEqual(len(kalshi.spreads(markets, "JAX", "PIT", self.KICKOFF)), 2)
         page, _ = sp.build_payload(schedule(), now="2026-12-14T11:00:00Z", kalshi_markets=markets)
         self.assertEqual(len(page["games"][0]["margins"]), 3)
+        self.assertTrue(all(0 < r["chance"] < 1 for r in page["games"][0]["margins"]))
         _, new = sp.build_payload(schedule(monday_final=True), previous=page, now="2026-12-15T11:32:00Z")
         self.assertNotIn("margins", new[0])
 
@@ -142,6 +143,15 @@ class KalshiTests(unittest.TestCase):
         # Favourites won by 7, 14, 15, -7 and -6.
         self.assertEqual([r["past"] for r in sp.margin_history(games, 7.0, ranges)], [0, 2, 1, 1, 1, 0])
         self.assertEqual([r["past"] for r in sp.margin_history(games, -7.0, ranges)], [1, 1, 0, 0, 2, 1])
+
+    def test_range_chances_agree_with_the_spreads(self):
+        game = sp.price_game(3.5, -110, -110, FIT)
+        ranges = [{"side": s, "from": a, "to": b} for s in ("home", "away") for a, b in ((1, 6), (7, 14), (15, None))]
+        got = {(r["side"], r["from"]): r["chance"] for r in sp.range_chances(game["margin"], FIT, ranges)}
+        cover = {row[0]: (row[1], row[3]) for row in game["ladder"]}
+        self.assertAlmostEqual(got["home", 1], cover[0.5][0] - cover[6.5][0], places=3)
+        self.assertAlmostEqual(got["home", 7] + got["home", 15], cover[6.5][0], places=3)
+        self.assertAlmostEqual(got["away", 1] + got["away", 7] + got["away", 15], cover[-0.5][1], places=3)
 
     def test_missing_margins_leave_the_spreads(self):
         def series(name):
@@ -214,6 +224,40 @@ class RecentWinProbabilityTests(unittest.TestCase):
             self.assertEqual(first["games"][0].get(key), before["games"][0].get(key))
 
 
+class HistoryTests(unittest.TestCase):
+    def test_games_before_the_fit_count_as_past_covers_only(self):
+        old = pd.DataFrame([dict(g, game_id="old" + g["game_id"], season=sp.FIT_FROM - 1, home_score=40.0)
+                            for g in HISTORY[:600]])                      # every one a tie
+        now = dict(now="2026-12-14T11:00:00Z", kalshi_markets=KalshiTests.MARKETS)
+        without, _ = sp.build_payload(schedule(), **now)
+        with_old, _ = sp.build_payload(pd.concat([schedule(), old]), **now)
+        a, b = without["games"][0], with_old["games"][0]
+        self.assertEqual((a["ladder"], without["method"]["games"]), (b["ladder"], with_old["method"]["games"]))
+        self.assertEqual(without["calibration"], with_old["calibration"])
+        self.assertGreater(b["same_line"]["games"], a["same_line"]["games"])
+        self.assertEqual(b["fit_from"], sp.FIT_FROM)
+
+    def test_playoff_games_are_priced_and_logged_but_are_not_history(self):
+        season = schedule(monday_final=True).assign(game_type="REG")
+        season.loc[season["game_id"] == "next", ["home_score", "away_score"]] = [20.0, 17.0]
+        wild = dict(season.iloc[-1], game_id="wild", week=19, game_type="WC", home_team="JAX", away_team="BUF",
+                    gameday="2027-01-16", gametime="16:30", spread_line=3.0, home_score=None, away_score=None)
+        season = pd.concat([season, pd.DataFrame([wild])], ignore_index=True)
+        before, _ = sp.build_payload(season, now="2027-01-14T12:00:00Z")
+        self.assertEqual((before["week"], [g["game_id"] for g in before["games"]]), (19, ["wild"]))
+        season.loc[season["game_id"] == "wild", ["home_score", "away_score"]] = [30.0, 10.0]
+        after, new = sp.build_payload(season, previous=before, now="2027-01-18T12:00:00Z")
+        self.assertEqual([r["game_id"] for r in new], ["wild"])
+        self.assertEqual((after["week"], after["pick_record"]["games_priced"]), (None, 1))
+        self.assertEqual(after["method"]["games"], before["method"]["games"])
+
+    def test_the_loader_keeps_playoffs_only_when_asked(self):
+        table = pd.DataFrame({"game_type": ["REG", "WC"], "home_team": ["LA", "SEA"], "away_team": ["SF", "LA"]})
+        with mock.patch.dict(sys.modules, {"nflreadpy": mock.Mock(load_schedules=lambda seasons: table)}):
+            self.assertEqual(list(ats_research.load_schedule([2026])["home_team"]), ["LAR"])
+            self.assertEqual(list(ats_research.load_schedule([2026], playoffs=True)["away_team"]), ["SF", "LAR"])
+
+
 class PayloadTests(unittest.TestCase):
     def test_a_monday_game_is_logged_after_the_week_rolls_over(self):
         first, new = sp.build_payload(schedule(), now="2026-12-14T11:00:00Z")
@@ -240,7 +284,7 @@ class PayloadTests(unittest.TestCase):
 
     def test_calibration_prices_a_season_from_earlier_ones(self):
         rows = {r["move"]: r for r in sp.calibration(sp.finished_games(schedule()))["rows"]}
-        self.assertEqual(rows[0.0]["games"], 2000)     # 2006 and 2007; 2005 only trains
+        self.assertEqual(rows[0.0]["games"], 1000)     # 2017; 2015 and 2016 only train
         self.assertGreater(rows[-3.0]["cover_predicted"], rows[3.0]["cover_predicted"])
 
     def test_publish_logs_a_retired_pick_left_behind(self):

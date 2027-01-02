@@ -8,7 +8,8 @@ This is research, not betting advice. Three steps per game:
    on finished games (see earned_weight); until then w is 0.
 2. Key numbers. Final margins pile up on 3, 7, 6, 10 and 14. A normal curve
    around the margin is reweighted by how often each absolute margin occurred
-   in finished games, giving cover, push and miss chances at any line.
+   in finished games since FIT_FROM, giving cover, push and miss chances at any
+   line.
 3. Price. A side is picked only if its expected value at the offered price is
    above zero. At the market's own line and price that cannot happen while w is
    0, so "no pick" is the normal state; value has to come from a better number
@@ -37,14 +38,15 @@ from pipeline.ats_research import (
 # ---------------------------------------------------------------- config
 SCHEMA = 3
 MODEL_NAME = "Market margin + key numbers"
-FIRST_SEASON = 2001        # first season of finished games used
-CALIBRATION_FROM = 2006    # first season with spread prices
+FIRST_SEASON = 2001        # first season of past covers
+FIT_FROM = 2015            # first season behind the chances; results used to land further from the line
+CALIBRATION_FROM = 2017    # first season with two earlier ones to fit on
 DEFAULT_ODDS = -110
 PSEUDO_GAMES = 10.0        # shrinks each margin's key-number factor toward 1
 WEIGHT_Z = 2.576           # 99% interval: the weight is looked at every week
 BEST_REACH = 3.0           # "Best on Kalshi" looks this far from the market line, the range tested
 MAX_EDGE = 8.0             # a bigger edge, in points of win chance, is a stale or wrong price
-ERROR_POINTS = 4.0         # the largest miss of step 2 for favourites or underdogs in `calibration`
+ERROR_POINTS = 4.0         # a smaller gap is inside the largest miss of step 2 in `calibration`
 LADDER_REACH = 7.0         # points either side of the market line
 CALIBRATION_MOVES = (-3.0, -2.0, -1.0, -0.5, 0.0, 0.5, 1.0, 2.0, 3.0)
 HISTORY_BANDS = ((0.5, 2.5), (3, 3), (3.5, 3.5), (4, 5.5), (6, 6.5), (7, 7), (7.5, 9.5), (10, 10), (10.5, 13.5), (14, 99))
@@ -105,6 +107,12 @@ def fit_key_numbers(lines, margins) -> dict:
             "share": observed / max(1, len(lines))}
 
 
+def fit_history(history: pd.DataFrame) -> dict:
+    """`fit_key_numbers` on the finished games since FIT_FROM."""
+    recent = history[history["season"] >= FIT_FROM]
+    return fit_key_numbers(recent["spread_line"], recent["margin"])
+
+
 def margin_pmf(mu, fit) -> np.ndarray:
     p = _normal_pmf(mu, fit["sd"]) * fit["factor"][np.abs(MARGINS)]
     return p / p.sum(axis=-1, keepdims=True)
@@ -155,7 +163,10 @@ def earned_weight(composite: dict | None) -> dict:
 
 # ---------------------------------------------------------------- history
 def finished_games(schedule: pd.DataFrame) -> pd.DataFrame:
+    """Regular season only: playoff games are priced, not counted as history."""
     games = schedule.copy()
+    if "game_type" in games:
+        games = games[games["game_type"].eq("REG")].copy()
     for column in ("home_spread_odds", "away_spread_odds"):
         if column not in games:
             games[column] = np.nan
@@ -172,11 +183,12 @@ def calibration(history: pd.DataFrame) -> dict | None:
     a bias; `move` is points added to what the favourite lays. `worst` is the
     largest miss for one size of spread at one move."""
     parts = []
-    for season in sorted(s for s in history["season"].unique() if s >= CALIBRATION_FROM):
-        past, now = history[history["season"] < season], history[history["season"] == season]
+    recent = history[history["season"] >= FIT_FROM]
+    for season in sorted(s for s in recent["season"].unique() if s >= CALIBRATION_FROM):
+        past, now = recent[recent["season"] < season], recent[recent["season"] == season]
         if len(past) < 500:
             continue
-        fit = fit_key_numbers(past["spread_line"], past["margin"])
+        fit = fit_history(past)
         line, margin = now["spread_line"].to_numpy(float), now["margin"].to_numpy(float)
         share = np.array([fair_share(h, a) for h, a in zip(now["home_spread_odds"], now["away_spread_odds"])])
         pmf = margin_pmf(market_margin(line, share, fit), fit)
@@ -258,6 +270,16 @@ def margin_history(history: pd.DataFrame, line: float, ranges: list[dict]) -> li
     return out
 
 
+def range_chances(margin: float, fit: dict, ranges: list[dict]) -> list[dict]:
+    """The same ranges with this page's chance of each, from the spreads' curve."""
+    pmf, out = margin_pmf(margin, fit), []
+    for r in ranges:
+        won_by = MARGINS if r["side"] == "home" else -MARGINS
+        top = np.inf if r["to"] is None else r["to"]
+        out.append(dict(r, chance=round(float(pmf[(won_by >= r["from"]) & (won_by <= top)].sum()), 4)))
+    return out
+
+
 def same_line_history(history: pd.DataFrame, line: float) -> dict:
     """Past games at exactly this closing line: how many there were, and in how
     many the favourite covered each half point. Home and away favourites are
@@ -327,7 +349,7 @@ def build_payload(schedule, composite=None, previous=None, ledger=(), retired=()
     now = now.tz_localize("UTC") if now.tzinfo is None else now.tz_convert("UTC")
     ledger = list(ledger)
     history = finished_games(schedule)
-    fit = fit_key_numbers(history["spread_line"], history["margin"])
+    fit = fit_history(history)
     weight = earned_weight(composite)
     models = {str(g["game_id"]): _finite(g.get(MARGIN_WP)) for g in (composite or {}).get("board", [])
               if g.get("ready", True)}
@@ -345,7 +367,7 @@ def build_payload(schedule, composite=None, previous=None, ledger=(), retired=()
         game_id, kickoff = str(g["game_id"]), kickoff_utc(g.get("gameday"), g.get("gametime"))
         if game_id in rows or kickoff is None or kickoff <= now:
             continue
-        row = {"game_id": game_id, "nflverse_game_id": game_id, "model": MODEL_NAME,
+        row = {"game_id": game_id, "nflverse_game_id": game_id, "model": MODEL_NAME, "fit_from": FIT_FROM,
                "season": int(g["season"]), "week": int(g["week"]), "kickoff_utc": kickoff.isoformat(),
                "home": g["home_team"], "away": g["away_team"], "line": None, "pick": None,
                "captured_utc": now.isoformat(), "snapshot_id": snapshot_id, "locked": False}
@@ -361,8 +383,8 @@ def build_payload(schedule, composite=None, previous=None, ledger=(), retired=()
                 row["kalshi"] = kalshi.spreads(kalshi_markets, row["home"], row["away"], kickoff)
                 row["kalshi_best"] = best_kalshi(row)
                 row["same_line"] = same_line_history(history, line)
-                row["margins"] = margin_history(
-                    history, line, kalshi.winning_margins(kalshi_markets, row["home"], row["away"], kickoff))
+                row["margins"] = range_chances(row["margin"], fit, margin_history(
+                    history, line, kalshi.winning_margins(kalshi_markets, row["home"], row["away"], kickoff)))
         rows[game_id] = row
 
     current = sorted((r for r in rows.values() if week and (r["season"], r["week"]) == week),
@@ -376,7 +398,8 @@ def build_payload(schedule, composite=None, previous=None, ledger=(), retired=()
         "season": week[0] if week else None, "week": week[1] if week else None,
         "disclaimer": DISCLAIMER,
         "method": {
-            "model": MODEL_NAME, "sd": round(fit["sd"], 2), "games": fit["games"], "first_season": FIRST_SEASON,
+            "model": MODEL_NAME, "sd": round(fit["sd"], 2), "games": fit["games"], "fit_from": FIT_FROM,
+            "first_season": FIRST_SEASON,
             "weight": weight, "default_odds": DEFAULT_ODDS, "error_points": ERROR_POINTS,
             "key_numbers": [{"margin": k, "share": round(float(fit["share"][k]), 4)} for k in sorted(top)],
             "line_source": "nflverse schedules spread_line and spread odds; no capture time from source",

@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest import mock
 
 import run_kalshi
-from pipeline import ats_research, kalshi
+from pipeline import ats_research, kalshi, spread_pricing
 
 NOW = datetime(2026, 12, 27, 14, 0, tzinfo=timezone.utc)
 
@@ -51,6 +51,16 @@ class RefreshTests(unittest.TestCase):
                     self.assertFalse(run_kalshi.refresh(Path(tmp), NOW))
             self.assertEqual(path.read_bytes(), before)
             self.assertEqual([p.name for p in Path(tmp).iterdir()], ["latest.json"])
+
+    def test_the_schedule_includes_the_playoffs(self):
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(kalshi, "fetch_markets", return_value=[{}]), \
+                mock.patch.object(ats_research, "load_schedule") as load, \
+                mock.patch.object(ats_research, "load_composite", side_effect=OSError), \
+                mock.patch.object(spread_pricing, "publish", return_value=({"games": []}, 0)):
+            (Path(tmp) / "latest.json").write_text(json.dumps(page([4])))
+            self.assertTrue(run_kalshi.refresh(Path(tmp), NOW))
+        self.assertTrue(load.call_args.kwargs["playoffs"])
 
 
 if __name__ == "__main__":
