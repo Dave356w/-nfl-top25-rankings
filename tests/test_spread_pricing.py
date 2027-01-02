@@ -72,6 +72,52 @@ class PricingTests(unittest.TestCase):
         self.assertIsNone(sp.decimal_odds(float("nan")))
 
 
+class CurveTests(unittest.TestCase):
+    @staticmethod
+    def results(tails, width, games=20000):
+        rng = np.random.default_rng(3)
+        lines = rng.choice([-7.0, -3.0, 2.5, 6.5], games)
+        return lines, np.rint(lines + width * rng.standard_t(tails, games))
+
+    def test_the_fit_finds_how_wide_and_how_peaked_results_are(self):
+        peaked = sp.fit_key_numbers(*self.results(6, 10.0))
+        self.assertAlmostEqual(peaked["width"], 10.0, delta=0.4)
+        self.assertLess(peaked["tails"], 9)
+        plain = sp.fit_key_numbers(*self.results(1e6, 12.0))
+        self.assertAlmostEqual(plain["width"], 12.0, delta=0.4)
+        self.assertGreater(plain["tails"], 30)
+
+    def test_covers_and_ranges_match_peaked_results(self):
+        # What a single width cannot do: right near the line and right at the ends.
+        lines, margins = self.results(6, 10.0)
+        fit = sp.fit_key_numbers(lines, margins)
+        at = lines == -3.0
+        pmf = sp.margin_pmf(-3.0, fit)
+        for low, high in ((-8, 2), (-13, 7), (15, 80), (-80, -25)):
+            inside = (sp.MARGINS >= low) & (sp.MARGINS <= high)
+            self.assertAlmostEqual(float(pmf[inside].sum()), float(((margins[at] >= low) & (margins[at] <= high)).mean()), delta=0.015)
+
+    def test_the_middle_half_holds_half(self):
+        for margin in (-16.0, -3.0, 0.0, 7.0):
+            pmf = sp.margin_pmf(margin, FIT)
+            low, high = sp.middle_half(pmf)
+            inside = float(pmf[(sp.MARGINS >= low) & (sp.MARGINS <= high)].sum())
+            self.assertGreaterEqual(inside, 0.5)
+            self.assertLess(float(pmf[(sp.MARGINS > low) & (sp.MARGINS < high)].sum()), 0.5)
+
+    def test_games_sharing_a_line_are_solved_once_and_keep_their_order(self):
+        lines, shares = [6.5, -2.5, 6.5, 3.0], [0.5, 0.52, 0.48, 0.5]
+        together = sp.market_margin(lines, shares, FIT)
+        for margin, line, share in zip(together, lines, shares):
+            self.assertAlmostEqual(margin, sp.market_margin(line, share, FIT)[0])
+
+    def test_every_spread_reaches_an_80_percent_cover_on_both_sides(self):
+        for line in (0.0, 3.0, -7.0, 16.5):
+            ladder = sp.price_game(line, -110, -110, FIT)["ladder"]
+            self.assertGreaterEqual(max(row[1] for row in ladder), 0.8)
+            self.assertGreaterEqual(max(row[3] for row in ladder), 0.8)
+
+
 class WeightTests(unittest.TestCase):
     def composite(self, slope):
         rng = np.random.default_rng(3)
@@ -286,6 +332,29 @@ class PayloadTests(unittest.TestCase):
         rows = {r["move"]: r for r in sp.calibration(sp.finished_games(schedule()))["rows"]}
         self.assertEqual(rows[0.0]["games"], 1000)     # 2017; 2015 and 2016 only train
         self.assertGreater(rows[-3.0]["cover_predicted"], rows[3.0]["cover_predicted"])
+
+    def test_the_guide_is_checked_against_results(self):
+        guide = sp.calibration(sp.finished_games(schedule()))["guide"]
+        self.assertEqual(guide["games"], 1000)
+        self.assertEqual(set(guide["checks"]), {"60%", "70%", "80%", "likeliest margin", "middle half"})
+        for name, check in guide["checks"].items():
+            self.assertAlmostEqual(check["said"], check["happened"], delta=0.05, msg=name)
+        self.assertTrue(all(0.6 <= guide["checks"][k]["said"] < 0.9 for k in ("60%", "70%", "80%")))
+
+    def test_guide_check_by_hand(self):
+        # A curve that puts every result on favourite by 3 or by 10, evenly.
+        pmf = np.where(np.isin(sp.MARGINS, (3, 10)), 0.5, 0.0)[None, :].repeat(2, axis=0)
+        out = sp.guide_check(pmf, np.array([6.5, 6.5]), np.array([3.0, 10.0]))
+        self.assertEqual(set(out["check"]), {"likeliest margin", "middle half"})       # no line is 60-90% likely
+        ranges = out[out["check"] == "likeliest margin"]
+        self.assertEqual((list(ranges["said"]), list(ranges["happened"])), ([0.5, 0.5], [True, False]))
+        self.assertTrue(out[out["check"] == "middle half"]["happened"].all())
+
+    def test_pick_em_games_stay_out_of_the_guide_check(self):
+        games = sp.finished_games(schedule())
+        even = games[games["season"] == 2017].head(50).assign(spread_line=0.0)
+        guide = sp.calibration(pd.concat([games, even]))["guide"]
+        self.assertEqual(guide["games"], 1000)
 
     def test_publish_logs_a_retired_pick_left_behind(self):
         old = dict(game_id="mon", nflverse_game_id="mon", model=sp.RETIRED_MODEL, season=2026, week=14, home="JAX",
