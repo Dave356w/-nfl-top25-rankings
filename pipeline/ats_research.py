@@ -133,11 +133,14 @@ def _finite(value):
 
 
 # ---------------------------------------------------------------- inputs
-def load_schedule(seasons) -> pd.DataFrame:
-    """nflverse regular-season schedule with canonical team codes."""
+def load_schedule(seasons, playoffs: bool = False) -> pd.DataFrame:
+    """nflverse schedule with canonical team codes: the regular season, and the
+    playoffs when asked."""
     import nflreadpy as nfl
     schedule = _pandas(nfl.load_schedules(sorted(set(int(s) for s in seasons))))
-    schedule = schedule[schedule["game_type"].eq("REG")].copy()
+    if not playoffs:
+        schedule = schedule[schedule["game_type"].eq("REG")]
+    schedule = schedule.copy()
     for column in ("home_team", "away_team"):
         schedule[column] = schedule[column].map(_team)
     return schedule

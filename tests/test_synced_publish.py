@@ -409,5 +409,20 @@ class SharedShowdownTests(unittest.TestCase):
             )
 
 
+class SpreadPricingBuildTests(unittest.TestCase):
+    def test_the_schedule_includes_the_playoffs(self):
+        with (
+            patch.object(run_synced.ats_research, "load_schedule") as load,
+            patch.object(run_synced.ats_research, "load_composite", side_effect=OSError),
+            patch.object(run_synced.kalshi, "fetch_markets", return_value=[]),
+            patch.object(run_synced.team_form, "load_games", side_effect=OSError("offline")),
+            patch.object(run_synced.spread_pricing, "publish", return_value=({"games": []}, 0)),
+            contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()),
+        ):
+            run_synced._publish_spread_pricing(
+                {"generated_at": "2027-01-16T12:00:00Z", "snapshot_id": "snap"}, Path("unused"))
+        self.assertTrue(load.call_args.kwargs["playoffs"])
+
+
 if __name__ == "__main__":
     unittest.main()

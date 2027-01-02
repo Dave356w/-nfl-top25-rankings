@@ -360,7 +360,7 @@ def _publish_spread_pricing(built: dict, directory: Path) -> None:
             team_wp = None
         payload, logged = spread_pricing.publish(
             directory,
-            ats_research.load_schedule(range(spread_pricing.FIRST_SEASON, last + 1)),
+            ats_research.load_schedule(range(spread_pricing.FIRST_SEASON, last + 1), playoffs=True),
             composite,
             now=built["generated_at"],
             snapshot_id=built["snapshot_id"],

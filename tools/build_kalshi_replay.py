@@ -96,7 +96,7 @@ def main() -> int:
     schedule = ats.load_schedule(range(sp.FIRST_SEASON, args.season + 1))
     games = sp.finished_games(schedule)
     past = games[games["season"] < args.season]
-    fit = sp.fit_key_numbers(past["spread_line"], past["margin"])
+    fit = sp.fit_history(past)
     games = games[games["season"].eq(args.season) & games["week"].ge(args.from_week)]
     markets, rows, missing = settled_markets(), [], []
     for g in games.to_dict("records"):

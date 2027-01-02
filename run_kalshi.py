@@ -56,7 +56,7 @@ def refresh(directory: Path, now: datetime) -> bool:
     last = now.year if now.month >= 3 else now.year - 1
     try:
         markets = kalshi.fetch_markets()
-        schedule = ats_research.load_schedule(range(spread_pricing.FIRST_SEASON, last + 1))
+        schedule = ats_research.load_schedule(range(spread_pricing.FIRST_SEASON, last + 1), playoffs=True)
     except (OSError, ValueError) as error:
         print(f"::warning::Kalshi refresh skipped, a feed is unavailable: {error}")
         return False
