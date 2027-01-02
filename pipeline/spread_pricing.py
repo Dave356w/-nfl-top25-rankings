@@ -6,10 +6,11 @@ This is research, not betting advice. Three steps per game:
    fair at its own two prices with the bookmaker's cut removed. A model may move
    it, margin += w * (model - margin), but only with the weight w it has earned
    on finished games (see earned_weight); until then w is 0.
-2. Key numbers. Final margins pile up on 3, 7, 6, 10 and 14. A normal curve
-   around the margin is reweighted by how often each absolute margin occurred
-   in finished games since FIT_FROM, giving cover, push and miss chances at any
-   line.
+2. Key numbers. Final margins pile up on 3, 7, 6, 10 and 14. A Student t curve
+   around the margin, which has a sharper peak and longer ends than a normal
+   one, is reweighted by how often each absolute margin occurred in finished
+   games since FIT_FROM. That gives the chance of any line and any range of
+   winning margins.
 3. Price. A side is picked only if its expected value at the offered price is
    above zero. At the market's own line and price that cannot happen while w is
    0, so "no pick" is the normal state; value has to come from a better number
@@ -27,7 +28,8 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from scipy.special import ndtr
+from scipy.optimize import minimize
+from scipy.special import stdtr
 
 from pipeline import kalshi, team_form
 from pipeline.ats_research import (
@@ -46,8 +48,10 @@ PSEUDO_GAMES = 10.0        # shrinks each margin's key-number factor toward 1
 WEIGHT_Z = 2.576           # 99% interval: the weight is looked at every week
 BEST_REACH = 3.0           # "Best on Kalshi" looks this far from the market line, the range tested
 MAX_EDGE = 8.0             # a bigger edge, in points of win chance, is a stale or wrong price
-ERROR_POINTS = 4.0         # a smaller gap is inside the largest miss of step 2 in `calibration`
-LADDER_REACH = 7.0         # points either side of the market line
+ERROR_POINTS = 4.0         # the page's bar: about where a gap over Kalshi's price should start to pay (README)
+LADDER_REACH = 14.0        # points either side of the market line: enough for an 80% cover on both sides
+LEVELS = (0.6, 0.7, 0.8)   # how sure a reader can ask to be
+RANGES = ((1, 6), (7, 14), (15, 99))    # Kalshi's winning margins, for either team
 CALIBRATION_MOVES = (-3.0, -2.0, -1.0, -0.5, 0.0, 0.5, 1.0, 2.0, 3.0)
 HISTORY_BANDS = ((0.5, 2.5), (3, 3), (3.5, 3.5), (4, 5.5), (6, 6.5), (7, 7), (7.5, 9.5), (10, 10), (10.5, 13.5), (14, 99))
 HISTORY_LINES = np.arange(-6.5, 24.5)   # points the favourite lays; Kalshi spreads are half points
@@ -87,24 +91,37 @@ def expected_value(cover: float, miss: float, american) -> float | None:
 
 
 # ---------------------------------------------------------------- distribution
-def _normal_pmf(mu, sd):
+def _curve_pmf(mu, width, tails):
+    """Student t around `mu`, before key numbers. The larger `tails` (its degrees
+    of freedom), the closer to a normal curve."""
     mu = np.asarray(mu, float)[..., None]
-    return ndtr((MARGINS + 0.5 - mu) / sd) - ndtr((MARGINS - 0.5 - mu) / sd)
+    return stdtr(tails, (MARGINS + 0.5 - mu) / width) - stdtr(tails, (MARGINS - 0.5 - mu) / width)
 
 
 def fit_key_numbers(lines, margins) -> dict:
-    """Spread of results around the line, and each absolute margin's frequency
-    relative to a normal curve with that spread."""
+    """The curve of results around the line, and each absolute margin's frequency
+    relative to that curve. Width and tails are the ones that make the finished
+    games likeliest, so both the middle and the ends count."""
     lines, margins = np.asarray(lines, float), np.asarray(margins, float)
-    sd = float(np.sqrt(np.mean((margins - lines) ** 2)))
-    values, counts = np.unique(lines, return_counts=True)
-    expected = np.zeros(MAX_MARGIN + 1)
-    np.add.at(expected, np.abs(MARGINS), counts @ _normal_pmf(values, sd))
-    seen = np.clip(np.abs(margins).astype(int), 0, MAX_MARGIN)
-    observed = np.bincount(seen, minlength=MAX_MARGIN + 1)
-    return {"sd": sd, "games": int(len(lines)),
-            "factor": (observed + PSEUDO_GAMES) / (expected + PSEUDO_GAMES),
-            "share": observed / max(1, len(lines))}
+    size = np.abs(MARGINS)
+    values, at = np.unique(lines, return_inverse=True)
+    counts = np.zeros((len(values), len(MARGINS)))
+    np.add.at(counts, (at, np.clip(margins.astype(int), -MAX_MARGIN, MAX_MARGIN) + MAX_MARGIN), 1)
+    observed = np.bincount(size, weights=counts.sum(0))
+
+    def factor(curve):
+        expected = np.bincount(size, weights=counts.sum(1) @ curve)
+        return (observed + PSEUDO_GAMES) / (expected + PSEUDO_GAMES)
+
+    def misfit(x):
+        curve = _curve_pmf(values, x[0], 1 / x[1])
+        p = curve * factor(curve)[size]
+        return -(counts * np.log(np.maximum(p / p.sum(1, keepdims=True), 1e-12))).sum() / len(lines)
+
+    width, inverse = minimize(misfit, [12.0, 0.06], method="Nelder-Mead", bounds=[(6, 20), (0.002, 0.25)],
+                              options={"xatol": 1e-3, "fatol": 1e-7}).x
+    return {"width": float(width), "tails": float(1 / inverse), "games": int(len(lines)),
+            "factor": factor(_curve_pmf(values, width, 1 / inverse)), "share": observed / max(1, len(lines))}
 
 
 def fit_history(history: pd.DataFrame) -> dict:
@@ -114,7 +131,7 @@ def fit_history(history: pd.DataFrame) -> dict:
 
 
 def margin_pmf(mu, fit) -> np.ndarray:
-    p = _normal_pmf(mu, fit["sd"]) * fit["factor"][np.abs(MARGINS)]
+    p = _curve_pmf(mu, fit["width"], fit["tails"]) * fit["factor"][np.abs(MARGINS)]
     return p / p.sum(axis=-1, keepdims=True)
 
 
@@ -125,16 +142,24 @@ def chances(pmf, line):
             (pmf * (MARGINS < line)).sum(-1))
 
 
+def middle_half(pmf):
+    """(low, high): the range from the 25th to the 75th percentile of margins.
+    Margins are whole numbers, so it holds a little more than half."""
+    total = np.asarray(pmf).cumsum(-1)
+    return MARGINS[(total >= 0.25).argmax(-1)], MARGINS[(total >= 0.75).argmax(-1)]
+
+
 def market_margin(line, share, fit) -> np.ndarray:
     """The margin at which `line` splits decided bets `share` : 1 - share."""
-    line, share = np.atleast_1d(np.asarray(line, float)), np.atleast_1d(np.asarray(share, float))
+    games = np.stack(np.broadcast_arrays(np.atleast_1d(np.asarray(line, float)), np.asarray(share, float)))
+    (line, share), at = np.unique(games, axis=1, return_inverse=True)    # solve each pair once
     low, high = line - 25.0, line + 25.0
     for _ in range(40):
         mid = (low + high) / 2
         home, _, away = chances(margin_pmf(mid, fit), line)
         short = home / (home + away) < share
         low, high = np.where(short, mid, low), np.where(short, high, mid)
-    return (low + high) / 2
+    return ((low + high) / 2)[np.ravel(at)]
 
 
 # ---------------------------------------------------------------- model weight
@@ -181,8 +206,9 @@ def calibration(history: pd.DataFrame) -> dict | None:
     at the closing line and at lines moved off it, and compare with results.
     Everything is from the favourite's side, because averaging both sides hides
     a bias; `move` is points added to what the favourite lays. `worst` is the
-    largest miss for one size of spread at one move."""
-    parts = []
+    largest miss for one size of spread at one move. `guide` checks what the page
+    tells a reader: see `guide_check`."""
+    parts, guide = [], []
     recent = history[history["season"] >= FIT_FROM]
     for season in sorted(s for s in recent["season"].unique() if s >= CALIBRATION_FROM):
         past, now = recent[recent["season"] < season], recent[recent["season"] == season]
@@ -194,6 +220,8 @@ def calibration(history: pd.DataFrame) -> dict | None:
         pmf = margin_pmf(market_margin(line, share, fit), fit)
         side = np.sign(line)
         size, won_by = np.abs(line), side * margin
+        favoured = side != 0
+        guide.append(guide_check(np.where(side[:, None] < 0, pmf[:, ::-1], pmf)[favoured], size[favoured], won_by[favoured]))
         for move in CALIBRATION_MOVES:
             home, push, away = chances(pmf, side * (size + move))
             parts.append(pd.DataFrame({"move": move, "size": size, "cover": np.where(side > 0, home, away), "push": push,
@@ -209,9 +237,40 @@ def calibration(history: pd.DataFrame) -> dict | None:
     cells = rows.groupby(["band", "move"], observed=True).agg(cover=("cover", "mean"), won=("won", "mean"), games=("won", "size"))
     miss = (cells["cover"] - cells["won"])
     band, move = miss.abs().idxmax()
+    checks = pd.concat(guide).groupby("check", sort=False).agg(
+        said=("said", "mean"), happened=("happened", "mean"), count=("said", "size"))
     return {"first_season": CALIBRATION_FROM, "rows": table,
             "worst": {"spreads": str(band), "move": float(move), "miss": round(100 * float(miss[(band, move)]), 1),
-                      "games": int(cells.loc[(band, move), "games"])}}
+                      "games": int(cells.loc[(band, move), "games"])},
+            "guide": {"games": int(checks.loc["middle half", "count"]),
+                      "checks": {name: {"said": round(float(c["said"]), 4), "happened": round(float(c["happened"]), 4)}
+                                 for name, c in checks.iterrows()}}}
+
+
+def guide_check(pmf, size, won_by) -> pd.DataFrame:
+    """Said against happened for what the page tells a reader, on finished games
+    from the favourite's side: every half point within LADDER_REACH that one side
+    had a 60-70%, 70-80% or 80-90% chance to cover, the likeliest of Kalshi's
+    winning margins, and the middle half of margins."""
+    out = []
+    for move in np.arange(-LADDER_REACH, LADDER_REACH + 1):
+        at = np.floor(size + move) + 0.5
+        cover, _, miss = chances(pmf, at)
+        likelier = np.maximum(cover, miss)
+        won = np.where(cover >= miss, won_by > at, won_by < at)
+        for level in LEVELS:
+            inside = (likelier >= level) & (likelier < level + 0.1)
+            out.append(pd.DataFrame({"check": f"{level:.0%}", "said": likelier[inside], "happened": won[inside]}))
+    rows = np.arange(len(size))
+    ranges = [(low, high) for low, high in RANGES] + [(-high, -low) for low, high in RANGES]
+    each = np.stack([(pmf * ((MARGINS >= low) & (MARGINS <= high))).sum(-1) for low, high in ranges], axis=1)
+    landed = np.stack([(won_by >= low) & (won_by <= high) for low, high in ranges], axis=1)
+    top = each.argmax(1)
+    out.append(pd.DataFrame({"check": "likeliest margin", "said": each[rows, top], "happened": landed[rows, top]}))
+    low, high = middle_half(pmf)
+    inside = (MARGINS >= low[:, None]) & (MARGINS <= high[:, None])
+    out.append(pd.DataFrame({"check": "middle half", "said": (pmf * inside).sum(-1), "happened": (won_by >= low) & (won_by <= high)}))
+    return pd.concat(out)
 
 
 # ---------------------------------------------------------------- one game
@@ -228,12 +287,13 @@ def price_game(line, home_odds, away_odds, fit, weight=0.0, model=None) -> dict:
     best = max(ev, key=ev.get)
     steps = np.arange(-LADDER_REACH, LADDER_REACH + 0.25, 0.5) + line
     ladder = [[float(at)] + [round(float(v), 4) for v in chances(pmf, at)] for at in steps]
+    low, high = middle_half(pmf)
     return {
         "line": float(line), "home_odds": int(home_odds), "away_odds": int(away_odds),
         "odds_listed": listed, "market_margin": round(market, 2), "margin": round(margin, 2),
         "home_cover": round(home, 4), "push": round(push, 4), "away_cover": round(away, 4),
         "home_ev": round(ev["home"], 4), "away_ev": round(ev["away"], 4),
-        "pick": best if ev[best] > 0 else None, "ladder": ladder,
+        "pick": best if ev[best] > 0 else None, "middle": [int(low), int(high)], "ladder": ladder,
     }
 
 
@@ -368,7 +428,7 @@ def build_payload(schedule, composite=None, previous=None, ledger=(), retired=()
         if game_id in rows or kickoff is None or kickoff <= now:
             continue
         row = {"game_id": game_id, "nflverse_game_id": game_id, "model": MODEL_NAME, "fit_from": FIT_FROM,
-               "season": int(g["season"]), "week": int(g["week"]), "kickoff_utc": kickoff.isoformat(),
+               "curve": "student t", "season": int(g["season"]), "week": int(g["week"]), "kickoff_utc": kickoff.isoformat(),
                "home": g["home_team"], "away": g["away_team"], "line": None, "pick": None,
                "captured_utc": now.isoformat(), "snapshot_id": snapshot_id, "locked": False}
         row["recent_wp"] = ({"home": team_wp.get(row["home"]), "away": team_wp.get(row["away"])}
@@ -398,8 +458,8 @@ def build_payload(schedule, composite=None, previous=None, ledger=(), retired=()
         "season": week[0] if week else None, "week": week[1] if week else None,
         "disclaimer": DISCLAIMER,
         "method": {
-            "model": MODEL_NAME, "sd": round(fit["sd"], 2), "games": fit["games"], "fit_from": FIT_FROM,
-            "first_season": FIRST_SEASON,
+            "model": MODEL_NAME, "width": round(fit["width"], 2), "tails": round(fit["tails"], 1),
+            "games": fit["games"], "fit_from": FIT_FROM, "first_season": FIRST_SEASON,
             "weight": weight, "default_odds": DEFAULT_ODDS, "error_points": ERROR_POINTS,
             "key_numbers": [{"margin": k, "share": round(float(fit["share"][k]), 4)} for k in sorted(top)],
             "line_source": "nflverse schedules spread_line and spread odds; no capture time from source",

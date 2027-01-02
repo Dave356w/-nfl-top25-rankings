@@ -178,11 +178,10 @@ reserve, unconfirmed backup QBs) cannot be changed or brought back there.
 
 ### Spread pricing page (`ats.html`)
 
-A reference for the current week: each Kalshi spread's cost beside this page's
-chance of covering it, with past covers at the same line as context. **Research,
-not betting advice**; it does not claim to beat the market. A game leaves the page
-at kickoff. Code: `pipeline/spread_pricing.py`, which prices each line from the
-market:
+A guide to the current week: the likeliest covers and winning margins on Kalshi,
+beside what they cost. **Research, not betting advice**; it does not claim to beat
+the market. A game leaves the page at kickoff. Code: `pipeline/spread_pricing.py`,
+which prices each line from the market:
 
 1. **Margin.** The margin at which nflverse's `spread_line` is fair at its own
    two prices with the bookmaker's cut removed (-110 both ways if unlisted). A
@@ -190,19 +189,30 @@ market:
    (result - line) on (model - line) over finished games, and stays 0 until its
    whole 99% interval is above zero. The box-score composite's estimate is
    -0.16 (-0.43 to 0.12, 1,055 games, 2023 to 2026 week 16), so its weight is 0.
-2. **Key numbers.** A normal curve around that margin is reweighted by how often
+2. **Key numbers.** A Student t curve around that margin is reweighted by how often
    each absolute margin occurred in finished games since 2015 (`FIT_FROM`).
    Results used to land further from the line (standard deviation 13.6 points in
    2001-2014, 12.7 since), so older games made the curve too wide. Starting in
    2015 beat starting in 2001 in 8 of the 9 seasons from 2018 (log loss -0.0005
-   +/- 0.0003); the last three seasons alone did no better. Priced from earlier
-   seasons only (2017-2026, 2,621 games), this beat the plain normal curve on log
-   loss at the closing line and at every tested line up to 3 points either side.
+   +/- 0.0003); the last three seasons alone did no better. Key numbers beat the
+   same curve without them at the closing line and at every tested line up to 3
+   points either side. Counting favourite and underdog margins separately did not
+   improve log loss (0.0000 +/- 0.0002), so it is not used.
+
+   Results bunch closer to the line, and stretch further at the ends, than a
+   normal curve allows: sides a normal curve gave 65-75% covered 1.3 +/- 1.0
+   points more often than it said. The t curve's width and tails are fitted
+   together by likelihood. Priced from earlier seasons only (2017-2026, 2,621
+   games), its log loss was lower than the normal curve's on lines within 7 points
+   (by 0.00012 +/- 0.00013), lines 8 to 14 points off (0.00012 +/- 0.00035) and
+   Kalshi's winning margins (0.0010 +/- 0.0011). The same held in 2006-2016, fitted
+   from 2001: 0.00004 +/- 0.00003, 0.00013 +/- 0.00010 and 0.0004 +/- 0.0003.
+   Narrowing the normal curve instead fits lines near the spread but not the ends:
+   its 80% range held 78.8% of results.
+
    Every build saves predicted against actual rates, from the favourite's side, in
    `latest.json` (`calibration`). They miss most for 3-4 point favourites laying 3
-   more points, who covered 3.6 points less often than predicted, so a gap under
-   4 points counts as thin. Counting favourite and underdog margins separately did
-   not improve log loss (0.0000 +/- 0.0002), so it is not used.
+   more points, who covered 3.3 points less often than predicted.
 3. **Price.** A side is a pick only if its expected value at the offered price
    is above zero. At the market's own line and price that cannot happen while
    `w` is 0, so "no pick" is normal. A Kalshi contract pays $1, so its
@@ -215,25 +225,44 @@ market:
 
 Each game freezes at the last publish before kickoff and is appended once to
 `site/data/ats/pricing_ledger.jsonl`, even if the page has moved to the next
-week. A row's `fit_from` is the first season behind its chances; rows without it
-used 2001. A failure in this step leaves only this page stale.
+week. A row's `fit_from` is the first season behind its chances (2001 if missing)
+and `curve` is their shape (normal if missing). A failure in this step leaves only
+this page stale.
 
 Playoff games are priced and logged like any other, but past covers, the key
 numbers and recent form count the regular season only. Kalshi lists playoff
 spreads in the same series.
 
-**Chance vs Kalshi cost.** Every Kalshi spread within 7 points of the line, with
+**Most probable covers and margins.** Pick 60, 70 or 80%, and each side shows the
+Kalshi line on sale that reaches it with the fewest points, up to 14 points from
+the spread, with its chance and cost. Chances count as rounded to a whole percent.
+Beside them is the likeliest of Kalshi's six winning margins. A game's card adds
+the middle half of margins (25th to 75th percentile) and the game's best price,
+which is often an unlikely cover. Every build tests these claims, each season
+priced from earlier ones (`calibration.guide`). Over 2017-2026:
+
+| The page says | It said, on average | It happened |
+|---|---|---|
+| 60-70% cover | 65.1% | 65.4% |
+| 70-80% cover | 75.2% | 75.5% |
+| 80-90% cover | 84.5% | 84.8% |
+| Likeliest winning margin | 26.8% | 28.2% |
+| Middle half of margins | 53.0% | 53.0% |
+
+A likelier cover only means more points, and they cost more. At the spread itself
+every game is close to 50-50, because the chance starts from the market line.
+
+**Every line near the spread.** Every Kalshi spread within 7 points of the line, with
 the chance from steps 1 and 2, the cost, and the gap between them. Under the
 chance: how often teams in the same spot covered, meaning exactly the same
 closing line, as favourite or underdog, in regular seasons since 2001. Home and
 away are pooled because the line already prices the venue, and splitting them
-predicted worse (log loss 0.690 against 0.686). Lines with under 50 such games are
-marked too few.
+predicted worse (log loss 0.690 against 0.686).
 
 The gap uses the chance because past covers predict worse. Pricing every half
 point within 7 of the line from earlier seasons (2006-2026, 4,837 games at lines
-with 50 or more past ones, both starting in 2001), past covers had the higher log
-loss (by 0.0037 +/- 0.0016).
+with 50 or more past ones, both starting in 2001, with the earlier normal curve),
+past covers had the higher log loss (by 0.0037 +/- 0.0016).
 Where they sat 3 or more points above the chance they said 57.0%, the chance said
 51.6% and 49.2% covered; 3 or more below, 43.2%, 48.0% and 47.3%. As a correction
 to the chance they earn no weight (-0.13, 99% interval -0.49 to 0.24). In the 2026
@@ -241,17 +270,28 @@ week 10-16 replay, each game's best price by past rate won 41 of 103 with 51.3
 needed, and each side's biggest positive gap by past rate won 27 of 73 with 36.3
 needed.
 
-A cell turns green, and is named in the line above the games, only when the gap is
-at least 4 points and the past rate also beats the cost by twice its standard
-error. In a one-off replay of 91 games from 2026 weeks 11-17, none of 1,964 prices
-did; the largest gap was 2.4. A smaller positive gap is not a signal: those 137
-prices paid back 9.0 +/- 11.9 cents a contract less than they cost. The heat map
-shades the chance, palest at 20% and strongest at 80%, on one scale for every
-game. It shows which lines are likeliest, not which are well priced.
+A cell turns green, and is named in the line above the games, when the gap is at
+least 4 points. That is about where a price should start to pay. The lines this
+page saved for 78 games (one look a day, November 24 to December 31, 2026) were
+priced again and compared with where Kalshi closed: it moved 0.39 +/- 0.24 of the
+way toward the chance, so after the fee and the bid-ask spread (2.4 cents) a gap
+breaks even near 4. Prices with a gap of 1 or more closed 0.1 +/- 1.3 cents above
+their cost (89 prices), and none had a gap of 3. Lines saved before December 30 had
+no odds, so -110 was assumed, which blurs the gaps. The largest miss in
+`calibration` cannot set the bar: if the chances were exactly right, luck alone
+would give a worst miss of about 4.4. Past covers used to be part of the rule. They
+were dropped because they add nothing to the chance and would have blocked a real
+4 point gap about half the time or more at most spreads.
+
+In a one-off replay of 91 games from 2026 weeks 11-17, at the last hourly price
+before kickoff, none of 1,964 prices had a gap of 4; the largest was 2.3. A smaller
+positive gap is not a signal: those 81 prices paid back 4.6 +/- 14.0 cents a
+contract less than they cost, and 72 of them were on sides under 50%. The heat map
+shades the chance, palest at 20% and strongest at 80%, on one scale for every game.
 
 **Winning margins.** Under each ladder, Kalshi's ranges ("CIN by 7 to 14") with the
 chance from the same curve, and how many past games at the same closing line landed
-in each. The chance had the lower log loss here too (by 0.0023 +/- 0.0013 over
+in each. The chance had the lower log loss here too (by 0.0025 +/- 0.0013 over
 2018-2026). A comparison only: these have not been tested against old prices, are
 not saved to the ledger and never change a pick. If Kalshi has no ranges for a game,
 the table is left out.
@@ -269,7 +309,8 @@ of about 5,450 games, and 47.5% (+/- 2.3) in the largest third.
 **Kalshi replay (not on the page).** `tools/build_kalshi_replay.py` replays
 finished games from Kalshi's archive (last hourly quote before kickoff, key
 numbers from earlier seasons) into `site/data/ats/kalshi_replay_2026.jsonl`, the
-source of the week 10-16 figures above; that file still uses key numbers from 2001.
+source of the week 10-16 figures above; that file still uses key numbers from 2001
+and a normal curve.
 Frozen games still keep their best Kalshi price in the ledger, but the page no
 longer shows a record of either.
 
